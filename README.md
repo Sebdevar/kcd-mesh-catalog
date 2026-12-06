@@ -12,6 +12,10 @@ The site (no build step, plain ES modules):
 - `js/catalogue.js`: loads the data and answers questions about it (search, group counts). No page code.
 - `js/filters.js`: reads and writes the filters in the address bar, so a filtered view can be shared as a link.
 - `js/view.js`: draws the group buttons, cards and detail view from what it is given. Keeps no state.
+- `upload.html` and `js/upload.js`: the upload page (see Uploads).
+- `js/uploadable.js`: which meshes can take an upload, and finding one.
+- `js/naming.js`, `js/green.js`: photo names and the green background check, the same rules as the Python tools.
+- `js/relay-config.js`: the upload relay's address.
 
 The data:
 
@@ -48,6 +52,7 @@ The tools:
 - `tools/catalogue_files.py`: what the Python tools share: where the data files live, how photos are named, and reading and writing the JSON.
 - `tools/add_door.ps1`: files a door's front and back screenshots as photos 1 and 2 in one go, replacing them on a door that already has them (converts them, then calls `add_shot.py`).
 - `tools/to_jpg.ps1`, `tools/crop.ps1`: convert a screenshot to JPEG, or crop part of one.
+- `tools/upload_guard.py`, `tools/rebuild_uploads.py`: run by the upload workflows (see Uploads).
 
 ## Tests
 
@@ -58,6 +63,23 @@ python tools/check_data.py
 ```
 
 The tools need Pillow (`python -m pip install -r requirements.txt`). The site tests need Node.js 22 or newer and no packages. GitHub Actions runs all three on every pull request (`.github/workflows/ci.yml`).
+
+## Uploads
+
+Mappers with the passcode add photos from `upload.html`, for meshes that have no photos and no upload waiting:
+1. The page shrinks each photo to at most 1000 pixels on its longest side and saves it as a JPEG. It also checks the
+   green background, and refuses a photo that fails.
+2. It sends the photos to the relay (`relay/`, a Cloudflare Worker). The relay checks the upload again, commits the
+   photos and the `shots.json` entry to the branch `upload/<stem>` as a GitHub App, and opens a pull request.
+3. `.github/workflows/upload-guard.yml` runs `main`'s `tools/upload_guard.py` on the pull request, without running
+   any of its code. If the pull request only adds one new entry and its photos, the guard approves it and turns on
+   auto-merge. Otherwise it leaves a comment, and the pull request waits for a person.
+4. CI runs as for any pull request, green check included. The pull request merges once CI passes, and the site
+   redeploys.
+5. `.github/workflows/upload-rebuild.yml` runs after every merge. If an upload for a neighbouring mesh now conflicts,
+   it rebuilds that upload on top of `main`.
+
+Setting the relay up, changing the passcode and taking photos down are described in `relay/README.md`.
 
 ## What is left out
 
