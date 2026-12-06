@@ -1,4 +1,4 @@
-# File a door's front photo and, optionally, the photo of its other side.
+# File a door's front photo and, optionally, the photo of its other side (added as the next photo).
 #   powershell -File tools/add_door.ps1 <door name, e.g. gate_a> <front image> [back image]
 param(
   [Parameter(Mandatory)] [string]$Name,
@@ -16,4 +16,4 @@ function Add-DoorPhoto([string]$Image, [string[]]$Options) {
 }
 
 Add-DoorPhoto $FrontImage @()
-if ($BackImage) { Add-DoorPhoto $BackImage @("--back") }
+if ($BackImage) { Add-DoorPhoto $BackImage @() }

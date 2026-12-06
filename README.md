@@ -33,13 +33,14 @@ The tools:
 - `tools/add_shot.py`: copies a photo into `img/` and records it in `data/shots.json`, or marks a mesh unusable:
   ```
   python tools/add_shot.py <mesh path> <image file> [note ...]
-  python tools/add_shot.py <mesh path> <image file> --back
+  python tools/add_shot.py <mesh path> <image file> --first
+  python tools/add_shot.py <mesh path> <image file> --replace <N>
   python tools/add_shot.py <mesh path> --unusable [note ...]
   ```
 - `tools/check_data.py`: checks that every photo in `data/shots.json` is for a known mesh, has the expected name and exists in `img/`, and that `img/` holds no unused photos.
 - `tools/stamp_version.py`: adds the cache keys when the site is published (see Publishing).
 - `tools/catalogue_files.py`: what the Python tools share: where the data files live, how photos are named, and reading and writing the JSON.
-- `tools/add_door.ps1`: files a door's front and back screenshots in one go (converts them, then calls `add_shot.py`).
+- `tools/add_door.ps1`: files a door's front and back screenshots as photos 1 and 2 in one go (converts them, then calls `add_shot.py`).
 - `tools/to_jpg.ps1`, `tools/crop.ps1`: convert a screenshot to JPEG, or crop part of one.
 
 ## Tests
