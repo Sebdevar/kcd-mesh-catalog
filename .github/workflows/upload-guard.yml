@@ -3,10 +3,13 @@ name: Upload guard
 # Approves an upload pull request from the relay's GitHub App when it only adds photos for a mesh that had none,
 # and turns on auto-merge, so it merges once CI passes. Anything else waits for a person.
 #
-# pull_request_target runs main's version of this workflow and of tools/upload_guard.py. The pull request's
-# code is never checked out or run: its file list and shots.json are read through the API as data.
+# It runs main's tools/upload_guard.py: the pull request's code is never checked out or run, and its file list and
+# shots.json are read through the API as data. The trigger is pull_request (GitHub blocks pull_request_target on
+# public repositories by default), so this file is taken from the pull request's branch. That is safe only because
+# the upload App has no "Workflows" permission, so GitHub refuses any upload branch that changes this file.
+# Never give the App that permission.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
     branches: [main]
 
@@ -32,7 +35,9 @@ jobs:
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       BRANCH: ${{ github.event.pull_request.head.ref }}
     steps:
-      - uses: actions/checkout@v7 # main, not the pull request
+      - uses: actions/checkout@v7
+        with:
+          ref: main # not the pull request
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
