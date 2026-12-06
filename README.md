@@ -4,19 +4,41 @@ A static site listing every placeable mesh in the Kingdom Come: Deliverance II m
 
 ## Files
 
-- `index.html`, `style.css`, `app.js`: the site. No build step.
+The site (no build step, plain ES modules):
+
+- `index.html`: the page.
+- `css/style.css`: its look.
+- `js/main.js`: the entry point. Holds the page state and connects the controls to the modules below.
+- `js/catalogue.js`: loads the data and answers questions about it (search, group counts). No page code.
+- `js/filters.js`: reads and writes the filters in the address bar, so a filtered view can be shared as a link.
+- `js/view.js`: draws the group buttons, cards and detail view from what it is given. Keeps no state.
+
+The data:
+
 - `data/meshes.json`: every mesh, generated from the game's archives.
 - `data/shots.json`: the photos, keyed by mesh path:
   ```json
-  { "objects/manmade/common_furniture/barrels/barrel_a.cgf": { "img": "img/barrel_a.jpg", "note": "" } }
+  { "objects/manmade/common_furniture/barrels/barrel_a.cgf": { "img": "img/manmade__common_furniture__barrels__barrel_a.jpg", "note": "" } }
   ```
   An optional `"back"` image shows the other side (doors), next to the front in the detail view.
-  Add `"unusable": true` to hide a mesh that turns out to be a white or green designer placeholder.
+  `"unusable": true` hides a mesh that turns out to be a white or green designer placeholder.
 - `img/`: the photos.
+
+The tools:
+
 - `tools/build_catalog.py`: rebuilds `data/meshes.json` after a game update:
   ```
   python tools/build_catalog.py "E:/steamlibrary/steamapps/common/kingdomcomedeliverance2/Data"
   ```
+- `tools/add_shot.py`: copies a photo into `img/` and records it in `data/shots.json`, or marks a mesh unusable:
+  ```
+  python tools/add_shot.py <mesh path> <image file> [note ...]
+  python tools/add_shot.py <mesh path> <image file> --back
+  python tools/add_shot.py <mesh path> --unusable [note ...]
+  ```
+- `tools/catalogue_files.py`: the data file locations and JSON helpers both Python tools share.
+- `tools/add_door.ps1`: files a door's front and back screenshots in one go (converts them, then calls `add_shot.py`).
+- `tools/to_jpg.ps1`, `tools/crop.ps1`: convert a screenshot to JPEG, or crop part of one.
 
 ## What is left out
 
