@@ -10,8 +10,9 @@ const MESHES = [
   mesh("objects/a/placeholder.cgf", "Furniture"),
 ];
 const SHOTS = {
-  "objects/b/bucket_a.cgf": { img: "img/b__bucket_a.jpg" },
-  "objects/a/placeholder.cgf": { unusable: true },
+  "objects/b/bucket_a.cgf": { photos: ["img/b__bucket_a.jpg", "img/b__bucket_a__2.jpg"] },
+  "objects/a/table.cgf": { photos: [], note: "x" },
+  "objects/a/placeholder.cgf": { unusable: true, photos: [] },
 };
 const catalogue = new Catalogue(MESHES, SHOTS);
 const paths = (meshes) => meshes.map((m) => m.path);
@@ -28,6 +29,15 @@ test("photographed meshes come first, then by path", () => {
 
 test("every word of the query must appear in the path", () => {
   assert.deepEqual(search({ query: "BUCKET a/" }), ["objects/a/bucket_b.cgf"]);
+});
+
+test("photosOf lists the photos in order", () => {
+  assert.deepEqual(catalogue.photosOf(MESHES[0]), ["img/b__bucket_a.jpg", "img/b__bucket_a__2.jpg"]);
+  assert.deepEqual(catalogue.photosOf(MESHES[1]), []);
+});
+
+test("an entry with no photos is not photographed", () => {
+  assert.deepEqual(search({ photographedOnly: true }), ["objects/b/bucket_a.cgf"]);
 });
 
 test("group and photographed-only filters", () => {

@@ -28,8 +28,13 @@ export class Catalogue {
     return this.shots[mesh.path];
   }
 
+  /** Photo file names for a mesh, in order; empty when there are none. */
+  photosOf(mesh) {
+    return this.shotOf(mesh)?.photos ?? [];
+  }
+
   isPhotographed(mesh) {
-    return Boolean(this.shotOf(mesh));
+    return this.photosOf(mesh).length > 0;
   }
 
   /** Mesh count per group, plus the total under ALL_GROUPS. */
