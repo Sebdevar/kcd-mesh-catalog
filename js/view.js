@@ -42,8 +42,20 @@ export function renderGroups(counts, selectedGroup, onSelect) {
   }));
 }
 
+/** Puts the filters into the search box and checkbox, for filters that came from the address bar. */
+export function showFilterControls({ query, photographedOnly }) {
+  byId("search").value = query;
+  byId("photographedOnly").checked = photographedOnly;
+}
+
 export function renderResultCount(total, photographed) {
-  byId("resultCount").textContent = `${total.toLocaleString()} meshes, ${photographed} photographed`;
+  byId("resultCount").textContent = `${total.toLocaleString()} meshes, ${photographed.toLocaleString()} photographed`;
+}
+
+/** Shows `cards` in the grid, after the ones already there unless `replace` is set. */
+export function renderCards(cards, replace) {
+  if (replace) byId("grid").replaceChildren(...cards);
+  else byId("grid").append(...cards);
 }
 
 /** A clickable card with the mesh's front photo and name; `onOpen(mesh)` runs on click. */
@@ -63,6 +75,11 @@ export function showDetail(mesh, shot) {
   byId("detailGroup").textContent = `${mesh.group} · ${mesh.folder}`;
   byId("detailPath").textContent = mesh.path;
   byId("detailNote").textContent = shot?.note ?? "";
-  byId("copyPath").textContent = "Copy path";
+  const copyButton = byId("copyPath");
+  copyButton.textContent = "Copy path";
+  copyButton.onclick = async () => {
+    await navigator.clipboard.writeText(mesh.path);
+    copyButton.textContent = "Copied";
+  };
   byId("detail").showModal();
 }

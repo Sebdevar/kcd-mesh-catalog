@@ -4,6 +4,8 @@
 
 export const ALL_GROUPS = "All";
 
+const byPath = (a, b) => (a.path > b.path) - (a.path < b.path);
+
 async function fetchJson(url) {
   const response = await fetch(url, { cache: "no-cache" });
   return response.ok ? response.json() : null;
@@ -39,7 +41,6 @@ export class Catalogue {
   /** Meshes matching the filters: photographed first, then by path. */
   search({ query, group, photographedOnly }) {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    const byPath = (a, b) => (a.path > b.path) - (a.path < b.path);
     return this.meshes
       .filter((mesh) =>
         (group === ALL_GROUPS || mesh.group === group) &&

@@ -4,10 +4,7 @@
 """
 import sys
 
-from add_shot import image_name
-from catalogue_files import MESHES_FILE, ROOT, SHOTS_FILE, read_json
-
-IMAGES_FOLDER = ROOT / "img"
+from catalogue_files import IMAGES_FOLDER, SHOTS_FILE, image_name, mesh_paths, read_json
 
 
 def problems(mesh_paths, shots, image_files):
@@ -33,15 +30,15 @@ def problems(mesh_paths, shots, image_files):
 
 
 def main():
-    mesh_paths = {mesh["path"] for mesh in read_json(MESHES_FILE, [])}
+    known_paths = mesh_paths()
     shots = read_json(SHOTS_FILE, {})
-    image_files = {f"img/{file.name}" for file in IMAGES_FOLDER.iterdir()} if IMAGES_FOLDER.exists() else set()
-    found = problems(mesh_paths, shots, image_files)
+    image_files = {f"{IMAGES_FOLDER.name}/{file.name}" for file in IMAGES_FOLDER.glob("*")}
+    found = problems(known_paths, shots, image_files)
     for problem in found:
         print(problem)
     if found:
         sys.exit(f"{len(found)} problems")
-    print(f"{len(shots)} shots and {len(image_files)} images are consistent with {len(mesh_paths)} meshes")
+    print(f"{len(shots)} shots and {len(image_files)} images are consistent with {len(known_paths)} meshes")
 
 
 if __name__ == "__main__":
