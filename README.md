@@ -37,6 +37,7 @@ The tools:
   python tools/add_shot.py <mesh path> --unusable [note ...]
   ```
 - `tools/check_data.py`: checks that every photo in `data/shots.json` is for a known mesh, has the expected name and exists in `img/`, and that `img/` holds no unused photos.
+- `tools/stamp_version.py`: adds the cache keys when the site is published (see Publishing).
 - `tools/catalogue_files.py`: what the Python tools share: where the data files live, how photos are named, and reading and writing the JSON.
 - `tools/add_door.ps1`: files a door's front and back screenshots in one go (converts them, then calls `add_shot.py`).
 - `tools/to_jpg.ps1`, `tools/crop.ps1`: convert a screenshot to JPEG, or crop part of one.
@@ -56,11 +57,14 @@ The site tests need Node.js 22 or newer and no packages. GitHub Actions runs all
 Level-of-detail copies (`_lod1` and so on), shadow proxies, occluders, collision and dummy meshes, and the
 editor-only folders (`special`, `intermediates`, `helpers`, `ui`, `particles`, `panorama` and a few test folders).
 
-## Changing the site
+## Publishing
 
-GitHub Pages lets browsers keep a file for 10 minutes. So that visitors never mix old and new files,
-every local file is loaded with the same `?v=` key: the stylesheet and script in `index.html`, and each
-`import` in `js/`. When you change any of them, raise the number everywhere (the site tests fail if the keys differ).
+Every push to `main` runs `.github/workflows/deploy.yml`, which publishes the site to GitHub Pages
+(Settings → Pages → Source: "GitHub Actions"). It copies only the site's files (`index.html`, `css/`,
+`js/`, `data/`, `img/`), then `tools/stamp_version.py` adds the commit id as a `?v=` key to the stylesheet,
+the script and every `import`. GitHub Pages lets browsers keep a file for 10 minutes; the new key makes
+returning visitors download the new files at once, and never mix old and new ones. The files in the
+repository carry no keys, so there is nothing to change by hand.
 
 ## Preview locally
 
@@ -68,7 +72,3 @@ every local file is loaded with the same `?v=` key: the stylesheet and script in
 python -m http.server 8765
 ```
 then open http://localhost:8765.
-
-## Publish on GitHub Pages
-
-Push this folder to a repository, then in its Settings → Pages choose "Deploy from a branch", branch `main`, folder `/ (root)`.

@@ -1,9 +1,8 @@
 // Entry point: holds the page state and wires the controls to the catalogue and the view.
-// Every local file is loaded with the same ?v= key (see README.md, "Changing the site").
 
-import { Catalogue } from "./catalogue.js?v=10";
-import { filtersFromHash, hashFromFilters } from "./filters.js?v=10";
-import { byId, meshCard, renderCards, renderGroups, renderResultCount, showDetail, showFilterControls, showLoadError, showSelectedGroup } from "./view.js?v=10";
+import { Catalogue } from "./catalogue.js";
+import { filtersFromHash, hashFromFilters } from "./filters.js";
+import { byId, meshCard, renderCards, renderGroups, renderResultCount, showDetail, showFilterControls, showLoadError, showSelectedGroup } from "./view.js";
 
 const CARDS_PER_PAGE = 120;
 const SEARCH_DELAY_MS = 150;
