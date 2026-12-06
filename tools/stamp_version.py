@@ -19,7 +19,7 @@ def stamped(text, version):
 
 
 def site_sources(site):
-    return [site / "index.html", *sorted((site / "js").glob("*.js"))]
+    return [*sorted(site.glob("*.html")), *sorted((site / "js").glob("*.js"))]
 
 
 def main(site, version):

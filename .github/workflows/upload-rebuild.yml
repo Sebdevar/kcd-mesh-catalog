@@ -1,0 +1,34 @@
+name: Upload rebuild
+
+# After a merge, rebuilds any upload pull request that no longer merges cleanly (see tools/rebuild_uploads.py).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upload-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      # the App's token, not this workflow's: its pushes start CI and the upload guard again
+      - id: app
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.UPLOAD_APP_ID }}
+          private-key: ${{ secrets.UPLOAD_APP_PRIVATE_KEY }}
+      - name: Rebuild conflicting upload pull requests
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          REPO: ${{ github.repository }}
+        run: python tools/rebuild_uploads.py

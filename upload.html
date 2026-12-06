@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add photos · KCD2 Map Editor Mesh Catalogue</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top-bar upload-header">
+  <h1>Add photos</h1>
+  <p class="subtitle">Photograph a mesh that has no photos yet. <a href="./">Back to the catalogue</a></p>
+</header>
+
+<main class="upload">
+  <p id="uploadStatus" class="upload-status" role="status"></p>
+
+  <form id="uploadForm" class="upload-form">
+    <section>
+      <h2>1. Passcode</h2>
+      <input id="passcode" type="password" autocomplete="current-password" placeholder="The passcode from the mappers' channel" required>
+    </section>
+
+    <section>
+      <h2>2. Mesh</h2>
+      <p class="hint">Only meshes with no photos and no upload waiting are listed.</p>
+      <input id="meshSearch" type="search" placeholder="Search names and folders, e.g. door, barrels/" autocomplete="off" spellcheck="false">
+      <ul id="meshResults" class="mesh-results"></ul>
+      <p id="chosenMesh" class="chosen-mesh"></p>
+    </section>
+
+    <section>
+      <h2>3. Photos</h2>
+      <p class="hint">Up to 4, each taken against the editor's green background. Photo 1 is the thumbnail. For a door, photo 1 is the front and photo 2 the back.</p>
+      <input id="photoFiles" type="file" accept="image/*" multiple>
+      <ol id="photoSlots" class="photo-slots"></ol>
+    </section>
+
+    <section>
+      <h2>4. Send</h2>
+      <input id="contributor" type="text" maxlength="60" placeholder="Your name (optional, shown only in the pull request)" autocomplete="nickname">
+      <button id="send" type="submit" class="primary">Send photos</button>
+      <p id="sendResult" class="send-result" role="status"></p>
+    </section>
+  </form>
+</main>
+
+<script type="module" src="js/upload.js"></script>
+</body>
+</html>
