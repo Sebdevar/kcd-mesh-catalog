@@ -16,18 +16,7 @@ function photo(file, version, alt) {
   return img;
 }
 
-/** Fills `box` with the mesh's photo, or a placeholder. `withBack` adds the other side when there is one (doors). */
-function fillPhotos(box, mesh, shot, withBack) {
-  const showBack = Boolean(withBack && shot?.back);
-  box.classList.toggle("two-sides", showBack);
-  if (!shot?.img) {
-    box.replaceChildren(element("span", "no-photo", "not photographed yet"));
-    return box;
-  }
-  box.replaceChildren(photo(shot.img, shot.v, mesh.name));
-  if (showBack) box.append(photo(shot.back, shot.v, `${mesh.name}, other side`));
-  return box;
-}
+const NO_PHOTO_TEXT = "not photographed yet";
 
 /** One filter button per group, largest first; `onSelect(group)` runs on click. */
 export function renderGroups(counts, onSelect) {
@@ -69,20 +58,64 @@ export function renderCards(cards, replace) {
   else byId("grid").append(...cards);
 }
 
-/** A clickable card with the mesh's front photo and name; `onOpen(mesh)` runs on click. */
-export function meshCard(mesh, shot, onOpen) {
+/** A clickable card with the mesh's first photo and name; `onOpen(mesh)` runs on click. */
+export function meshCard(mesh, photos, version, onOpen) {
   const card = element("button", "card");
   card.type = "button";
   // a button may only hold inline elements, so the card is built from spans (laid out by the stylesheet)
+  const thumb = element("span", "thumb");
+  if (photos.length) thumb.append(photo(photos[0], version, mesh.name));
+  else thumb.append(element("span", "no-photo", NO_PHOTO_TEXT));
+  if (photos.length > 1) thumb.append(element("span", "photo-count", `${photos.length} photos`));
   const caption = element("span", "caption");
   caption.append(element("span", "name", mesh.name), element("span", "folder", mesh.folder));
-  card.append(fillPhotos(element("span", "thumb"), mesh, shot, false), caption);
+  card.append(thumb, caption);
   card.addEventListener("click", () => onOpen(mesh));
   return card;
 }
 
-export function showDetail(mesh, shot) {
-  fillPhotos(byId("detailPhotos"), mesh, shot, true);
+/** Opens the detail dialog on the mesh's first photo; with several photos, small buttons and the arrow keys switch between them. */
+export function showDetail(mesh, shot, photos) {
+  const dialog = byId("detail");
+  const box = byId("detailPhotos");
+  const version = shot?.v;
+  const total = photos.length;
+  if (!total) {
+    box.replaceChildren(element("span", "no-photo", NO_PHOTO_TEXT));
+  } else {
+    const large = photo(photos[0], version, total > 1 ? `${mesh.name}, photo 1 of ${total}` : mesh.name);
+    large.loading = "eager";
+    box.replaceChildren(large);
+    if (total > 1) {
+      let current = 0;
+      const buttons = photos.map((file, index) => {
+        const button = element("button");
+        button.type = "button";
+        button.setAttribute("aria-label", `Photo ${index + 1} of ${total}`);
+        button.append(photo(file, version, ""));
+        button.addEventListener("click", () => show(index));
+        return button;
+      });
+      const show = (index) => {
+        current = Math.max(0, Math.min(total - 1, index));
+        large.src = version ? `${photos[current]}?v=${version}` : photos[current];
+        large.alt = `${mesh.name}, photo ${current + 1} of ${total}`;
+        buttons.forEach((button, i) => button.setAttribute("aria-current", String(i === current)));
+      };
+      show(0);
+      const thumbs = element("div", "gallery-thumbs");
+      thumbs.append(...buttons);
+      box.append(thumbs);
+      // assigned (not added) so opening another mesh replaces the previous mesh's handler
+      dialog.onkeydown = (event) => {
+        if (event.key === "ArrowLeft") show(current - 1);
+        else if (event.key === "ArrowRight") show(current + 1);
+        else return;
+        event.preventDefault();
+      };
+    }
+  }
+  if (total < 2) dialog.onkeydown = null;
   byId("detailName").textContent = mesh.name;
   byId("detailGroup").textContent = `${mesh.group} · ${mesh.folder}`;
   byId("detailPath").textContent = mesh.path;
@@ -93,5 +126,5 @@ export function showDetail(mesh, shot) {
     await navigator.clipboard.writeText(mesh.path);
     copyButton.textContent = "Copied";
   };
-  byId("detail").showModal();
+  dialog.showModal();
 }
