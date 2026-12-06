@@ -1,0 +1,523 @@
+{
+  "objects/characters/assets/doors/cin_lvl3_door_townhouse_g_left.cdf": {
+    "img": "img/characters__assets__doors__cin_lvl3_door_townhouse_g_left.jpg",
+    "back": "img/characters__assets__doors__cin_lvl3_door_townhouse_g_left__back.jpg",
+    "v": 1796559494
+  },
+  "objects/characters/assets/doors/gate_a.cdf": {
+    "img": "img/characters__assets__doors__gate_a.jpg",
+    "back": "img/characters__assets__doors__gate_a__back.jpg",
+    "v": 1796559494
+  },
+  "objects/characters/assets/doors/lvl1_door_a_left.cdf": {
+    "img": "img/characters__assets__doors__lvl1_door_a_left.jpg",
+    "back": "img/characters__assets__doors__lvl1_door_a_left__back.jpg",
+    "v": 1796559494
+  },
+  "objects/characters/assets/doors/lvl1_door_a_left_dark.cdf": {
+    "img": "img/characters__assets__doors__lvl1_door_a_left_dark.jpg",
+    "back": "img/characters__assets__doors__lvl1_door_a_left_dark__back.jpg",
+    "v": 1796559494
+  },
+  "objects/characters/assets/doors/lvl1_door_a_left_medium.cdf": {
+    "img": "img/characters__assets__doors__lvl1_door_a_left_medium.jpg",
+    "back": "img/characters__assets__doors__lvl1_door_a_left_medium__back.jpg",
+    "v": 1796559494
+  },
+  "objects/characters/assets/doors/lvl1_door_a_left_plague.cdf": {
+    "back": "img/characters__assets__doors__lvl1_door_a_left_plague__back.jpg",
+    "img": "img/characters__assets__doors__lvl1_door_a_left_plague.jpg",
+    "v": 1796559494
+  },
+  "objects/characters/assets/doors/lvl1_door_a_right.cdf": {
+    "img": "img/characters__assets__doors__lvl1_door_a_right.jpg",
+    "back": "img/characters__assets__doors__lvl1_door_a_right__back.jpg",
+    "v": 1796559494
+  },
+  "objects/characters/assets/doors/lvl1_door_a_right_dark.cdf": {
+    "img": "img/characters__assets__doors__lvl1_door_a_right_dark.jpg",
+    "back": "img/characters__assets__doors__lvl1_door_a_right_dark__back.jpg",
+    "v": 1796559494
+  },
+  "objects/characters/assets/doors/lvl1_door_a_right_medium.cdf": {
+    "img": "img/characters__assets__doors__lvl1_door_a_right_medium.jpg",
+    "back": "img/characters__assets__doors__lvl1_door_a_right_medium__back.jpg",
+    "v": 1796559494
+  },
+  "objects/characters/assets/doors/lvl1_door_b_bright_left.cdf": {
+    "img": "img/characters__assets__doors__lvl1_door_b_bright_left.jpg",
+    "back": "img/characters__assets__doors__lvl1_door_b_bright_left__back.jpg",
+    "v": 1796559494
+  },
+  "objects/characters/assets/doors/lvl1_door_b_bright_right.cdf": {
+    "img": "img/characters__assets__doors__lvl1_door_b_bright_right.jpg",
+    "v": 1796559915,
+    "back": "img/characters__assets__doors__lvl1_door_b_bright_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl1_door_b_dark_left.cdf": {
+    "img": "img/characters__assets__doors__lvl1_door_b_dark_left.jpg",
+    "v": 1796560079,
+    "back": "img/characters__assets__doors__lvl1_door_b_dark_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl1_door_b_dark_right.cdf": {
+    "img": "img/characters__assets__doors__lvl1_door_b_dark_right.jpg",
+    "v": 1796560154,
+    "back": "img/characters__assets__doors__lvl1_door_b_dark_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl1_door_b_left.cdf": {
+    "img": "img/characters__assets__doors__lvl1_door_b_left.jpg",
+    "v": 1796560166,
+    "back": "img/characters__assets__doors__lvl1_door_b_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl1_door_b_right.cdf": {
+    "img": "img/characters__assets__doors__lvl1_door_b_right.jpg",
+    "v": 1796560176,
+    "back": "img/characters__assets__doors__lvl1_door_b_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl2_door_a_dark_left.cdf": {
+    "img": "img/characters__assets__doors__lvl2_door_a_dark_left.jpg",
+    "v": 1796560199,
+    "back": "img/characters__assets__doors__lvl2_door_a_dark_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl2_door_a_dark_right.cdf": {
+    "img": "img/characters__assets__doors__lvl2_door_a_dark_right.jpg",
+    "v": 1796560214,
+    "back": "img/characters__assets__doors__lvl2_door_a_dark_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl2_door_a_left.cdf": {
+    "img": "img/characters__assets__doors__lvl2_door_a_left.jpg",
+    "v": 1796560226,
+    "back": "img/characters__assets__doors__lvl2_door_a_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl2_door_a_right.cdf": {
+    "img": "img/characters__assets__doors__lvl2_door_a_right.jpg",
+    "v": 1796560237,
+    "back": "img/characters__assets__doors__lvl2_door_a_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl2_door_gate_a_left.cdf": {
+    "img": "img/characters__assets__doors__lvl2_door_gate_a_left.jpg",
+    "v": 1796560251,
+    "back": "img/characters__assets__doors__lvl2_door_gate_a_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_red_left.cdf": {
+    "img": "img/characters__assets__doors__lvl2_door_townhouse_d_red_left.jpg",
+    "v": 1796560719,
+    "back": "img/characters__assets__doors__lvl2_door_townhouse_d_red_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_red_right.cdf": {
+    "img": "img/characters__assets__doors__lvl2_door_townhouse_d_red_right.jpg",
+    "v": 1796560733,
+    "back": "img/characters__assets__doors__lvl2_door_townhouse_d_red_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_wooda_left.cdf": {
+    "img": "img/characters__assets__doors__lvl2_door_townhouse_d_wooda_left.jpg",
+    "v": 1796560748,
+    "back": "img/characters__assets__doors__lvl2_door_townhouse_d_wooda_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_wooda_right.cdf": {
+    "img": "img/characters__assets__doors__lvl2_door_townhouse_d_wooda_right.jpg",
+    "v": 1796560761,
+    "back": "img/characters__assets__doors__lvl2_door_townhouse_d_wooda_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_woodb_left.cdf": {
+    "img": "img/characters__assets__doors__lvl2_door_townhouse_d_woodb_left.jpg",
+    "v": 1796560787,
+    "back": "img/characters__assets__doors__lvl2_door_townhouse_d_woodb_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_woodb_right.cdf": {
+    "img": "img/characters__assets__doors__lvl2_door_townhouse_d_woodb_right.jpg",
+    "v": 1796560789,
+    "back": "img/characters__assets__doors__lvl2_door_townhouse_d_woodb_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_woodc_left.cdf": {
+    "img": "img/characters__assets__doors__lvl2_door_townhouse_d_woodc_left.jpg",
+    "v": 1796560832,
+    "back": "img/characters__assets__doors__lvl2_door_townhouse_d_woodc_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_woodc_right.cdf": {
+    "img": "img/characters__assets__doors__lvl2_door_townhouse_d_woodc_right.jpg",
+    "v": 1796560833,
+    "back": "img/characters__assets__doors__lvl2_door_townhouse_d_woodc_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_cave_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_cave_right.jpg",
+    "v": 1796560847,
+    "back": "img/characters__assets__doors__lvl3_door_cave_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_e_green_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_e_green_left.jpg",
+    "v": 1796561076,
+    "back": "img/characters__assets__doors__lvl3_door_e_green_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_e_green_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_e_green_right.jpg",
+    "v": 1796561593,
+    "back": "img/characters__assets__doors__lvl3_door_e_green_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_e_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_e_left.jpg",
+    "v": 1796561605,
+    "back": "img/characters__assets__doors__lvl3_door_e_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_e_red_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_e_red_left.jpg",
+    "v": 1796561630,
+    "back": "img/characters__assets__doors__lvl3_door_e_red_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_e_red_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_e_red_right.jpg",
+    "v": 1796561631,
+    "back": "img/characters__assets__doors__lvl3_door_e_red_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_e_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_e_right.jpg",
+    "v": 1796561641,
+    "back": "img/characters__assets__doors__lvl3_door_e_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_f_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_f_left.jpg",
+    "v": 1796561663,
+    "back": "img/characters__assets__doors__lvl3_door_f_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_f_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_f_right.jpg",
+    "v": 1796561665,
+    "back": "img/characters__assets__doors__lvl3_door_f_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_leaf_sedlec_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_leaf_sedlec_left.jpg",
+    "v": 1796561688,
+    "back": "img/characters__assets__doors__lvl3_door_leaf_sedlec_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_prison_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_prison_left.jpg",
+    "v": 1796561722,
+    "back": "img/characters__assets__doors__lvl3_door_prison_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_prison_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_prison_right.jpg",
+    "v": 1796561723,
+    "back": "img/characters__assets__doors__lvl3_door_prison_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_prison_right_cs.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_prison_right_cs.jpg",
+    "v": 1796562127,
+    "back": "img/characters__assets__doors__lvl3_door_prison_right_cs__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_sedlec_a_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_sedlec_a_right.jpg",
+    "v": 1796562129,
+    "back": "img/characters__assets__doors__lvl3_door_sedlec_a_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_black_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_b_black_left.jpg",
+    "v": 1796562130,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_b_black_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_black_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_b_black_right.jpg",
+    "v": 1796562132,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_b_black_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_green_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_b_green_left.jpg",
+    "v": 1796562133,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_b_green_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_green_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_b_green_right.jpg",
+    "v": 1796562135,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_b_green_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_wooda_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_b_wooda_left.jpg",
+    "v": 1796562136,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_b_wooda_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_wooda_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_b_wooda_right.jpg",
+    "v": 1796562137,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_b_wooda_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_woodb_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_b_woodb_left.jpg",
+    "v": 1796562139,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_b_woodb_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_woodb_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_b_woodb_right.jpg",
+    "v": 1796562140,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_b_woodb_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_d_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_d_left.jpg",
+    "v": 1796563274,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_d_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_d_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_d_right.jpg",
+    "v": 1796563276,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_d_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_black_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_g_black_left.jpg",
+    "v": 1796563277,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_g_black_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_black_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_g_black_right.jpg",
+    "v": 1796563279,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_g_black_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_red_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_g_red_left.jpg",
+    "v": 1796563280,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_g_red_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_red_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_g_red_right.jpg",
+    "v": 1796563282,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_g_red_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_wooda_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_g_wooda_left.jpg",
+    "v": 1796563283,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_g_wooda_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_wooda_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_g_wooda_right.jpg",
+    "v": 1796563285,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_g_wooda_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_woodb_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_g_woodb_left.jpg",
+    "v": 1796563287,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_g_woodb_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_woodb_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_door_townhouse_g_woodb_right.jpg",
+    "v": 1796563288,
+    "back": "img/characters__assets__doors__lvl3_door_townhouse_g_woodb_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_doors_double_a_left.cdf": {
+    "img": "img/characters__assets__doors__lvl3_doors_double_a_left.jpg",
+    "v": 1796563761,
+    "back": "img/characters__assets__doors__lvl3_doors_double_a_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl3_doors_double_a_right.cdf": {
+    "img": "img/characters__assets__doors__lvl3_doors_double_a_right.jpg",
+    "v": 1796563763,
+    "back": "img/characters__assets__doors__lvl3_doors_double_a_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_door_h_left.cdf": {
+    "img": "img/characters__assets__doors__lvl4_door_h_left.jpg",
+    "v": 1796563764,
+    "back": "img/characters__assets__doors__lvl4_door_h_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_door_h_long_left.cdf": {
+    "img": "img/characters__assets__doors__lvl4_door_h_long_left.jpg",
+    "v": 1796563766,
+    "back": "img/characters__assets__doors__lvl4_door_h_long_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_door_h_long_right.cdf": {
+    "img": "img/characters__assets__doors__lvl4_door_h_long_right.jpg",
+    "v": 1796563768,
+    "back": "img/characters__assets__doors__lvl4_door_h_long_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_door_h_right.cdf": {
+    "img": "img/characters__assets__doors__lvl4_door_h_right.jpg",
+    "v": 1796563769,
+    "back": "img/characters__assets__doors__lvl4_door_h_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_door_townhouse_g_left.cdf": {
+    "img": "img/characters__assets__doors__lvl4_door_townhouse_g_left.jpg",
+    "v": 1796563771,
+    "back": "img/characters__assets__doors__lvl4_door_townhouse_g_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_door_townhouse_g_right.cdf": {
+    "img": "img/characters__assets__doors__lvl4_door_townhouse_g_right.jpg",
+    "v": 1796563772,
+    "back": "img/characters__assets__doors__lvl4_door_townhouse_g_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_doors_double_a_left.cdf": {
+    "img": "img/characters__assets__doors__lvl4_doors_double_a_left.jpg",
+    "v": 1796563774,
+    "back": "img/characters__assets__doors__lvl4_doors_double_a_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_doors_double_a_right.cdf": {
+    "img": "img/characters__assets__doors__lvl4_doors_double_a_right.jpg",
+    "v": 1796563776,
+    "back": "img/characters__assets__doors__lvl4_doors_double_a_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_doors_f_v1_left.cdf": {
+    "img": "img/characters__assets__doors__lvl4_doors_f_v1_left.jpg",
+    "v": 1796564424,
+    "back": "img/characters__assets__doors__lvl4_doors_f_v1_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_doors_f_v1_right.cdf": {
+    "img": "img/characters__assets__doors__lvl4_doors_f_v1_right.jpg",
+    "v": 1796564425,
+    "back": "img/characters__assets__doors__lvl4_doors_f_v1_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_doors_f_v2_left.cdf": {
+    "img": "img/characters__assets__doors__lvl4_doors_f_v2_left.jpg",
+    "v": 1796564427,
+    "back": "img/characters__assets__doors__lvl4_doors_f_v2_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_doors_f_v2_right.cdf": {
+    "img": "img/characters__assets__doors__lvl4_doors_f_v2_right.jpg",
+    "v": 1796564428,
+    "back": "img/characters__assets__doors__lvl4_doors_f_v2_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_doors_f_v3_left.cdf": {
+    "img": "img/characters__assets__doors__lvl4_doors_f_v3_left.jpg",
+    "v": 1796564430,
+    "back": "img/characters__assets__doors__lvl4_doors_f_v3_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_doors_f_v3_right.cdf": {
+    "img": "img/characters__assets__doors__lvl4_doors_f_v3_right.jpg",
+    "v": 1796564431,
+    "back": "img/characters__assets__doors__lvl4_doors_f_v3_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_doors_g_left.cdf": {
+    "img": "img/characters__assets__doors__lvl4_doors_g_left.jpg",
+    "v": 1796564433,
+    "back": "img/characters__assets__doors__lvl4_doors_g_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_doors_g_right.cdf": {
+    "img": "img/characters__assets__doors__lvl4_doors_g_right.jpg",
+    "v": 1796564434,
+    "back": "img/characters__assets__doors__lvl4_doors_g_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_doors_townhouse_j2_left.cdf": {
+    "img": "img/characters__assets__doors__lvl4_doors_townhouse_j2_left.jpg",
+    "v": 1796564437,
+    "back": "img/characters__assets__doors__lvl4_doors_townhouse_j2_left__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_doors_townhouse_j4_right.cdf": {
+    "img": "img/characters__assets__doors__lvl4_doors_townhouse_j4_right.jpg",
+    "v": 1796564674,
+    "back": "img/characters__assets__doors__lvl4_doors_townhouse_j4_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_doors_townhouse_j5_right.cdf": {
+    "img": "img/characters__assets__doors__lvl4_doors_townhouse_j5_right.jpg",
+    "v": 1796564676,
+    "back": "img/characters__assets__doors__lvl4_doors_townhouse_j5_right__back.jpg"
+  },
+  "objects/characters/assets/doors/lvl4_doors_townhouse_j_left.cdf": {
+    "img": "img/characters__assets__doors__lvl4_doors_townhouse_j_left.jpg",
+    "v": 1796564436,
+    "back": "img/characters__assets__doors__lvl4_doors_townhouse_j_left__back.jpg"
+  },
+  "objects/manmade/common_furniture/barrels/barrel_a.cgf": {
+    "img": "img/manmade__common_furniture__barrels__barrel_a.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/barrels/barrel_a_opened.cgf": {
+    "img": "img/manmade__common_furniture__barrels__barrel_a_opened.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/barrels/barrel_b.cgf": {
+    "img": "img/manmade__common_furniture__barrels__barrel_b.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/barrels/barrel_beer.cgf": {
+    "img": "img/manmade__common_furniture__barrels__barrel_beer.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/barrels/barrel_broken.cgf": {
+    "img": "img/manmade__common_furniture__barrels__barrel_broken.jpg",
+    "note": "Low wreck of staves; partly hidden by grass.",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/barrels/barrel_c.cgf": {
+    "img": "img/manmade__common_furniture__barrels__barrel_c.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/bucket/bucket_a_a.cgf": {
+    "img": "img/manmade__common_furniture__bucket__bucket_a_a.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/bucket/bucket_a_a_water.cgf": {
+    "img": "img/manmade__common_furniture__bucket__bucket_a_a_water.jpg",
+    "note": "Looks like bucket_a_a from this distance; the water is hard to see.",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/bucket/bucket_b.cgf": {
+    "img": "img/manmade__common_furniture__bucket__bucket_b.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/high/chair_fancy.cgf": {
+    "img": "img/manmade__common_furniture__chairs__high__chair_fancy.jpg",
+    "note": "selection box visible, retake",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/high/chair_fancy_a.cgf": {
+    "img": "img/manmade__common_furniture__chairs__high__chair_fancy_a.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/high/chair_fancy_a_pillow_g.cgf": {
+    "img": "img/manmade__common_furniture__chairs__high__chair_fancy_a_pillow_g.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/high/chair_fancy_c_dots.cgf": {
+    "img": "img/manmade__common_furniture__chairs__high__chair_fancy_c_dots.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/high/chair_fancy_d_scrolls.cgf": {
+    "img": "img/manmade__common_furniture__chairs__high__chair_fancy_d_scrolls.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/high/chair_royal_a.cgf": {
+    "img": "img/manmade__common_furniture__chairs__high__chair_royal_a.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/high/chair_rustic_b.cgf": {
+    "img": "img/manmade__common_furniture__chairs__high__chair_rustic_b.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/high/chair_rustic_c.cgf": {
+    "img": "img/manmade__common_furniture__chairs__high__chair_rustic_c.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/high/chair_shabby_a.cgf": {
+    "img": "img/manmade__common_furniture__chairs__high__chair_shabby_a.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/high/sigismund_throne.cgf": {
+    "img": "img/manmade__common_furniture__chairs__high__sigismund_throne.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/low/chair_fancy_b.cgf": {
+    "img": "img/manmade__common_furniture__chairs__low__chair_fancy_b.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/low/chair_rustic_a.cgf": {
+    "img": "img/manmade__common_furniture__chairs__low__chair_rustic_a.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/low/chair_rustic_d.cgf": {
+    "img": "img/manmade__common_furniture__chairs__low__chair_rustic_d.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/low/chair_shabby_b.cgf": {
+    "img": "img/manmade__common_furniture__chairs__low__chair_shabby_b.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/low/chair_trunk.cgf": {
+    "img": "img/manmade__common_furniture__chairs__low__chair_trunk.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/low/chair_trunk_b.cgf": {
+    "img": "img/manmade__common_furniture__chairs__low__chair_trunk_b.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/low/chair_trunk_c.cgf": {
+    "img": "img/manmade__common_furniture__chairs__low__chair_trunk_c.jpg",
+    "v": 1796559494
+  },
+  "objects/manmade/common_furniture/chairs/low/chair_trunk_execution.cgf": {
+    "img": "img/manmade__common_furniture__chairs__low__chair_trunk_execution.jpg",
+    "v": 1796559494
+  }
+}
