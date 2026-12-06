@@ -18,9 +18,9 @@ The data:
 - `data/meshes.json`: every mesh, generated from the game's archives.
 - `data/shots.json`: the photos, keyed by mesh path:
   ```json
-  { "objects/manmade/common_furniture/barrels/barrel_a.cgf": { "img": "img/manmade__common_furniture__barrels__barrel_a.jpg", "note": "" } }
+  { "objects/manmade/common_furniture/barrels/barrel_a.cgf": { "photos": ["img/manmade__common_furniture__barrels__barrel_a.jpg"], "note": "" } }
   ```
-  An optional `"back"` image shows the other side (doors), next to the front in the detail view.
+  `"photos"` is an ordered list: photo 1 is the thumbnail, and photo N is named `...__N.jpg` (photo 1 has no suffix), e.g. `..._barrel_a__2.jpg`. Doors use photo 2 for the back.
   `"unusable": true` hides a mesh that turns out to be a white or green designer placeholder.
 - `img/`: the photos.
 

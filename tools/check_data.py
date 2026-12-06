@@ -8,21 +8,21 @@ from catalogue_files import IMAGES_FOLDER, SHOTS_FILE, image_name, mesh_paths, r
 
 
 def problems(mesh_paths, shots, image_files):
-    """Every shot is for a known mesh and names its images as add_shot.py does; every image is used and exists."""
+    """Every shot is for a known mesh and lists its photos in order under the names add_shot.py gives them; every image is used and exists."""
     found = []
     used_images = set()
     for path, shot in shots.items():
+        photos = shot.get("photos", [])
         if path not in mesh_paths:
             found.append(f"{path}: not in data/meshes.json")
-        if not shot.get("img") and not shot.get("unusable"):
-            found.append(f"{path}: has neither a photo nor unusable")
-        for key, back in (("img", False), ("back", True)):
-            if key not in shot:
-                continue
-            image = shot[key]
+        if "img" in shot or "back" in shot:
+            found.append(f"{path}: uses the old img/back fields")
+        if not photos and not shot.get("unusable"):
+            found.append(f"{path}: has no photos and is not unusable")
+        for position, image in enumerate(photos, start=1):
             used_images.add(image)
-            if image != image_name(path, back):
-                found.append(f"{path}: {key} should be {image_name(path, back)}, not {image}")
+            if image != image_name(path, position):
+                found.append(f"{path}: photo {position} should be {image_name(path, position)}, not {image}")
             if image not in image_files:
                 found.append(f"{path}: {image} is missing")
     found += [f"{image}: not used by any shot" for image in sorted(image_files - used_images)]
