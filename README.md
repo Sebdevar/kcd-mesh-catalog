@@ -56,6 +56,12 @@ The site tests need Node.js 22 or newer and no packages. GitHub Actions runs all
 Level-of-detail copies (`_lod1` and so on), shadow proxies, occluders, collision and dummy meshes, and the
 editor-only folders (`special`, `intermediates`, `helpers`, `ui`, `particles`, `panorama` and a few test folders).
 
+## Changing the site
+
+GitHub Pages lets browsers keep a file for 10 minutes. So that visitors never mix old and new files,
+every local file is loaded with the same `?v=` key: the stylesheet and script in `index.html`, and each
+`import` in `js/`. When you change any of them, raise the number everywhere (the site tests fail if the keys differ).
+
 ## Preview locally
 
 ```
