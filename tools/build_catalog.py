@@ -7,13 +7,13 @@ Reads only the file lists inside the .pak archives (they are zip files): every m
 *Objects*.pak, plus the animated doors (.cdf) in *Characters*.pak, which the editor places like meshes.
 Skips level-of-detail copies, shadow proxies and designer helper folders.
 """
-import json
 import re
 import sys
 import zipfile
 from pathlib import Path
 
-OUTPUT_FILE = Path(__file__).resolve().parent.parent / "data" / "meshes.json"
+from catalogue_files import MESHES_FILE, write_json
+
 DOORS_FOLDER = "objects/characters/assets/doors/"
 
 SKIPPED_FOLDERS = (
@@ -92,9 +92,8 @@ def main(data_dir):
     entries = [catalogue_entry(path) for path in sorted(meshes | doors)
                if is_wanted(path, Path(path).stem)]
 
-    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_FILE.write_text(json.dumps(entries, separators=(",", ":")), encoding="utf-8")
-    print(f"{len(entries)} meshes -> {OUTPUT_FILE}")
+    write_json(MESHES_FILE, entries, compact=True)
+    print(f"{len(entries)} meshes -> {MESHES_FILE}")
 
 
 if __name__ == "__main__":

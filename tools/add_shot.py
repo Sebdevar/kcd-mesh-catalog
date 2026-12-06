@@ -7,18 +7,11 @@
 Copies the image to img/ and records it in data/shots.json.
 """
 import argparse
-import json
 import shutil
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-SHOTS_FILE = ROOT / "data" / "shots.json"
-MESHES_FILE = ROOT / "data" / "meshes.json"
-
-
-def read_json(path, default):
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+from catalogue_files import MESHES_FILE, ROOT, SHOTS_FILE, read_json, write_json
 
 
 def image_name(mesh_path, back):
@@ -66,7 +59,7 @@ def main():
     shots = read_json(SHOTS_FILE, {})
     entry = updated_entry(shots.get(args.mesh_path, {}), image, args.back, args.unusable, " ".join(args.note))
     shots[args.mesh_path] = entry
-    SHOTS_FILE.write_text(json.dumps(dict(sorted(shots.items())), indent=2), encoding="utf-8")
+    write_json(SHOTS_FILE, dict(sorted(shots.items())))
     print(f"{args.mesh_path}: {entry}")
 
 
