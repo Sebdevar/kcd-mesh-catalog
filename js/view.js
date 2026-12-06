@@ -30,16 +30,23 @@ function fillPhotos(box, mesh, shot, withBack) {
 }
 
 /** One filter button per group, largest first; `onSelect(group)` runs on click. */
-export function renderGroups(counts, selectedGroup, onSelect) {
+export function renderGroups(counts, onSelect) {
   const groups = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
   byId("groups").replaceChildren(...groups.map((group) => {
     const button = element("button", "", group);
     button.type = "button";
+    button.dataset.group = group;
     button.append(element("span", "group-count", counts[group]));
-    button.setAttribute("aria-pressed", String(group === selectedGroup));
     button.addEventListener("click", () => onSelect(group));
     return button;
   }));
+}
+
+/** Marks the selected group's button. The buttons stay in place, so keyboard focus is kept. */
+export function showSelectedGroup(selectedGroup) {
+  for (const button of byId("groups").children) {
+    button.setAttribute("aria-pressed", String(button.dataset.group === selectedGroup));
+  }
 }
 
 /** Puts the filters into the search box and checkbox, for filters that came from the address bar. */
@@ -66,9 +73,10 @@ export function renderCards(cards, replace) {
 export function meshCard(mesh, shot, onOpen) {
   const card = element("button", "card");
   card.type = "button";
-  const caption = element("div", "caption");
-  caption.append(element("div", "name", mesh.name), element("div", "folder", mesh.folder));
-  card.append(fillPhotos(element("div", "thumb"), mesh, shot, false), caption);
+  // a button may only hold inline elements, so the card is built from spans (laid out by the stylesheet)
+  const caption = element("span", "caption");
+  caption.append(element("span", "name", mesh.name), element("span", "folder", mesh.folder));
+  card.append(fillPhotos(element("span", "thumb"), mesh, shot, false), caption);
   card.addEventListener("click", () => onOpen(mesh));
   return card;
 }
