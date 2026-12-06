@@ -1,7 +1,7 @@
 // The search filters and their place in the address bar, so a filtered view can be shared as a link:
 //   #q=bucket&g=Furniture&shot=1
 
-import { ALL_GROUPS } from "./catalogue.js";
+import { ALL_GROUPS } from "./catalogue.js?v=9";
 
 export function filtersFromHash(hash) {
   const params = new URLSearchParams(hash.slice(1));

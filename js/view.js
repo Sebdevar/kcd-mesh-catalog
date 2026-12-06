@@ -52,6 +52,10 @@ export function renderResultCount(total, photographed) {
   byId("resultCount").textContent = `${total.toLocaleString()} meshes, ${photographed.toLocaleString()} photographed`;
 }
 
+export function showLoadError(error) {
+  byId("resultCount").textContent = `The catalogue could not be loaded (${error.message}). Try reloading the page.`;
+}
+
 /** Shows `cards` in the grid, after the ones already there unless `replace` is set. */
 export function renderCards(cards, replace) {
   if (replace) byId("grid").replaceChildren(...cards);

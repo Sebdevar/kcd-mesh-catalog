@@ -8,7 +8,8 @@ const byPath = (a, b) => (a.path > b.path) - (a.path < b.path);
 
 async function fetchJson(url) {
   const response = await fetch(url, { cache: "no-cache" });
-  return response.ok ? response.json() : null;
+  if (!response.ok) throw new Error(`${url}: ${response.status} ${response.statusText}`);
+  return response.json();
 }
 
 export class Catalogue {
@@ -20,7 +21,7 @@ export class Catalogue {
 
   static async load() {
     const [meshes, shots] = await Promise.all([fetchJson("data/meshes.json"), fetchJson("data/shots.json")]);
-    return new Catalogue(meshes ?? [], shots ?? {});
+    return new Catalogue(meshes, shots);
   }
 
   shotOf(mesh) {
