@@ -60,6 +60,7 @@ h1 { font: 600 30px/1.1 var(--serif); margin: 0; color: var(--gold); letter-spac
 .thumb { aspect-ratio: 4 / 3; overflow: hidden; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .no-photo { color: var(--faint); font: italic 13px var(--serif); }
+.caption, .caption .name, .caption .folder { display: block; }
 .caption { padding: 9px 11px 11px; word-break: break-word; }
 .caption .name { font-weight: 600; }
 .caption .folder { color: var(--dim); font-size: 12px; margin-top: 2px; }

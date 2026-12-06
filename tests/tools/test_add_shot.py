@@ -22,6 +22,11 @@ class UpdatedEntryTest(unittest.TestCase):
         self.assertEqual((entry["unusable"], entry["note"]), (True, "green placeholder"))
         self.assertNotIn("img", entry)
 
+    def test_unusable_keeps_the_photos(self):
+        # dropping them would leave their files in img/ unused, which check_data.py rejects
+        entry = updated_entry(self.OLD, None, back=False, unusable=True, note="")
+        self.assertEqual((entry["img"], entry["back"], entry["unusable"]), ("old.jpg", "back.jpg", True))
+
 
 if __name__ == "__main__":
     unittest.main()

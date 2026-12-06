@@ -14,8 +14,9 @@ from catalogue_files import ROOT, SHOTS_FILE, image_name, mesh_paths, read_json,
 
 
 def updated_entry(old_entry, image, back, unusable, note):
-    """A back photo is added to the existing entry; anything else replaces it but keeps the back photo."""
-    entry = dict(old_entry) if back else {k: v for k, v in old_entry.items() if k == "back"}
+    """A back photo or the unusable mark is added to the existing entry. A new front photo replaces the
+    entry but keeps the back photo. Photos are never dropped, so no file in img/ is left unused."""
+    entry = dict(old_entry) if back or unusable else {k: v for k, v in old_entry.items() if k == "back"}
     if unusable:
         entry["unusable"] = True
     if image:
