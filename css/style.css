@@ -57,8 +57,12 @@ h1 { font: 600 30px/1.1 var(--serif); margin: 0; color: var(--gold); letter-spac
 .card:hover { border-color: var(--gold-dim); transform: translateY(-2px); }
 .card:focus-visible { outline: 2px solid var(--gold); }
 .thumb, .detail-photos { background: var(--well); display: grid; place-items: center; }
-.thumb { aspect-ratio: 4 / 3; overflow: hidden; }
+.thumb { aspect-ratio: 4 / 3; overflow: hidden; position: relative; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-count {
+  position: absolute; right: 6px; bottom: 6px; padding: 1px 7px; border-radius: 999px;
+  font-size: 11px; color: var(--text); background: rgb(15 13 10 / 0.8); border: 1px solid var(--line);
+}
 .no-photo { color: var(--faint); font: italic 13px var(--serif); }
 .caption, .caption .name, .caption .folder { display: block; }
 .caption { padding: 9px 11px 11px; word-break: break-word; }
@@ -75,8 +79,12 @@ dialog::backdrop { background: rgb(0 0 0 / 0.7); }
 .close { position: absolute; right: 10px; top: 6px; margin: 0; }
 .close button { font-size: 26px; background: none; border: 0; color: var(--dim); }
 .detail-photos { min-height: 160px; }
-.detail-photos img { width: 100%; max-height: 70vh; object-fit: contain; display: block; }
-.detail-photos.two-sides { grid-template-columns: 1fr 1fr; gap: 2px; }
+.detail-photos > img { width: 100%; max-height: 70vh; object-fit: contain; display: block; }
+.gallery-thumbs { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 8px; }
+.gallery-thumbs button { padding: 0; background: var(--well); border: 2px solid var(--line); border-radius: 6px; overflow: hidden; cursor: pointer; }
+.gallery-thumbs button[aria-current="true"] { border-color: var(--gold); }
+.gallery-thumbs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.gallery-thumbs img { width: 72px; height: 54px; object-fit: cover; display: block; }
 .detail-photos .no-photo { font-size: 15px; padding: 50px; }
 .detail-body { padding: 16px 20px 20px; }
 .detail-body h2 { font: 600 22px var(--serif); margin: 0; color: var(--gold); word-break: break-word; }

@@ -18,9 +18,9 @@ The data:
 - `data/meshes.json`: every mesh, generated from the game's archives.
 - `data/shots.json`: the photos, keyed by mesh path:
   ```json
-  { "objects/manmade/common_furniture/barrels/barrel_a.cgf": { "img": "img/manmade__common_furniture__barrels__barrel_a.jpg", "note": "" } }
+  { "objects/manmade/common_furniture/barrels/barrel_a.cgf": { "photos": ["img/manmade__common_furniture__barrels__barrel_a.jpg"], "note": "" } }
   ```
-  An optional `"back"` image shows the other side (doors), next to the front in the detail view.
+  `"photos"` is an ordered list: photo 1 is the thumbnail, and photo N is named `...__N.jpg` (photo 1 has no suffix), e.g. `..._barrel_a__2.jpg`. Doors use photo 2 for the back.
   `"unusable": true` hides a mesh that turns out to be a white or green designer placeholder.
 - `img/`: the photos.
 
@@ -33,13 +33,14 @@ The tools:
 - `tools/add_shot.py`: copies a photo into `img/` and records it in `data/shots.json`, or marks a mesh unusable:
   ```
   python tools/add_shot.py <mesh path> <image file> [note ...]
-  python tools/add_shot.py <mesh path> <image file> --back
+  python tools/add_shot.py <mesh path> <image file> --first             # adds it as photo 1, the thumbnail; the others move down
+  python tools/add_shot.py <mesh path> <image file> --replace <N>      # replaces photo N
   python tools/add_shot.py <mesh path> --unusable [note ...]
   ```
 - `tools/check_data.py`: checks that every photo in `data/shots.json` is for a known mesh, has the expected name and exists in `img/`, and that `img/` holds no unused photos.
 - `tools/stamp_version.py`: adds the cache keys when the site is published (see Publishing).
 - `tools/catalogue_files.py`: what the Python tools share: where the data files live, how photos are named, and reading and writing the JSON.
-- `tools/add_door.ps1`: files a door's front and back screenshots in one go (converts them, then calls `add_shot.py`).
+- `tools/add_door.ps1`: files a door's front and back screenshots as photos 1 and 2 in one go, replacing them on a door that already has them (converts them, then calls `add_shot.py`).
 - `tools/to_jpg.ps1`, `tools/crop.ps1`: convert a screenshot to JPEG, or crop part of one.
 
 ## Tests

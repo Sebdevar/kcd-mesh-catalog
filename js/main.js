@@ -41,12 +41,12 @@ function refresh() {
 
 function renderNextPage() {
   const page = results.slice(renderedCount, renderedCount + CARDS_PER_PAGE);
-  renderCards(page.map((mesh) => meshCard(mesh, catalogue.shotOf(mesh), openDetail)), renderedCount === 0);
+  renderCards(page.map((mesh) => meshCard(mesh, catalogue.photosOf(mesh), catalogue.shotOf(mesh)?.v, openDetail)), renderedCount === 0);
   renderedCount += page.length;
 }
 
 function openDetail(mesh) {
-  showDetail(mesh, catalogue.shotOf(mesh));
+  showDetail(mesh, catalogue.shotOf(mesh), catalogue.photosOf(mesh));
 }
 
 let searchTimer;

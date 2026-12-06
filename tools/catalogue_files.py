@@ -24,7 +24,9 @@ def mesh_paths():
     return {mesh["path"] for mesh in read_json(MESHES_FILE, [])}
 
 
-def image_name(mesh_path, back):
-    """objects/manmade/barrels/barrel_a.cgf -> img/manmade__barrels__barrel_a.jpg (the folder keeps names unique)."""
+def image_name(mesh_path, position):
+    """objects/manmade/barrels/barrel_a.cgf -> img/manmade__barrels__barrel_a.jpg for photo 1, ..._a__2.jpg for photo 2, and so on
+    (the folder keeps names unique)."""
     stem = str(Path(mesh_path).with_suffix("")).replace("\\", "/").removeprefix("objects/")
-    return f"{IMAGES_FOLDER.name}/{stem.replace('/', '__')}{'__back' if back else ''}.jpg"
+    suffix = "" if position == 1 else f"__{position}"
+    return f"{IMAGES_FOLDER.name}/{stem.replace('/', '__')}{suffix}.jpg"

@@ -1,7 +1,8 @@
-"""Add a photo to the catalogue, or mark a mesh unusable.
+"""Add a photo to the catalogue, replace one, or mark a mesh unusable.
 
-    python tools/add_shot.py <mesh path> <image file> [note ...]
-    python tools/add_shot.py <mesh path> <image file> --back   (photo of the other side)
+    python tools/add_shot.py <mesh path> <image file> [note ...]             (adds as the last photo)
+    python tools/add_shot.py <mesh path> <image file> --first [note ...]     (adds as photo 1, the thumbnail)
+    python tools/add_shot.py <mesh path> <image file> --replace N [note ...] (replaces photo N)
     python tools/add_shot.py <mesh path> --unusable [note ...]
 
 Copies the image to img/ and records it in data/shots.json.
@@ -10,17 +11,29 @@ import argparse
 import shutil
 import time
 
-from catalogue_files import ROOT, SHOTS_FILE, image_name, mesh_paths, read_json, write_json
+from catalogue_files import IMAGES_FOLDER, ROOT, SHOTS_FILE, image_name, mesh_paths, read_json, write_json
 
 
-def updated_entry(old_entry, image, back, unusable, note):
-    """A back photo or the unusable mark is added to the existing entry. A new front photo replaces the
-    entry but keeps the back photo. Photos are never dropped, so no file in img/ is left unused."""
-    entry = dict(old_entry) if back or unusable else {k: v for k, v in old_entry.items() if k == "back"}
+def photo_position(count, first, replace):
+    """Where the new photo goes (1-based): last, first, or the number of the photo it replaces."""
+    if replace is not None:
+        if not 1 <= replace <= count:
+            raise ValueError(f"--replace {replace}: the mesh has {count} photo(s)")
+        return replace
+    return 1 if first else count + 1
+
+
+def renames_for_first(mesh_path, count):
+    """The file moves that shift photos 1..count down one, last first so nothing is overwritten."""
+    return [(image_name(mesh_path, n), image_name(mesh_path, n + 1)) for n in range(count, 0, -1)]
+
+
+def updated_entry(old_entry, mesh_path, photo_count, unusable, note):
+    """The entry for a mesh with `photo_count` photos. The old note and unusable mark are kept."""
+    entry = dict(old_entry)
+    entry["photos"] = [image_name(mesh_path, n) for n in range(1, photo_count + 1)]
     if unusable:
         entry["unusable"] = True
-    if image:
-        entry["back" if back else "img"] = image
     if note:
         entry["note"] = note
     entry["v"] = int(time.time())  # changes the image URLs so browsers fetch the new photo
@@ -32,7 +45,9 @@ def main():
     parser.add_argument("mesh_path", type=str.lower)
     parser.add_argument("image", nargs="?")
     parser.add_argument("note", nargs="*")
-    parser.add_argument("--back", action="store_true", help="the photo shows the other side")
+    where = parser.add_mutually_exclusive_group()
+    where.add_argument("--first", action="store_true", help="make this photo 1, the thumbnail")
+    where.add_argument("--replace", type=int, metavar="N", help="replace photo N")
     parser.add_argument("--unusable", action="store_true", help="hide the mesh from the catalogue")
     args = parser.parse_args()
     if args.unusable and args.image:  # no image with --unusable: the first word is part of the note
@@ -44,13 +59,28 @@ def main():
     if args.mesh_path not in mesh_paths():
         parser.error(f"not in data/meshes.json: {args.mesh_path}")
 
-    image = None
-    if args.image:
-        image = image_name(args.mesh_path, args.back)
-        shutil.copyfile(args.image, ROOT / image)
-
     shots = read_json(SHOTS_FILE, {})
-    entry = updated_entry(shots.get(args.mesh_path, {}), image, args.back, args.unusable, " ".join(args.note))
+    old_entry = shots.get(args.mesh_path, {})
+    count = len(old_entry.get("photos", []))
+    if args.image:
+        try:
+            position = photo_position(count, args.first, args.replace)
+        except ValueError as error:
+            parser.error(str(error))
+        incoming = IMAGES_FOLDER / "incoming.tmp"  # copied first: a bad image path then fails before any file moves
+        try:
+            shutil.copyfile(args.image, incoming)
+        except OSError as error:
+            incoming.unlink(missing_ok=True)
+            parser.error(f"cannot copy {args.image}: {error}")
+        if args.first:
+            for old, new in renames_for_first(args.mesh_path, count):
+                (ROOT / old).replace(ROOT / new)
+        incoming.replace(ROOT / image_name(args.mesh_path, position))
+        if args.replace is None:
+            count += 1
+
+    entry = updated_entry(old_entry, args.mesh_path, count, args.unusable, " ".join(args.note))
     shots[args.mesh_path] = entry
     write_json(SHOTS_FILE, dict(sorted(shots.items())))
     print(f"{args.mesh_path}: {entry}")
