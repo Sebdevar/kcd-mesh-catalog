@@ -5,9 +5,9 @@ from catalogue_files import ROOT
 from stamp_version import site_sources, stamped
 
 # Counted independently of the script's own pattern: every import statement, and every href or src
-# that does not point to another site.
+# that does not point to another site or to another page of this one.
 IMPORTS = re.compile(r"^import\b[^;]*?[\"']([^\"']+)[\"']", re.MULTILINE)
-PAGE_LINKS = re.compile(r'(?:href|src)="(?!https?:|#|data:)([^"]+)"')
+PAGE_LINKS = re.compile(r'(?:href|src)="(?!https?:|#|data:|\./"|[\w-]+\.html)([^"]+)"')
 
 
 class StampedTest(unittest.TestCase):
@@ -36,9 +36,16 @@ class SiteFilesTest(unittest.TestCase):
                     self.assertNotIn("?v=", reference, "keys are added at deploy time, not written by hand")
                 self.assertEqual(stamped(text, "abc").count("?v=abc"), len(references))
 
-    def test_page_loads_the_stylesheet_and_the_script(self):
-        index = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertEqual(PAGE_LINKS.findall(index), ["css/style.css", "js/main.js"])
+    def test_pages_load_the_stylesheet_and_their_script(self):
+        for page, script in (("index.html", "js/main.js"), ("upload.html", "js/upload.js")):
+            with self.subTest(page=page):
+                text = (ROOT / page).read_text(encoding="utf-8")
+                self.assertEqual(PAGE_LINKS.findall(text), ["css/style.css", script])
+
+    def test_every_page_is_a_site_source(self):
+        names = [source.name for source in site_sources(ROOT)]
+        self.assertIn("index.html", names)
+        self.assertIn("upload.html", names)
 
 
 if __name__ == "__main__":

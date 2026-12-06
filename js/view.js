@@ -122,6 +122,10 @@ export function showDetail(mesh, shot, photos) {
   byId("detailGroup").textContent = `${mesh.group} · ${mesh.folder}`;
   byId("detailPath").textContent = mesh.path;
   byId("detailNote").textContent = shot?.note ?? "";
+  // only a mesh with no entry at all can take an upload (not one that is blocked or unusable)
+  const uploadLink = byId("detailUpload");
+  if (shot) uploadLink.removeAttribute("href");
+  else uploadLink.href = `upload.html?mesh=${encodeURIComponent(mesh.path)}`;
   const copyButton = byId("copyPath");
   copyButton.textContent = "Copy path";
   copyButton.onclick = async () => {

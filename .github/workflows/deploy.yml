@@ -31,7 +31,7 @@ jobs:
       - name: Copy the site's files
         run: |
           mkdir _site
-          cp -r index.html .nojekyll css js data img _site/
+          cp -r *.html .nojekyll css js data img _site/
       - name: Add cache keys
         run: python tools/stamp_version.py _site "${GITHUB_SHA::7}"
 
