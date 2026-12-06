@@ -11,7 +11,7 @@ import argparse
 import shutil
 import time
 
-from catalogue_files import ROOT, SHOTS_FILE, image_name, mesh_paths, read_json, write_json
+from catalogue_files import IMAGES_FOLDER, ROOT, SHOTS_FILE, image_name, mesh_paths, read_json, write_json
 
 
 def photo_position(count, first, replace):
@@ -67,10 +67,16 @@ def main():
             position = photo_position(count, args.first, args.replace)
         except ValueError as error:
             parser.error(str(error))
+        incoming = IMAGES_FOLDER / "incoming.tmp"  # copied first: a bad image path then fails before any file moves
+        try:
+            shutil.copyfile(args.image, incoming)
+        except OSError as error:
+            incoming.unlink(missing_ok=True)
+            parser.error(f"cannot copy {args.image}: {error}")
         if args.first:
             for old, new in renames_for_first(args.mesh_path, count):
                 (ROOT / old).replace(ROOT / new)
-        shutil.copyfile(args.image, ROOT / image_name(args.mesh_path, position))
+        incoming.replace(ROOT / image_name(args.mesh_path, position))
         if args.replace is None:
             count += 1
 
