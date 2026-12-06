@@ -13,6 +13,13 @@
     ],
     "v": 1796585858
   },
+  "objects/characters/assets/doors/lvl1_door_a_left_plague.cdf": {
+    "photos": [
+      "img/characters__assets__doors__lvl1_door_a_left_plague.jpg",
+      "img/characters__assets__doors__lvl1_door_a_left_plague__2.jpg"
+    ],
+    "v": 1796585908
+  },
   "objects/characters/assets/doors/lvl1_door_b_bright_right.cdf": {
     "v": 1796559915,
     "photos": [
