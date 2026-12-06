@@ -1,144 +1,170 @@
 // The catalogue: data/meshes.json (every mesh, from tools/build_catalog.py) joined with
-// data/shots.json (photos taken in the editor: { "<mesh path>": { "img": "img/x.jpg", "note": "" } }).
-const PAGE = 120;
-const state = { all: [], shots: {}, group: "All", q: "", shotOnly: false, list: [], shown: 0 };
-const $ = (id) => document.getElementById(id);
+// data/shots.json (photos taken in the editor, keyed by mesh path; see README.md).
+const CARDS_PER_PAGE = 120;
+
+const state = {
+  meshes: [],          // every usable mesh
+  shots: {},           // mesh path -> { img, back?, note?, v?, unusable? }
+  group: "All",
+  query: "",
+  photographedOnly: false,
+  visible: [],         // meshes matching the current filters, in display order
+  rendered: 0,         // how many of `visible` are on the page
+};
+
+const byId = (id) => document.getElementById(id);
+const el = (tag, className = "", text = "") => Object.assign(document.createElement(tag), { className, textContent: text });
+const shotOf = (mesh) => state.shots[mesh.path];
+const byPath = (a, b) => (a.path > b.path) - (a.path < b.path);
+// `v` changes whenever a photo is replaced, so the browser does not show a cached copy
+const photoUrl = (file, shot) => (shot.v ? `${file}?v=${shot.v}` : file);
 
 async function load() {
-  const [meshes, shots] = await Promise.all([
-    fetch("data/meshes.json", { cache: "no-cache" }).then((r) => r.json()),
-    fetch("data/shots.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-  ]);
-  state.shots = shots;
+  const fetchJson = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null));
+  const [meshes, shots] = await Promise.all([fetchJson("data/meshes.json"), fetchJson("data/shots.json")]);
+  state.shots = shots ?? {};
   // meshes marked unusable after a look in the game stay out of the catalogue
-  state.all = meshes.filter((m) => !(shots[m.path] && shots[m.path].unusable));
-  readHash();
+  state.meshes = meshes.filter((mesh) => !shotOf(mesh)?.unusable);
+  readFiltersFromUrl();
 }
 
-function readHash() {
-  const p = new URLSearchParams(location.hash.slice(1));
-  state.q = p.get("q") || "";
-  state.group = p.get("g") || "All";
-  state.shotOnly = p.get("shot") === "1";
-  $("q").value = state.q;
-  $("shotOnly").checked = state.shotOnly;
-  renderGroups();
-  apply();
+// ---- filters and the URL ----------------------------------------------------------------
+
+function readFiltersFromUrl() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  state.query = params.get("q") ?? "";
+  state.group = params.get("g") ?? "All";
+  state.photographedOnly = params.get("shot") === "1";
+  byId("search").value = state.query;
+  byId("photographedOnly").checked = state.photographedOnly;
+  update();
 }
+
+function writeFiltersToUrl() {
+  const params = new URLSearchParams();
+  if (state.query) params.set("q", state.query);
+  if (state.group !== "All") params.set("g", state.group);
+  if (state.photographedOnly) params.set("shot", "1");
+  history.replaceState(null, "", params.size ? `#${params}` : location.pathname);
+}
+
+function matchingMeshes() {
+  const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
+  return state.meshes
+    .filter((mesh) =>
+      (state.group === "All" || mesh.group === state.group) &&
+      (!state.photographedOnly || shotOf(mesh)) &&
+      words.every((word) => mesh.path.includes(word)))
+    // photographed meshes first, then by path
+    .sort((a, b) => !!shotOf(b) - !!shotOf(a) || byPath(a, b));
+}
+
+function update() {
+  state.visible = matchingMeshes();
+  writeFiltersToUrl();
+  renderGroups();
+  renderCount();
+  byId("grid").replaceChildren();
+  state.rendered = 0;
+  renderNextPage();
+}
+
+// ---- rendering ---------------------------------------------------------------------------
 
 function renderGroups() {
-  const counts = {};
-  for (const m of state.all) counts[m.group] = (counts[m.group] || 0) + 1;
-  const names = ["All", ...Object.keys(counts).sort((a, b) => counts[b] - counts[a])];
-  $("groups").replaceChildren(...names.map((g) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = g;
-    const n = document.createElement("span");
-    n.className = "n";
-    n.textContent = g === "All" ? state.all.length : counts[g];
-    b.append(n);
-    b.setAttribute("aria-pressed", String(g === state.group));
-    b.addEventListener("click", () => { state.group = g; renderGroups(); apply(); });
-    return b;
+  const counts = { All: state.meshes.length };
+  for (const mesh of state.meshes) counts[mesh.group] = (counts[mesh.group] ?? 0) + 1;
+  const groups = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);  // "All" is the largest
+  byId("groups").replaceChildren(...groups.map((group) => {
+    const button = el("button", "", group);
+    button.type = "button";
+    button.append(el("span", "group-count", counts[group]));
+    button.setAttribute("aria-pressed", String(group === state.group));
+    button.addEventListener("click", () => { state.group = group; update(); });
+    return button;
   }));
 }
 
-function apply() {
-  const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-  state.list = state.all.filter((m) =>
-    (state.group === "All" || m.group === state.group) &&
-    (!state.shotOnly || state.shots[m.path]) &&
-    words.every((w) => m.path.includes(w)));
-  // photographed meshes first, then by path
-  state.list.sort((a, b) => (!!state.shots[b.path] - !!state.shots[a.path]) || (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
-  const photos = state.list.filter((m) => state.shots[m.path]).length;
-  $("count").textContent = `${state.list.length.toLocaleString()} meshes, ${photos} photographed`;
-  const p = new URLSearchParams();
-  if (state.q) p.set("q", state.q);
-  if (state.group !== "All") p.set("g", state.group);
-  if (state.shotOnly) p.set("shot", "1");
-  history.replaceState(null, "", p.toString() ? `#${p}` : location.pathname);
-  $("grid").replaceChildren();
-  state.shown = 0;
-  more();
+function renderCount() {
+  const photographed = state.visible.filter(shotOf).length;
+  byId("resultCount").textContent = `${state.visible.length.toLocaleString()} meshes, ${photographed} photographed`;
 }
 
-function more() {
-  const next = state.list.slice(state.shown, state.shown + PAGE);
-  state.shown += next.length;
-  $("grid").append(...next.map(card));
+function renderNextPage() {
+  const page = state.visible.slice(state.rendered, state.rendered + CARDS_PER_PAGE);
+  state.rendered += page.length;
+  byId("grid").append(...page.map(meshCard));
 }
 
-function thumb(m, cls) {
-  const box = document.createElement("div");
-  box.className = cls;
-  const s = state.shots[m.path];
-  if (s && s.img) {
-    const img = document.createElement("img");
-    img.src = s.img + (s.v ? `?v=${s.v}` : "");
-    img.alt = m.name;
-    img.loading = "lazy";
-    box.append(img);
-  } else {
-    const t = document.createElement("span");
-    t.className = "none";
-    t.textContent = "not photographed yet";
-    box.append(t);
+function photo(file, shot, alt) {
+  const img = el("img");
+  img.src = photoUrl(file, shot);
+  img.alt = alt;
+  img.loading = "lazy";
+  return img;
+}
+
+// The mesh's photo(s), or a placeholder. `withBack` adds the other side when there is one (doors).
+function photoBox(mesh, className, withBack) {
+  const box = el("div", className);
+  const shot = shotOf(mesh);
+  if (!shot?.img) {
+    box.append(el("span", "no-photo", "not photographed yet"));
+    return box;
+  }
+  box.append(photo(shot.img, shot, mesh.name));
+  if (withBack && shot.back) {
+    box.append(photo(shot.back, shot, `${mesh.name}, other side`));
+    box.classList.add("two-sides");
   }
   return box;
 }
 
-function card(m) {
-  const b = document.createElement("button");
-  b.className = "card";
-  b.type = "button";
-  const meta = document.createElement("div");
-  meta.className = "meta";
-  const name = document.createElement("div");
-  name.className = "name";
-  name.textContent = m.name;
-  const folder = document.createElement("div");
-  folder.className = "folder";
-  folder.textContent = m.folder;
-  meta.append(name, folder);
-  b.append(thumb(m, "thumb"), meta);
-  b.addEventListener("click", () => openDetail(m));
-  return b;
+function meshCard(mesh) {
+  const card = el("button", "card");
+  card.type = "button";
+  const caption = el("div", "caption");
+  caption.append(el("div", "name", mesh.name), el("div", "folder", mesh.folder));
+  card.append(photoBox(mesh, "thumb", false), caption);
+  card.addEventListener("click", () => openDetail(mesh));
+  return card;
 }
 
-function openDetail(m) {
-  const box = Object.assign(thumb(m, "detail-img"), { id: "dImg" });
-  const s = state.shots[m.path];
-  if (s && s.img && s.back) {
-    // doors and other two-sided items: front and back side by side
-    const img = document.createElement("img");
-    img.src = s.back + (s.v ? `?v=${s.v}` : "");
-    img.alt = `${m.name}, other side`;
-    box.append(img);
-    box.classList.add("two");
-  }
-  $("dImg").replaceWith(box);
-  $("dName").textContent = m.name;
-  $("dGroup").textContent = `${m.group} · ${m.folder}`;
-  $("dPath").textContent = m.path;
-  $("dNote").textContent = (state.shots[m.path] && state.shots[m.path].note) || "";
-  $("dCopy").textContent = "Copy path";
-  $("detail").showModal();
+function openDetail(mesh) {
+  const photos = photoBox(mesh, "detail-photos", true);
+  photos.id = "detailPhotos";
+  byId("detailPhotos").replaceWith(photos);
+  byId("detailName").textContent = mesh.name;
+  byId("detailGroup").textContent = `${mesh.group} · ${mesh.folder}`;
+  byId("detailPath").textContent = mesh.path;
+  byId("detailNote").textContent = shotOf(mesh)?.note ?? "";
+  byId("copyPath").textContent = "Copy path";
+  byId("detail").showModal();
 }
 
-$("dCopy").addEventListener("click", async () => {
-  await navigator.clipboard.writeText($("dPath").textContent);
-  $("dCopy").textContent = "Copied";
+// ---- events ------------------------------------------------------------------------------
+
+byId("copyPath").addEventListener("click", async () => {
+  await navigator.clipboard.writeText(byId("detailPath").textContent);
+  byId("copyPath").textContent = "Copied";
 });
-let timer;
-$("q").addEventListener("input", (e) => {
-  clearTimeout(timer);
-  timer = setTimeout(() => { state.q = e.target.value.trim(); apply(); }, 150);
+
+let searchDelay;
+byId("search").addEventListener("input", (event) => {
+  clearTimeout(searchDelay);
+  searchDelay = setTimeout(() => { state.query = event.target.value.trim(); update(); }, 150);
 });
-$("shotOnly").addEventListener("change", (e) => { state.shotOnly = e.target.checked; apply(); });
-window.addEventListener("hashchange", () => { if (state.all.length) readHash(); });
-new IntersectionObserver((es) => { if (es[0].isIntersecting && state.shown < state.list.length) more(); },
-  { rootMargin: "800px" }).observe($("more"));
+
+byId("photographedOnly").addEventListener("change", (event) => {
+  state.photographedOnly = event.target.checked;
+  update();
+});
+
+window.addEventListener("hashchange", () => { if (state.meshes.length) readFiltersFromUrl(); });
+
+// load the next page of cards when the end of the grid comes into view
+new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting && state.rendered < state.visible.length) renderNextPage();
+}, { rootMargin: "800px" }).observe(byId("loadMore"));
 
 load();

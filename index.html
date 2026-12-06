@@ -4,40 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KCD2 Map Editor Mesh Catalogue</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-<header class="top">
-  <div class="title">
-    <h1>Mesh Catalogue</h1>
-    <p class="sub">Every placeable mesh in the Kingdom Come: Deliverance II map editor, with photos as they are taken.</p>
-  </div>
-  <div class="tools">
-    <input id="q" type="search" placeholder="Search names and folders, e.g. bucket, barrels/, well" autocomplete="off" spellcheck="false">
-    <label class="toggle"><input id="shotOnly" type="checkbox"> Photographed only</label>
+<header class="top-bar">
+  <h1>Mesh Catalogue</h1>
+  <p class="subtitle">Every placeable mesh in the Kingdom Come: Deliverance II map editor, with photos as they are taken.</p>
+  <div class="filters">
+    <input id="search" type="search" placeholder="Search names and folders, e.g. bucket, barrels/, well" autocomplete="off" spellcheck="false">
+    <label class="toggle"><input id="photographedOnly" type="checkbox"> Photographed only</label>
   </div>
   <nav id="groups" class="groups" aria-label="Groups"></nav>
-  <p id="count" class="count"></p>
+  <p id="resultCount" class="result-count"></p>
 </header>
 
 <main id="grid" class="grid"></main>
-<div id="more" class="more"></div>
+<div id="loadMore" class="load-more"></div>
 
 <dialog id="detail">
   <form method="dialog" class="close"><button aria-label="Close">×</button></form>
-  <div class="detail-img" id="dImg"></div>
+  <div id="detailPhotos" class="detail-photos"></div>
   <div class="detail-body">
-    <h2 id="dName"></h2>
-    <p class="group" id="dGroup"></p>
-    <div class="pathrow">
-      <code id="dPath"></code>
-      <button id="dCopy" type="button">Copy path</button>
+    <h2 id="detailName"></h2>
+    <p id="detailGroup" class="detail-group"></p>
+    <div class="path-row">
+      <code id="detailPath"></code>
+      <button id="copyPath" type="button">Copy path</button>
     </div>
     <p class="hint">Type the name into the editor's mesh search ("Search the game's meshes") to place it.</p>
-    <p id="dNote" class="note"></p>
+    <p id="detailNote" class="note"></p>
   </div>
 </dialog>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

@@ -1,16 +1,40 @@
-# Crop part of a row photo into its own file.
+# Crop part of a photo (e.g. one item from a row of items) into its own JPEG.
 #   powershell -File tools/crop.ps1 <source.jpg> <x> <y> <width> <height> <dest.jpg>
-param([string]$Src, [int]$X, [int]$Y, [int]$W, [int]$H, [string]$Dest)
+param(
+  [Parameter(Mandatory)] [string]$Source,
+  [Parameter(Mandatory)] [int]$X,
+  [Parameter(Mandatory)] [int]$Y,
+  [Parameter(Mandatory)] [int]$Width,
+  [Parameter(Mandatory)] [int]$Height,
+  [Parameter(Mandatory)] [string]$Destination
+)
+$ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
-$img = [System.Drawing.Image]::FromFile($Src)
-$X = [Math]::Max(0, $X); $Y = [Math]::Max(0, $Y)
-$W = [Math]::Min($W, $img.Width - $X); $H = [Math]::Min($H, $img.Height - $Y)
-$out = New-Object System.Drawing.Bitmap $W, $H
-$g = [System.Drawing.Graphics]::FromImage($out)
-$g.DrawImage($img, (New-Object System.Drawing.Rectangle 0, 0, $W, $H), (New-Object System.Drawing.Rectangle $X, $Y, $W, $H), [System.Drawing.GraphicsUnit]::Pixel)
-$codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq "image/jpeg" }
-$params = New-Object System.Drawing.Imaging.EncoderParameters 1
-$params.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 90L
-$out.Save($Dest, $codec, $params)
-$g.Dispose(); $out.Dispose(); $img.Dispose()
-"$Dest ${W}x${H}"
+
+$sourceImage = [System.Drawing.Image]::FromFile((Resolve-Path $Source))
+try {
+  # keep the crop inside the source image
+  $X = [Math]::Max(0, $X)
+  $Y = [Math]::Max(0, $Y)
+  $Width = [Math]::Min($Width, $sourceImage.Width - $X)
+  $Height = [Math]::Min($Height, $sourceImage.Height - $Y)
+
+  $cropped = New-Object System.Drawing.Bitmap $Width, $Height
+  $canvas = [System.Drawing.Graphics]::FromImage($cropped)
+  try {
+    $target = New-Object System.Drawing.Rectangle 0, 0, $Width, $Height
+    $area = New-Object System.Drawing.Rectangle $X, $Y, $Width, $Height
+    $canvas.DrawImage($sourceImage, $target, $area, [System.Drawing.GraphicsUnit]::Pixel)
+
+    $jpegCodec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq "image/jpeg" }
+    $quality = New-Object System.Drawing.Imaging.EncoderParameters 1
+    $quality.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 90L
+    $cropped.Save($Destination, $jpegCodec, $quality)
+    "$Destination ${Width}x${Height}"
+  } finally {
+    $canvas.Dispose()
+    $cropped.Dispose()
+  }
+} finally {
+  $sourceImage.Dispose()
+}

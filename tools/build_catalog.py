@@ -1,23 +1,22 @@
-"""Build data/meshes.json from the game's object archives.
+"""Build data/meshes.json from the game's archives.
 
 Usage:
     python tools/build_catalog.py "E:/steamlibrary/steamapps/common/kingdomcomedeliverance2/Data"
 
-Reads only the file lists inside IPL_Objects-part*.pak (they are zip files), plus the
-animated doors (.cdf) from IPL_Characters-part*.pak.
+Reads only the file lists inside the .pak archives (they are zip files): every mesh (.cgf) in
+*Objects*.pak, plus the animated doors (.cdf) in *Characters*.pak, which the editor places like meshes.
 Skips level-of-detail copies, shadow proxies and designer helper folders.
 """
-import glob
 import json
-import os
 import re
 import sys
 import zipfile
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "data", "meshes.json")
+OUTPUT_FILE = Path(__file__).resolve().parent.parent / "data" / "meshes.json"
+DOORS_FOLDER = "objects/characters/assets/doors/"
 
-SKIP_PREFIXES = (
+SKIPPED_FOLDERS = (
     "objects/special/",
     "objects/intermediates/",
     "objects/custom_hlods/",
@@ -31,11 +30,12 @@ SKIP_PREFIXES = (
     "objects/test_souradnice/",
     "objects/uberlods/",
 )
-SKIP_WORDS = ("proxy", "occluder", "collision", "dummy")
+SKIPPED_NAME_WORDS = ("proxy", "occluder", "collision", "dummy")
+LOD_COPY = re.compile(r"_lod\d")
 
-# top-level groups shown as filters on the site
+# The filter buttons on the site, first matching folder wins.
 GROUPS = [
-    ("objects/characters/assets/doors/", "Doors"),
+    (DOORS_FOLDER, "Doors"),
     ("objects/manmade/common_fixtures/doors/", "Doors"),
     ("objects/manmade/structures/", "Structures"),
     ("objects/manmade/common_furniture/", "Furniture"),
@@ -54,52 +54,47 @@ GROUPS = [
     ("objects/natural/stones/", "Rocks"),
     ("objects/natural/", "Nature"),
     ("objects/quest_items/", "Quest items"),
-    ("", "Other"),
 ]
 
 
+def files_in_archives(data_dir, archive_pattern):
+    """Lower-case, forward-slash paths of every file in the matching archives."""
+    for archive in sorted(Path(data_dir).glob(archive_pattern)):
+        with zipfile.ZipFile(archive) as zip_file:
+            for name in zip_file.namelist():
+                yield name.replace("\\", "/").lower()
+
+
+def is_wanted(path, name):
+    return not (path.startswith(SKIPPED_FOLDERS)
+                or LOD_COPY.search(name)
+                or any(word in name for word in SKIPPED_NAME_WORDS))
+
+
 def group_of(path):
-    for prefix, name in GROUPS:
-        if path.startswith(prefix):
-            return name
-    return "Other"
+    return next((group for folder, group in GROUPS if path.startswith(folder)), "Other")
+
+
+def catalogue_entry(path):
+    folder, _, file_name = path.rpartition("/")
+    return {
+        "path": path,
+        "name": Path(file_name).stem,
+        "folder": folder.removeprefix("objects/"),
+        "group": group_of(path),
+    }
 
 
 def main(data_dir):
-    paths = set()
-    for pak in sorted(glob.glob(os.path.join(data_dir, "*Objects*.pak"))):
-        with zipfile.ZipFile(pak) as z:
-            for name in z.namelist():
-                n = name.replace("\\", "/").lower()
-                if n.endswith(".cgf"):
-                    paths.add(n)
-    # animated doors are character files (.cdf); the editor places them like meshes
-    for pak in sorted(glob.glob(os.path.join(data_dir, "*Characters*.pak"))):
-        with zipfile.ZipFile(pak) as z:
-            for name in z.namelist():
-                n = name.replace("\\", "/").lower()
-                if n.startswith("objects/characters/assets/doors/") and n.endswith(".cdf"):
-                    paths.add(n)
+    meshes = {path for path in files_in_archives(data_dir, "*Objects*.pak") if path.endswith(".cgf")}
+    doors = {path for path in files_in_archives(data_dir, "*Characters*.pak")
+             if path.startswith(DOORS_FOLDER) and path.endswith(".cdf")}
+    entries = [catalogue_entry(path) for path in sorted(meshes | doors)
+               if is_wanted(path, Path(path).stem)]
 
-    items = []
-    for p in sorted(paths):
-        leaf = p.rsplit("/", 1)[-1][:-4]
-        if re.search(r"_lod\d", leaf) or p.startswith(SKIP_PREFIXES):
-            continue
-        if any(w in leaf for w in SKIP_WORDS):
-            continue
-        folder = p.rsplit("/", 1)[0]
-        items.append({
-            "path": p,
-            "name": leaf,
-            "folder": folder[len("objects/"):] if folder.startswith("objects/") else folder,
-            "group": group_of(p),
-        })
-
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(items, f, separators=(",", ":"))
-    print(f"{len(items)} meshes -> {os.path.normpath(OUT)}")
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text(json.dumps(entries, separators=(",", ":")), encoding="utf-8")
+    print(f"{len(entries)} meshes -> {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":
