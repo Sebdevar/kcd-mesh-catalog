@@ -7,27 +7,25 @@ function element(tag, className = "", text = "") {
   return Object.assign(document.createElement(tag), { className, textContent: text });
 }
 
-function photo(file, shot, alt) {
-  // `v` changes whenever a photo is replaced, so the browser does not show a cached copy
+function photo(file, version, alt) {
+  // `version` changes whenever a photo is replaced, so the browser does not show a cached copy
   const img = element("img");
-  img.src = shot.v ? `${file}?v=${shot.v}` : file;
+  img.src = version ? `${file}?v=${version}` : file;
   img.alt = alt;
   img.loading = "lazy";
   return img;
 }
 
-/** The mesh's photo, or a placeholder. `withBack` adds the other side when there is one (doors). */
-function photoBox(mesh, shot, className, withBack) {
-  const box = element("div", className);
+/** Fills `box` with the mesh's photo, or a placeholder. `withBack` adds the other side when there is one (doors). */
+function fillPhotos(box, mesh, shot, withBack) {
+  const showBack = Boolean(withBack && shot?.back);
+  box.classList.toggle("two-sides", showBack);
   if (!shot?.img) {
-    box.append(element("span", "no-photo", "not photographed yet"));
+    box.replaceChildren(element("span", "no-photo", "not photographed yet"));
     return box;
   }
-  box.append(photo(shot.img, shot, mesh.name));
-  if (withBack && shot.back) {
-    box.append(photo(shot.back, shot, `${mesh.name}, other side`));
-    box.classList.add("two-sides");
-  }
+  box.replaceChildren(photo(shot.img, shot.v, mesh.name));
+  if (showBack) box.append(photo(shot.back, shot.v, `${mesh.name}, other side`));
   return box;
 }
 
@@ -54,15 +52,13 @@ export function meshCard(mesh, shot, onOpen) {
   card.type = "button";
   const caption = element("div", "caption");
   caption.append(element("div", "name", mesh.name), element("div", "folder", mesh.folder));
-  card.append(photoBox(mesh, shot, "thumb", false), caption);
+  card.append(fillPhotos(element("div", "thumb"), mesh, shot, false), caption);
   card.addEventListener("click", () => onOpen(mesh));
   return card;
 }
 
 export function showDetail(mesh, shot) {
-  const photos = photoBox(mesh, shot, "detail-photos", true);
-  photos.id = "detailPhotos";
-  byId("detailPhotos").replaceWith(photos);
+  fillPhotos(byId("detailPhotos"), mesh, shot, true);
   byId("detailName").textContent = mesh.name;
   byId("detailGroup").textContent = `${mesh.group} · ${mesh.folder}`;
   byId("detailPath").textContent = mesh.path;

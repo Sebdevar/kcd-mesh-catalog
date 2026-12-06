@@ -36,9 +36,20 @@ The tools:
   python tools/add_shot.py <mesh path> <image file> --back
   python tools/add_shot.py <mesh path> --unusable [note ...]
   ```
+- `tools/check_data.py`: checks that every photo in `data/shots.json` is for a known mesh, has the expected name and exists in `img/`, and that `img/` holds no unused photos.
 - `tools/catalogue_files.py`: the data file locations and JSON helpers both Python tools share.
 - `tools/add_door.ps1`: files a door's front and back screenshots in one go (converts them, then calls `add_shot.py`).
 - `tools/to_jpg.ps1`, `tools/crop.ps1`: convert a screenshot to JPEG, or crop part of one.
+
+## Tests
+
+```
+python -m unittest discover -s tests -t .
+npm test
+python tools/check_data.py
+```
+
+The site tests need Node.js 22 or newer and no packages. GitHub Actions runs all three on every pull request (`.github/workflows/ci.yml`).
 
 ## What is left out
 
