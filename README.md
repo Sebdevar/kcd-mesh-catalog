@@ -22,7 +22,8 @@ The data:
   ```
   `"photos"` is an ordered list: photo 1 is the thumbnail, and photo N is named `...__N.jpg` (photo 1 has no suffix), e.g. `..._barrel_a__2.jpg`. Doors use photo 2 for the back.
   `"unusable": true` hides a mesh that turns out to be a white or green designer placeholder.
-- `img/`: the photos.
+  `"blocked": true` (with no photos) marks a mesh whose photos were taken down with `tools/remove_photos.py`: it shows as not photographed, and uploads to it are refused. Delete the entry to allow uploads again.
+- `img/`: the photos. Every photo is taken against the editor's green background; `tools/check_data.py` refuses one that is not (see below).
 
 The tools:
 
@@ -37,7 +38,12 @@ The tools:
   python tools/add_shot.py <mesh path> <image file> --replace <N>      # replaces photo N
   python tools/add_shot.py <mesh path> --unusable [note ...]
   ```
-- `tools/check_data.py`: checks that every photo in `data/shots.json` is for a known mesh, has the expected name and exists in `img/`, and that `img/` holds no unused photos.
+- `tools/check_data.py`: checks that every photo in `data/shots.json` is for a known mesh, has the expected name and exists in `img/`, that `img/` holds no unused photos, and that every photo has a green background.
+- `tools/green.py`: the green background check. It samples the pixels 1 pixel in from each edge, 60 per side, and counts those that are green in hue, saturation and value (HSV): hue 0.25 to 0.45, saturation at least 0.55, value at least 0.12. A photo passes when at least 80% of the samples are green.
+- `tools/remove_photos.py`: takes a mesh's photos down and blocks it:
+  ```
+  python tools/remove_photos.py <mesh path>
+  ```
 - `tools/stamp_version.py`: adds the cache keys when the site is published (see Publishing).
 - `tools/catalogue_files.py`: what the Python tools share: where the data files live, how photos are named, and reading and writing the JSON.
 - `tools/add_door.ps1`: files a door's front and back screenshots as photos 1 and 2 in one go, replacing them on a door that already has them (converts them, then calls `add_shot.py`).
@@ -51,7 +57,7 @@ npm test
 python tools/check_data.py
 ```
 
-The site tests need Node.js 22 or newer and no packages. GitHub Actions runs all three on every pull request (`.github/workflows/ci.yml`).
+The tools need Pillow (`python -m pip install -r requirements.txt`). The site tests need Node.js 22 or newer and no packages. GitHub Actions runs all three on every pull request (`.github/workflows/ci.yml`).
 
 ## What is left out
 
