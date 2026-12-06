@@ -1,0 +1,75 @@
+name: Upload guard
+
+# Approves an upload pull request from the relay's GitHub App when it only adds photos for a mesh that had none,
+# and turns on auto-merge, so it merges once CI passes. Anything else waits for a person.
+#
+# pull_request_target runs main's version of this workflow and of tools/upload_guard.py. The pull request's
+# code is never checked out or run: its file list and shots.json are read through the API as data.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: upload-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    if: >-
+      startsWith(github.event.pull_request.head.ref, 'upload/') &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == vars.UPLOAD_BOT_LOGIN
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      BRANCH: ${{ github.event.pull_request.head.ref }}
+    steps:
+      - uses: actions/checkout@v7 # main, not the pull request
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Read the pull request
+        run: |
+          gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | {filename, status}' | jq -s . > "$RUNNER_TEMP/files.json"
+          gh api "repos/$REPO/contents/data/shots.json?ref=$HEAD_SHA" -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/head_shots.json"
+
+      - name: Check it
+        id: check
+        continue-on-error: true
+        run: python tools/upload_guard.py "$RUNNER_TEMP/files.json" "$RUNNER_TEMP/head_shots.json" "$BRANCH" | tee "$RUNNER_TEMP/result.txt"; exit "${PIPESTATUS[0]}"
+
+      - name: Approve
+        if: steps.check.outcome == 'success'
+        run: |
+          gh pr review "$PR" -R "$REPO" --approve --body "The upload guard checked this pull request: it only adds photos for a mesh that had none. It merges once CI passes."
+
+      - name: Sign in as the upload App
+        if: steps.check.outcome == 'success'
+        id: app
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.UPLOAD_APP_ID }}
+          private-key: ${{ secrets.UPLOAD_APP_PRIVATE_KEY }}
+
+      # with the App's token rather than this workflow's, so the merge starts the deploy workflow
+      - name: Merge once CI passes
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: gh pr merge "$PR" -R "$REPO" --auto --squash
+
+      - name: Explain why it waits for a person
+        if: steps.check.outcome == 'failure'
+        run: |
+          { echo "The upload guard did not approve this pull request, so it waits for a person:"; echo; cat "$RUNNER_TEMP/result.txt"; } > "$RUNNER_TEMP/comment.md"
+          gh pr comment "$PR" -R "$REPO" --body-file "$RUNNER_TEMP/comment.md"
+          exit 1
