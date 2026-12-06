@@ -1,0 +1,13 @@
+# The upload relay. See relay/README.md.
+name = "kcd-mesh-upload"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+REPO = "Sebdevar/kcd-mesh-catalog"
+ALLOWED_ORIGINS = "https://sebdevar.github.io,http://localhost:8765"
+
+# daily upload counts; create it with `npx wrangler kv namespace create LIMITS` and paste its id here
+[[kv_namespaces]]
+binding = "LIMITS"
+id = "PASTE_THE_KV_NAMESPACE_ID_HERE"
