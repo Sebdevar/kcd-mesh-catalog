@@ -545,5 +545,14 @@
     "photos": [
       "img/manmade__common_furniture__chairs__low__chair_trunk_execution.jpg"
     ]
+  },
+  "objects/manmade/structures/industrial/spa/unique/zelejov/sned_inn_spa_base.cgf": {
+    "photos": [
+      "img/manmade__structures__industrial__spa__unique__zelejov__sned_inn_spa_base.jpg",
+      "img/manmade__structures__industrial__spa__unique__zelejov__sned_inn_spa_base__2.jpg",
+      "img/manmade__structures__industrial__spa__unique__zelejov__sned_inn_spa_base__3.jpg",
+      "img/manmade__structures__industrial__spa__unique__zelejov__sned_inn_spa_base__4.jpg"
+    ],
+    "v": 1796583196
   }
 }
