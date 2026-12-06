@@ -108,9 +108,11 @@ export function showDetail(mesh, shot, photos) {
       box.append(thumbs);
       // assigned (not added) so opening another mesh replaces the previous mesh's handler
       dialog.onkeydown = (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (event.key === "ArrowLeft") show(current - 1);
         else if (event.key === "ArrowRight") show(current + 1);
         else return;
+        if (buttons.includes(document.activeElement)) buttons[current].focus();
         event.preventDefault();
       };
     }
