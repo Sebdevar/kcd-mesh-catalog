@@ -105,6 +105,34 @@ test("a mesh with photos or an upload waiting is refused and nothing is created"
   for (const { calls: made } of [{ calls }, pendingCase]) assert.ok(!made.some((c) => c.route.startsWith("POST /repos/")));
 });
 
+/** Answers for creating the upload branch, one per attempt. */
+function refAnswers(...answers) {
+  return { [`POST /repos/${REPO}/git/refs`]: () => answers.shift() };
+}
+const EXISTS = { status: 422, text: "Reference already exists" };
+const pullsWith = (...refs) => refs.map((ref) => ({ head: { ref, repo: { full_name: REPO } } }));
+
+test("a branch left over from a closed upload is replaced", async () => {
+  const { calls, github } = fakeGitHub({
+    ...refAnswers(EXISTS, { ref: "refs/heads/upload/manmade__barrels__barrel_a" }),
+    [`DELETE /repos/${REPO}/git/refs/heads/upload/manmade__barrels__barrel_a`]: { status: 204 },
+  });
+  assert.deepEqual(await send(github, fakeKv()), { pr: "https://github.com/owner/catalog/pull/9" });
+  const routes = calls.map((c) => c.route);
+  assert.ok(routes.indexOf(`DELETE /repos/${REPO}/git/refs/heads/upload/manmade__barrels__barrel_a`) < routes.lastIndexOf(`POST /repos/${REPO}/git/refs`));
+});
+
+test("an upload for the same mesh that opened its pull request a moment earlier wins", async () => {
+  let pullsAsked = 0;
+  const { calls, github } = fakeGitHub({
+    ...refAnswers(EXISTS),
+    // empty when this upload is checked, then the other upload's pull request appears
+    [`GET /repos/${REPO}/pulls?state=open&per_page=100`]: () => (pullsAsked++ ? pullsWith("upload/manmade__barrels__barrel_a") : []),
+  });
+  await assert.rejects(send(github, fakeKv()), { status: 409, message: /upload waiting/ });
+  assert.ok(!calls.some((c) => c.route.startsWith("DELETE ") || c.route === `POST /repos/${REPO}/pulls`));
+});
+
 test("a photo that is not a JPEG is refused", async () => {
   const { github } = fakeGitHub();
   await assert.rejects(send(github, fakeKv(), { photos: [new Uint8Array([0x89, 0x50, 0x4e, 0x47])] }), { status: 400, message: /not a JPEG/ });

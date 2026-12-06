@@ -76,22 +76,32 @@ export async function upload(request, { github, kv, passcode, now = () => Date.n
   const problem = uploadProblem({ meshPath, photos, meshPaths, shots, pendingStems });
   if (problem) throw new Refusal(problem.includes("waiting") || problem.includes("already") ? 409 : 400, problem);
 
-  const branch = `${UPLOAD_BRANCH_PREFIX}${meshStem(meshPath)}`;
-  await github.deleteBranchIfPresent(branch); // left over from a closed upload: no open pull request uses it
-  const name = cleanName(form.get("name"));
-  const pr = await github.openPullRequest({
+  const title = `Photos for ${meshPath}`;
+  const sha = await github.commitFiles({
     parent: main,
+    message: title,
+    files: [
+      ...photos.map((photo, index) => ({ path: imageName(meshPath, index + 1), base64: base64(photo) })),
+      { path: "data/shots.json", text: shotsWithUpload(shots, meshPath, photos.length, now()) },
+    ],
+  });
+  const branch = `${UPLOAD_BRANCH_PREFIX}${meshStem(meshPath)}`;
+  if (!(await github.createBranch(branch, sha))) {
+    // the branch exists: either another upload for this mesh opened its pull request a moment ago,
+    // or it is left over from a closed upload and nothing uses it
+    if ((await github.pendingStems()).has(meshStem(meshPath))) throw new Refusal(409, `${meshPath} already has an upload waiting to merge.`);
+    await github.deleteBranchIfPresent(branch);
+    if (!(await github.createBranch(branch, sha))) throw new Refusal(409, `${meshPath} already has an upload waiting to merge.`);
+  }
+  const name = cleanName(form.get("name"));
+  const pr = await github.openPull({
     branch,
-    title: `Photos for ${meshPath}`,
+    title,
     body: [
       `${photos.length} photo${photos.length > 1 ? "s" : ""} for \`${meshPath}\`, sent from the upload page${name ? ` by ${name}` : ""}.`,
       "",
       "Merges by itself once the upload guard approves it and CI passes.",
     ].join("\n"),
-    files: [
-      ...photos.map((photo, index) => ({ path: imageName(meshPath, index + 1), base64: base64(photo) })),
-      { path: "data/shots.json", text: shotsWithUpload(shots, meshPath, photos.length, now()) },
-    ],
   });
   return { pr };
 }

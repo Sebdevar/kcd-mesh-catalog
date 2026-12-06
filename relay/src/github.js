@@ -78,8 +78,8 @@ export class GitHub {
     }
   }
 
-  /** Commits `files` ({path, base64} or {path, text}) on top of `parent` to a new branch, and opens a pull request. */
-  async openPullRequest({ parent, branch, files, title, body }) {
+  /** Commits `files` ({path, base64} or {path, text}) on top of `parent`; returns the new commit's sha. Touches no branch. */
+  async commitFiles({ parent, files, message }) {
     const tree = [];
     for (const file of files) {
       const blob = await this.call("POST", `/repos/${this.repo}/git/blobs`, {
@@ -88,8 +88,22 @@ export class GitHub {
       tree.push({ path: file.path, mode: "100644", type: "blob", sha: blob.sha });
     }
     const newTree = await this.call("POST", `/repos/${this.repo}/git/trees`, { body: { base_tree: parent.tree, tree } });
-    const commit = await this.call("POST", `/repos/${this.repo}/git/commits`, { body: { message: title, tree: newTree.sha, parents: [parent.sha] } });
-    await this.call("POST", `/repos/${this.repo}/git/refs`, { body: { ref: `refs/heads/${branch}`, sha: commit.sha } });
+    const commit = await this.call("POST", `/repos/${this.repo}/git/commits`, { body: { message, tree: newTree.sha, parents: [parent.sha] } });
+    return commit.sha;
+  }
+
+  /** Creates the branch at `sha`; returns false if it already exists. */
+  async createBranch(branch, sha) {
+    try {
+      await this.call("POST", `/repos/${this.repo}/git/refs`, { body: { ref: `refs/heads/${branch}`, sha } });
+      return true;
+    } catch (error) {
+      if (error instanceof GitHubError && error.status === 422) return false;
+      throw error;
+    }
+  }
+
+  async openPull({ branch, title, body }) {
     const pull = await this.call("POST", `/repos/${this.repo}/pulls`, { body: { title, head: branch, base: "main", body } });
     return pull.html_url;
   }
