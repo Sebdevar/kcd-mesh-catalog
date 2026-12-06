@@ -31,7 +31,8 @@ The tests are in `tests/relay/` and run with `npm test`.
 ### 1. The GitHub App
 On GitHub, go to Settings → Developer settings → GitHub Apps → New GitHub App.
 - Name: anything, for example "KCD mesh uploads". Homepage: the catalogue's address. Turn off Webhook.
-- Repository permissions: **Contents: Read and write**, **Pull requests: Read and write**. Nothing else.
+- Repository permissions: **Contents: Read and write**, **Pull requests: Read and write**. Nothing else. In particular, never
+  give it "Workflows": the upload guard is safe only because the App cannot change workflow files.
 - Where can it be installed: Only on this account.
 
 Then:
