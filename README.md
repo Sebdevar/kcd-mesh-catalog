@@ -37,7 +37,7 @@ The tools:
   python tools/add_shot.py <mesh path> --unusable [note ...]
   ```
 - `tools/check_data.py`: checks that every photo in `data/shots.json` is for a known mesh, has the expected name and exists in `img/`, and that `img/` holds no unused photos.
-- `tools/catalogue_files.py`: the data file locations and JSON helpers both Python tools share.
+- `tools/catalogue_files.py`: what the Python tools share: where the data files live, how photos are named, and reading and writing the JSON.
 - `tools/add_door.ps1`: files a door's front and back screenshots in one go (converts them, then calls `add_shot.py`).
 - `tools/to_jpg.ps1`, `tools/crop.ps1`: convert a screenshot to JPEG, or crop part of one.
 

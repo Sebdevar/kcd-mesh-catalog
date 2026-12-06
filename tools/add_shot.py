@@ -9,15 +9,8 @@ Copies the image to img/ and records it in data/shots.json.
 import argparse
 import shutil
 import time
-from pathlib import Path
 
-from catalogue_files import MESHES_FILE, ROOT, SHOTS_FILE, read_json, write_json
-
-
-def image_name(mesh_path, back):
-    """objects/manmade/barrels/barrel_a.cgf -> img/manmade__barrels__barrel_a.jpg (the folder keeps names unique)."""
-    stem = str(Path(mesh_path).with_suffix("")).replace("\\", "/").removeprefix("objects/")
-    return f"img/{stem.replace('/', '__')}{'__back' if back else ''}.jpg"
+from catalogue_files import ROOT, SHOTS_FILE, image_name, mesh_paths, read_json, write_json
 
 
 def updated_entry(old_entry, image, back, unusable, note):
@@ -47,8 +40,7 @@ def main():
     if not args.image and not args.unusable:
         parser.error("give an image file or --unusable")
 
-    known_paths = {mesh["path"] for mesh in read_json(MESHES_FILE, [])}
-    if args.mesh_path not in known_paths:
+    if args.mesh_path not in mesh_paths():
         parser.error(f"not in data/meshes.json: {args.mesh_path}")
 
     image = None
