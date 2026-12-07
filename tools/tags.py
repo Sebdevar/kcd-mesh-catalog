@@ -23,6 +23,7 @@ from catalogue_files import ROOT, TAGS_FILE, read_json
 CONFIG_FILE = ROOT / "js" / "relay-config.js"
 USER_AGENT = "kcd-mesh-catalog-tags"
 TIMEOUT = 30
+MAX_LISTED = 50
 ARGUMENTS = {"list": 0, "remove": 2, "delete": 1, "merge": 2, "rename": 2}
 USAGE = """Usage:
   python tools/tags.py list
@@ -41,7 +42,10 @@ def relay_url(config=CONFIG_FILE):
     match = re.search(r'RELAY_URL\s*=\s*"([^"]*)"', Path(config).read_text(encoding="utf-8"))
     if not match or not match.group(1):
         raise SystemExit(f"No RELAY_URL in {config}")
-    return match.group(1).rstrip("/")
+    url = match.group(1).rstrip("/")
+    if not url.startswith("https://") and not re.match(r"http://(localhost|127\.0\.0\.1)(:\d+)?$", url):
+        raise SystemExit(f"RELAY_URL in {config} must start with https:// (the passcode travels in the request)")
+    return url
 
 
 def admin_body(args, passcode):
@@ -63,10 +67,11 @@ def admin_body(args, passcode):
 
 def restore_diff(live, saved):
     """(mesh, tag) pairs the live tags have that the saved ones lack, and pairs the saved ones have that the live ones lack."""
-    def pairs(meshes):
-        return {(mesh, tag) for mesh, names in meshes.items() for tag in names}
+    def pairs(meshes):  # keyed as the relay compares them: mesh lowercased, tag ignoring case
+        return {(mesh.lower(), tag.casefold()): (mesh, tag) for mesh, names in meshes.items() for tag in names}
     live_pairs, saved_pairs = pairs(live), pairs(saved)
-    return sorted(live_pairs - saved_pairs), sorted(saved_pairs - live_pairs)
+    return (sorted(live_pairs[key] for key in live_pairs.keys() - saved_pairs.keys()),
+            sorted(saved_pairs[key] for key in saved_pairs.keys() - live_pairs.keys()))
 
 
 def count(number, noun):
@@ -91,13 +96,18 @@ def send(request, opener):
     """The relay's JSON answer; a failure becomes a SystemExit with a one-line message."""
     try:
         with opener(request, timeout=TIMEOUT) as response:
-            return json.loads(response.read())
+            answer = json.loads(response.read())
+        if not isinstance(answer, dict):
+            raise ValueError("not an object")
+        return answer
     except urllib.error.HTTPError as error:
         try:
             message = json.loads(error.read())["error"]
         except (ValueError, KeyError, TypeError):
             message = f"The relay answered {error.code}."
         raise SystemExit(message) from None
+    except ValueError:
+        raise SystemExit("The relay's answer was not JSON.") from None
     except (urllib.error.URLError, OSError) as error:
         raise SystemExit(f"Cannot reach the relay: {getattr(error, 'reason', error)}") from None
 
@@ -110,18 +120,32 @@ def post(url, body, opener):
 def restore(url, passcode, opener, input):
     """Compare the live tags with data/tags.json, show what would be lost, and replace them only on a typed "yes"."""
     live = send(urllib.request.Request(f"{url}/tags", headers={"User-Agent": USER_AGENT}), opener)["meshes"]
-    saved = read_json(TAGS_FILE, {})
+    try:
+        saved = read_json(TAGS_FILE, {})
+    except ValueError:
+        raise SystemExit("data/tags.json is not valid JSON.") from None
+    if not isinstance(saved, dict):
+        raise SystemExit("data/tags.json is not an object of tag lists.")
     lost, gained = restore_diff(live, saved)
     print(f"{len(lost)} tag pairs would be lost, {len(gained)} gained.")
-    for mesh, tag in lost:
+    for mesh, tag in lost[:MAX_LISTED]:
         print(f"  lost: {mesh}: {tag}")
-    if input("Type yes to replace the live tags with data/tags.json:") != "yes":
+    if len(lost) > MAX_LISTED:
+        print(f"  ... and {len(lost) - MAX_LISTED} more")
+    try:
+        answer = input("Type yes to replace the live tags with data/tags.json:")
+    except EOFError:
+        answer = ""
+    if answer != "yes":
         raise SystemExit("Nothing changed.")
     return format_result("replace", post(url, {"passcode": passcode, "action": "replace", "meshes": saved}, opener))
 
 
 def main(argv=None, opener=urllib.request.urlopen, input=input, env=os.environ, url=None):
     """Runs one command; returns the exit code."""
+    for stream in (sys.stdout, sys.stderr):  # tag names may be outside the console's code page
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     args = list(sys.argv[1:] if argv is None else argv)
     try:
         passcode = env.get("TAGS_ADMIN_PASSCODE")

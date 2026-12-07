@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import sys
 import unittest
 import urllib.error
 
@@ -87,6 +88,45 @@ class RestoreDiffTest(unittest.TestCase):
         self.assertEqual(restore_diff({"M": ["a"]}, {"M": ["a"]}), ([], []))
 
 
+class RobustnessTest(unittest.TestCase):
+    def test_restore_diff_ignores_case(self):
+        self.assertEqual(restore_diff({"M": ["Fence"]}, {"m": ["fence"]}), ([], []))
+
+    def test_relay_url_refuses_plain_http(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            config = Path(folder) / "c.js"
+            for url, ok in (("http://example.com", False), ("http://localhost:8787", True), ("http://127.0.0.1", True), ("https://a.b/", True)):
+                config.write_text(f'export const RELAY_URL = "{url}";')
+                if ok:
+                    relay_url(config)
+                else:
+                    with self.assertRaises(SystemExit):
+                        relay_url(config)
+
+    def test_list_with_czech_name_on_cp1252_stdout(self):
+        raw = io.BytesIO()
+        stdout = io.TextIOWrapper(raw, encoding="cp1252")
+        real = sys.stdout
+        sys.stdout = stdout
+        try:
+            code = main(["list"], opener=FakeOpener({"tags": {"Řetěz": 1}, "meshes": {}}), env={"TAGS_ADMIN_PASSCODE": "pw"}, url=URL)
+            stdout.flush()
+        finally:
+            sys.stdout = real
+        self.assertEqual(code, 0)
+        self.assertIn("Řetěz".encode("utf-8"), raw.getvalue())
+
+    def test_non_json_answer(self):
+        class Bad(FakeAnswer):
+            def read(self):
+                return b"<html>"
+        code, _, err, _ = run(["list"], lambda request, timeout=None: Bad(None))
+        self.assertEqual(code, 1)
+        self.assertEqual(len(err.strip().splitlines()), 1)
+
+
 class FormatResultTest(unittest.TestCase):
     def test_each_action(self):
         self.assertIn("Fence", format_result("list", {"tags": {"Fence": 3}, "meshes": {}}))
@@ -146,6 +186,29 @@ class RestoreTest(unittest.TestCase):
         self.assertIn("m: Decal", out)
         self.assertIn("Type yes to replace the live tags with data/tags.json:", out)
         self.assertEqual(json.loads(opener.requests[1].data), {"passcode": "pw", "action": "replace", "meshes": self.saved})
+
+    def test_saved_file_not_an_object(self):
+        self.saved = []
+        code, _, err, opener = run(["restore"], FakeOpener(self.live))
+        self.assertEqual(code, 1)
+        self.assertEqual(len(err.strip().splitlines()), 1)
+
+    def test_end_of_input_counts_as_no(self):
+        def eof(prompt=""):
+            raise EOFError
+        out, err = io.StringIO(), io.StringIO()
+        opener = FakeOpener(self.live)
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = main(["restore"], opener=opener, input=eof, env={"TAGS_ADMIN_PASSCODE": "pw"}, url=URL)
+        self.assertEqual(code, 1)
+        self.assertIn("Nothing changed.", err.getvalue())
+        self.assertEqual(len(opener.requests), 1)
+
+    def test_lists_at_most_50_lost_pairs(self):
+        self.live = {"tags": {}, "meshes": {"m": [f"t{i:03}" for i in range(60)]}}
+        _, out, _, _ = run(["restore"], FakeOpener(self.live), answers=["no"])
+        self.assertEqual(out.count("  lost:"), 50)
+        self.assertIn("... and 10 more", out)
 
     def test_anything_else_sends_nothing(self):
         code, _, _, opener = run(["restore"], FakeOpener(self.live), answers=["y"])
