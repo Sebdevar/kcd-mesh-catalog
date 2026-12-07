@@ -232,7 +232,7 @@ test("requests over the body limits are refused with 413 before reading", async 
 });
 
 test("the unknown-mesh message echoes at most 200 characters", async () => {
-  const error = await postTag(post({ mesh: "x".repeat(5000), tag: "a" }), { db: fakeD1(), github: fakeGitHub(), now }).catch((e) => e);
+  const error = await postTag(post({ mesh: "x".repeat(3000), tag: "a" }), { db: fakeD1(), github: fakeGitHub(), now }).catch((e) => e);
   assert.equal(error.status, 400);
   assert.ok(error.message.length < 230);
 });
@@ -261,4 +261,26 @@ test("POST /tags through the Worker carries the CORS origin header", async () =>
   const response = await worker.fetch(request, e);
   assert.equal(response.status, 400);
   assert.equal(response.headers.get("Access-Control-Allow-Origin"), "https://sebdevar.github.io");
+});
+
+const streamed = (text) => new Request("https://x/", {
+  method: "POST",
+  body: new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(text)); c.close(); } }),
+  duplex: "half",
+  headers: { "CF-Connecting-IP": "1.2.3.4" },
+});
+
+test("the body limit holds without a Content-Length header, or with a bad one", async () => {
+  const db = fakeD1();
+  const padded = JSON.stringify({ mesh: KNOWN, tag: "fence", pad: "x".repeat(5000) });
+  await rejects(postTag(streamed(padded), { db, github: fakeGitHub(), now }), 413, /large/);
+  await rejects(postTag(new Request("https://x/", { method: "POST", body: padded, headers: { "Content-Length": "abc" } }), { db, github: fakeGitHub(), now }), 413, /large/);
+  await rejects(adminTags(streamed(JSON.stringify({ passcode: "x", pad: "x".repeat(2 * 1024 * 1024) })), { db, kv: fakeKv(), adminPasscode: "secret", now }), 413, /large/);
+});
+
+test("a small body without a Content-Length header still works, and an empty body is a 400", async () => {
+  const db = fakeD1();
+  assert.deepEqual(await postTag(streamed(JSON.stringify({ mesh: KNOWN, tag: "fence" })), { db, github: fakeGitHub(), now }), { tags: ["fence"] });
+  await rejects(postTag(streamed(""), { db, github: fakeGitHub(), now }), 400, /JSON/);
+  await rejects(postTag(new Request("https://x/", { method: "POST" }), { db, github: fakeGitHub(), now }), 400, /JSON/);
 });

@@ -45,12 +45,38 @@ async function meshPaths(github, now) {
   return paths;
 }
 
-/** The request's JSON body as an object, or a Refusal (413 when it is larger than `limit` bytes, 400 when it is not a JSON object). */
-async function jsonBody(request, limit) {
-  if (Number(request.headers.get("Content-Length")) > limit) throw new Refusal(413, "The request is too large.");
+/** The request body's text, read in chunks and refused with 413 as soon as it passes `maxBytes` (whatever Content-Length says). */
+async function readText(request, maxBytes) {
+  if (Number(request.headers.get("Content-Length")) > maxBytes) throw new Refusal(413, "The request is too large.");
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      throw new Refusal(413, "The request is too large.");
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let at = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, at);
+    at += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+/** The request's JSON body as an object, at most `maxBytes` long, or a Refusal (413 too large, 400 not a JSON object). */
+export async function readJsonBody(request, maxBytes) {
+  const text = await readText(request, maxBytes);
   let body;
   try {
-    body = await request.json();
+    body = JSON.parse(text);
   } catch {
     throw new Refusal(400, "Send the request as JSON.");
   }
@@ -62,7 +88,7 @@ async function jsonBody(request, limit) {
 export async function postTag(request, { db, github, now = () => Date.now() }) {
   const ip = ipOf(request);
   const day = dayOf(now);
-  const body = await jsonBody(request, MAX_TAG_BODY);
+  const body = await readJsonBody(request, MAX_TAG_BODY);
   const name = cleanTagName(body.tag);
   if (name === null) throw new Refusal(400, "Not a valid tag name: use 1 to 30 letters, digits, spaces, hyphens or apostrophes.");
   const mesh = String(body.mesh ?? "").toLowerCase();
@@ -132,7 +158,7 @@ export async function adminTags(request, { db, kv, adminPasscode, now = () => Da
   if (!adminPasscode) throw new Refusal(403, "Admin edits are not set up on this relay.");
   if (await tooManyFailures(kv, ip, day)) throw new Refusal(429, "Too many wrong passcodes today. Try again tomorrow.");
   if (await tooManyAdminFailures(kv, day)) throw new Refusal(429, "Too many wrong admin passcodes today. Try again tomorrow.");
-  const body = await jsonBody(request, MAX_ADMIN_BODY);
+  const body = await readJsonBody(request, MAX_ADMIN_BODY);
   if (typeof body.passcode !== "string" || !(await sameText(body.passcode, adminPasscode))) {
     await recordFailedPasscode(kv, ip, day);
     await recordAdminFailure(kv, day);
