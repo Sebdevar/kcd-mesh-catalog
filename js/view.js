@@ -54,11 +54,25 @@ export function showSelectedGroup(selectedGroup) {
   }
 }
 
-/** One toggle button per tag; `onToggle(name)` runs on click. Hidden when there are none. Keeps keyboard focus on the same tag. */
+const SHOWN_TAGS = 15;
+
+/** The tag names shown while the row is folded: the first `limit` entries (the most used), plus any selected ones after them. */
+export function visibleTagNames(entries, selected, limit = SHOWN_TAGS) {
+  return entries.filter((entry, index) => index < limit || includesTag(selected, entry.name)).map((entry) => entry.name);
+}
+
+/**
+ * One toggle button per tag; `onToggle(name)` runs on click. Hidden when there are none. Keeps keyboard focus on the
+ * same button. Past the 15 most used, the rest wait behind a "More tags (N)" button (the row is in the sticky header).
+ */
 export function renderTagFilters(counts, selected, onToggle) {
   const nav = byId("tagFilters");
   const focused = nav.contains(document.activeElement) ? document.activeElement.dataset.tag : null;
-  const buttons = tagFilterEntries(counts, selected).map(({ name, count, pressed }) => {
+  const expanded = nav.dataset.expanded === "true"; // kept on the element, so it survives re-renders
+  const entries = tagFilterEntries(counts, selected);
+  const visible = visibleTagNames(entries, selected);
+  const shown = expanded ? entries : entries.filter((entry) => visible.includes(entry.name));
+  const buttons = shown.map(({ name, count, pressed }) => {
     const button = element("button", "", name);
     button.type = "button";
     button.dataset.tag = name;
@@ -67,6 +81,17 @@ export function renderTagFilters(counts, selected, onToggle) {
     button.addEventListener("click", () => onToggle(name));
     return button;
   });
+  if (entries.length > visible.length) {
+    const more = element("button", "tag-more-toggle", expanded ? "Fewer tags" : `More tags (${entries.length - visible.length})`);
+    more.type = "button";
+    more.dataset.tag = ""; // so the focus stays on it after the click re-renders the row
+    more.setAttribute("aria-expanded", String(expanded));
+    more.addEventListener("click", () => {
+      nav.dataset.expanded = String(!expanded);
+      renderTagFilters(counts, selected, onToggle);
+    });
+    buttons.push(more);
+  }
   nav.replaceChildren(...buttons);
   nav.hidden = buttons.length === 0;
   buttons.find((button) => button.dataset.tag === focused)?.focus();

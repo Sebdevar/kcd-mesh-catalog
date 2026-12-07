@@ -11,6 +11,10 @@ GitHub as a GitHub App, so neither ever reaches a browser. It also keeps the tag
 - `POST /admin/tags`: JSON `{"passcode", "action", ...}`, the owner's `list`, `remove`, `delete`, `merge`, `rename`
   and `replace`, behind the admin passcode. `tools/tags.py` sends these.
 
+Both tag `POST` requests must be sent with `Content-Type: application/json` (anything else gets 415). A request from
+a web page whose origin is not in `ALLOWED_ORIGINS` gets 403; a request with no `Origin` header (`tools/tags.py`,
+`curl`) is accepted.
+
 For an upload, it checks:
 - the passcode
 - the daily limits: 10 uploads per IP address, 60 in total, and 10 wrong passcodes per IP address
@@ -93,8 +97,9 @@ npx.cmd wrangler deploy
 ```
 
 Make `ADMIN_PASSCODE` long and random (for example 32 characters from a password manager), and never give it to the
-mappers. After 30 wrong admin passcodes in a day, from all IP addresses together, admin edits are locked until the
-next day (UTC). Wrong passcodes also count toward the 10 per IP address a day.
+mappers. The only limit on guessing it is 10 wrong passcodes per IP address a day (shared with the upload passcode),
+so a short or guessable passcode is not safe. There is no limit across all addresses, so nobody can lock the owner
+out.
 
 To create the database from scratch (a new Cloudflare account, for example), run this first and paste the
 `database_id` it prints into `wrangler.toml`, then run the three commands above:

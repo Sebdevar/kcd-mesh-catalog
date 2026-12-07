@@ -28,14 +28,3 @@ export async function tooManyFailures(kv, ip, day) {
 export async function recordFailedPasscode(kv, ip, day) {
   await increment(kv, `fail:${ip}:${day}`);
 }
-
-export const ADMIN_FAILURES_PER_DAY = 30;
-
-/** True once wrong admin passcodes from all connections together reach the daily cap. */
-export async function tooManyAdminFailures(kv, day) {
-  return (await count(kv, `fail:admin:${day}`)) >= ADMIN_FAILURES_PER_DAY;
-}
-
-export async function recordAdminFailure(kv, day) {
-  await increment(kv, `fail:admin:${day}`);
-}

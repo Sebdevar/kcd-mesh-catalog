@@ -2,10 +2,15 @@
 // Tags cannot be removed here (the owner does that with tools/tags.py). Tag names are visitors' text, so they are
 // only ever put on the page as text, never as HTML.
 
-import { cleanTagName, closeTag, countOf, includesTag, suggestTags } from "./tags.js";
+import { cleanTagName, closeTag, countOf, includesTag, MAX_TAG_LENGTH, suggestTags } from "./tags.js";
 
 const SUGGESTIONS = 8;
 const INVALID_NAME = "Not a valid tag name: use 1 to 30 letters, digits, spaces, hyphens or apostrophes.";
+
+/** The message for a tag the mesh already has. */
+export function alreadyTagged(name) {
+  return `Already tagged ${name}.`;
+}
 
 /** The option index after an arrow key: down from none is the first, up from none or the first is the last; -1 with no options. */
 export function nextOption(index, count, key) {
@@ -61,7 +66,7 @@ export function tagEditor({ tags, counts, onAdd }) {
 
   const labels = element("div", "tag-labels");
   const input = element("input", "tag-input");
-  Object.assign(input, { type: "text", placeholder: "add a tag", autocomplete: "off", spellcheck: false });
+  Object.assign(input, { type: "text", placeholder: "add a tag", autocomplete: "off", spellcheck: false, maxLength: MAX_TAG_LENGTH });
   input.setAttribute("aria-label", "Add a tag");
   input.setAttribute("role", "combobox");
   input.setAttribute("aria-autocomplete", "list");
@@ -134,16 +139,17 @@ export function tagEditor({ tags, counts, onAdd }) {
     prompt.hidden = false;
   }
 
-  function clearBox() {
+  /** Empties the box and says the mesh already has the tag, in the mesh's spelling. */
+  function showHave(name) {
     input.value = "";
     closeList();
     hidePrompt();
-    error.textContent = "";
+    error.textContent = alreadyTagged(tags.find((tag) => includesTag([name], tag)) ?? name);
   }
 
   async function add(name) {
     if (sending) return;
-    if (includesTag(tags, name)) return clearBox();
+    if (includesTag(tags, name)) return showHave(name);
     sending = true;
     closeList();
     hidePrompt();
@@ -169,7 +175,7 @@ export function tagEditor({ tags, counts, onAdd }) {
     if (choice.kind === "empty") return;
     closeList();
     if (choice.kind === "invalid") error.textContent = INVALID_NAME;
-    else if (choice.kind === "have") clearBox();
+    else if (choice.kind === "have") showHave(choice.name);
     else if (choice.kind === "ask") showPrompt(choice.name, choice.typed);
     else add(choice.name);
   }

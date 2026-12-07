@@ -10,10 +10,17 @@ import { runSnapshot } from "./snapshot.js";
 import { forgetOldCounts } from "./tag-limits.js";
 import { adminTags, getTags, postTag } from "./tag-requests.js";
 
+const allowedOrigins = (env) => env.ALLOWED_ORIGINS.split(",").map((o) => o.trim());
+
 function corsHeaders(request, env) {
   const origin = request.headers.get("Origin");
-  const allowed = env.ALLOWED_ORIGINS.split(",").map((o) => o.trim());
-  return allowed.includes(origin) ? { "Access-Control-Allow-Origin": origin, Vary: "Origin" } : { Vary: "Origin" };
+  return allowedOrigins(env).includes(origin) ? { "Access-Control-Allow-Origin": origin, Vary: "Origin" } : { Vary: "Origin" };
+}
+
+/** Refuses a tag write from another site's page. A request with no Origin (tools/tags.py, curl) is not from a page, so it passes. */
+function requireAllowedOrigin(request, env) {
+  const origin = request.headers.get("Origin");
+  if (origin !== null && !allowedOrigins(env).includes(origin)) throw new Refusal(403, "Tags can only be sent from the catalogue's site.");
 }
 
 const json = (status, value, headers) => new Response(JSON.stringify(value), { status, headers: { ...headers, "Content-Type": "application/json" } });
@@ -61,8 +68,12 @@ export default {
       if (request.method === "GET" && pathname === "/tags") {
         return json(200, await getTags({ db: env.TAGS_DB }), { ...cors, "Cache-Control": "public, max-age=30" });
       }
-      if (request.method === "POST" && pathname === "/tags") return json(200, await postTag(request, { db: env.TAGS_DB, github }), cors);
+      if (request.method === "POST" && pathname === "/tags") {
+        requireAllowedOrigin(request, env);
+        return json(200, await postTag(request, { db: env.TAGS_DB, github }), cors);
+      }
       if (request.method === "POST" && pathname === "/admin/tags") {
+        requireAllowedOrigin(request, env);
         return json(200, await adminTags(request, { db: env.TAGS_DB, kv: env.LIMITS, adminPasscode: env.ADMIN_PASSCODE }), cors);
       }
       return json(404, { error: "Not found." }, cors);

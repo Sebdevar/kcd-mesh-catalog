@@ -19,7 +19,7 @@ export async function loadTags({ relayUrl, fetch = globalThis.fetch, timeoutMs =
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const { meshes } = await getJson(fetch, `${relayUrl}/tags`, { signal: controller.signal });
+      const { meshes } = await getJson(fetch, `${relayUrl}/tags`, { cache: "no-cache", signal: controller.signal });
       if (isTagMap(meshes)) return { meshes, live: true };
     } catch {
       // fall through to the file

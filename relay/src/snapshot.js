@@ -31,6 +31,16 @@ async function tagsOnMain(github, sha) {
   }
 }
 
+/** The tags.json text on a branch, or null when the branch or the file is missing. */
+async function textOnBranch(github, branch) {
+  try {
+    return await github.fileText(branch, TAGS_PATH);
+  } catch (error) {
+    if (error instanceof GitHubError && error.status === 404) return null;
+    throw error;
+  }
+}
+
 /** Copies the tags in D1 into data/tags.json on the branch tags/snapshot with a pull request. Returns what it did. */
 export async function runSnapshot({ db, github, now = new Date() }) {
   const day = new Date(now).toISOString().slice(0, 10);
@@ -47,6 +57,8 @@ export async function runSnapshot({ db, github, now = new Date() }) {
     await github.deleteBranchIfPresent(SNAPSHOT_BRANCH);
     return "closed";
   }
+  // the open pull request already carries these tags: a new commit would only re-run the checks
+  if (open && (await textOnBranch(github, SNAPSHOT_BRANCH)) === text) return "unchanged";
 
   const commit = await github.commitFiles({
     parent: main,

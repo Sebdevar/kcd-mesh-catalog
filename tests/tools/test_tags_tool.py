@@ -92,6 +92,11 @@ class RobustnessTest(unittest.TestCase):
     def test_restore_diff_ignores_case(self):
         self.assertEqual(restore_diff({"M": ["Fence"]}, {"m": ["fence"]}), ([], []))
 
+    def test_restore_diff_ignores_case_as_the_relay_does(self):
+        # the relay lowercases (JavaScript toLowerCase): "Straße" and "STRASSE" are different tags there
+        self.assertEqual(restore_diff({"M": ["Straße"]}, {"M": ["STRASSE"]}), ([("M", "Straße")], [("M", "STRASSE")]))
+        self.assertEqual(restore_diff({"M": ["STRAßE"]}, {"M": ["straße"]}), ([], []))
+
     def test_relay_url_refuses_plain_http(self):
         import tempfile
         from pathlib import Path

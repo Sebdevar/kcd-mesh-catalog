@@ -92,3 +92,9 @@ test("suggestions rank tag names that are Object.prototype members by their coun
   assert.deepEqual(suggestTags("", fromJson), ["constructor", "__proto__", "Fence"]);
   assert.deepEqual(closeTag("constructer", { constructor: 1 }), { name: "constructor", same: false });
 });
+
+test("cleanTagName normalizes to NFC, so a decomposed accent is the same name", () => {
+  assert.equal(cleanTagName("Cafe\u0301"), "Caf\u00e9");
+  assert.equal(cleanTagName("Caf\u00e9"), "Caf\u00e9");
+  assert.equal(cleanTagName("e\u0301".repeat(30)), "\u00e9".repeat(30), "30 letters, not 60 code units");
+});

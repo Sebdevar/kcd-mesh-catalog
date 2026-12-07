@@ -1,7 +1,7 @@
 // The relay's tag requests: GET /tags, POST /tags and the owner's POST /admin/tags. index.js wires them to the Worker.
 import { cleanTagName } from "../../js/tags.js";
 import { Refusal, sameText } from "./relay.js";
-import { recordAdminFailure, recordFailedPasscode, tooManyAdminFailures, tooManyFailures } from "./limits.js";
+import { recordFailedPasscode, tooManyFailures } from "./limits.js";
 import { clientKey, forgetOldCounts, isFirstOfDay, takeTagAddition } from "./tag-limits.js";
 import { addMeshTag, deleteTag, existingTag, hasMeshTag, mergeTags, readTags, removeMeshTag, renameTag, replaceAll } from "./tags-db.js";
 
@@ -71,6 +71,12 @@ async function readText(request, maxBytes) {
   return new TextDecoder().decode(bytes);
 }
 
+/** Refuses with 415 a request not sent as application/json. Other sites cannot send that without a CORS preflight, which they fail. */
+function requireJson(request) {
+  const type = (request.headers.get("Content-Type") ?? "").split(";")[0].trim().toLowerCase();
+  if (type !== "application/json") throw new Refusal(415, "Send JSON.");
+}
+
 /** The request's JSON body as an object, at most `maxBytes` long, or a Refusal (413 too large, 400 not a JSON object). */
 export async function readJsonBody(request, maxBytes) {
   const text = await readText(request, maxBytes);
@@ -88,6 +94,7 @@ export async function readJsonBody(request, maxBytes) {
 export async function postTag(request, { db, github, now = () => Date.now() }) {
   const ip = ipOf(request);
   const day = dayOf(now);
+  requireJson(request);
   const body = await readJsonBody(request, MAX_TAG_BODY);
   const name = cleanTagName(body.tag);
   if (name === null) throw new Refusal(400, "Not a valid tag name: use 1 to 30 letters, digits, spaces, hyphens or apostrophes.");
@@ -157,11 +164,10 @@ export async function adminTags(request, { db, kv, adminPasscode, now = () => Da
   const day = dayOf(now);
   if (!adminPasscode) throw new Refusal(403, "Admin edits are not set up on this relay.");
   if (await tooManyFailures(kv, ip, day)) throw new Refusal(429, "Too many wrong passcodes today. Try again tomorrow.");
-  if (await tooManyAdminFailures(kv, day)) throw new Refusal(429, "Too many wrong admin passcodes today. Try again tomorrow.");
+  requireJson(request);
   const body = await readJsonBody(request, MAX_ADMIN_BODY);
   if (typeof body.passcode !== "string" || !(await sameText(body.passcode, adminPasscode))) {
     await recordFailedPasscode(kv, ip, day);
-    await recordAdminFailure(kv, day);
     throw new Refusal(403, "Wrong passcode.");
   }
   if (typeof body.action !== "string") throw new Refusal(400, `The request needs an "action": ${Object.keys(ACTIONS).join(", ")}.`);

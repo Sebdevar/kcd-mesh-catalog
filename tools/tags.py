@@ -67,8 +67,8 @@ def admin_body(args, passcode):
 
 def restore_diff(live, saved):
     """(mesh, tag) pairs the live tags have that the saved ones lack, and pairs the saved ones have that the live ones lack."""
-    def pairs(meshes):  # keyed as the relay compares them: mesh lowercased, tag ignoring case
-        return {(mesh.lower(), tag.casefold()): (mesh, tag) for mesh, names in meshes.items() for tag in names}
+    def pairs(meshes):  # keyed as the relay compares them: mesh and tag lowercased (lower, as JavaScript's toLowerCase)
+        return {(mesh.lower(), tag.lower()): (mesh, tag) for mesh, names in meshes.items() for tag in names}
     live_pairs, saved_pairs = pairs(live), pairs(saved)
     return (sorted(live_pairs[key] for key in live_pairs.keys() - saved_pairs.keys()),
             sorted(saved_pairs[key] for key in saved_pairs.keys() - live_pairs.keys()))

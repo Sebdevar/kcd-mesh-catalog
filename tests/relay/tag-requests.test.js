@@ -10,6 +10,7 @@ const KNOWN = "objects/manmade/barrels/barrel_a.cgf";
 const OTHER = "objects/manmade/barrels/barrel_b.cgf";
 const NOW = Date.parse("2026-12-06T12:00:00Z");
 const now = () => NOW;
+const JSON_TYPE = { "Content-Type": "application/json" };
 
 /** A stand-in for the GitHub class: only the two calls the tag requests make. */
 function fakeGitHub() {
@@ -28,12 +29,12 @@ function fakeGitHub() {
 const post = (body, ip = "1.2.3.4") => new Request("https://relay.example/tags", {
   method: "POST",
   body: typeof body === "string" ? body : JSON.stringify(body),
-  headers: { "CF-Connecting-IP": ip },
+  headers: { ...JSON_TYPE, "CF-Connecting-IP": ip },
 });
 const admin = (body, ip = "1.2.3.4") => new Request("https://relay.example/admin/tags", {
   method: "POST",
   body: JSON.stringify(body),
-  headers: { "CF-Connecting-IP": ip },
+  headers: { ...JSON_TYPE, "CF-Connecting-IP": ip },
 });
 const rejects = (promise, status, pattern) => assert.rejects(promise, (e) => e instanceof Refusal && e.status === status && pattern.test(e.message));
 
@@ -122,7 +123,7 @@ test("a missing ADMIN_PASSCODE secret refuses every request, even an empty passc
 
 test("admin bodies are validated", async () => {
   const { db, kv } = await seeded();
-  await rejects(adminTags(new Request("https://x/", { method: "POST", body: "nope" }), { db, kv, adminPasscode: "secret", now }), 400, /JSON/);
+  await rejects(adminTags(new Request("https://x/", { method: "POST", body: "nope", headers: JSON_TYPE }), { db, kv, adminPasscode: "secret", now }), 400, /JSON/);
   await rejects(run({ db, kv }, { passcode: "secret" }), 400, /action/);
   await rejects(run({ db, kv }, { passcode: "secret", action: "explode" }), 400, /explode/);
   await rejects(run({ db, kv }, { passcode: "secret", action: "merge", from: "fence" }), 400, /into/);
@@ -195,7 +196,7 @@ test("the 201st addition from one IP is a 429 and writes nothing (counts set to 
 test("a request without CF-Connecting-IP works and is limited under \"unknown\"", async () => {
   const db = fakeD1();
   const github = fakeGitHub();
-  const bare = new Request("https://relay.example/tags", { method: "POST", body: JSON.stringify({ mesh: KNOWN, tag: "fence" }) });
+  const bare = new Request("https://relay.example/tags", { method: "POST", body: JSON.stringify({ mesh: KNOWN, tag: "fence" }), headers: JSON_TYPE });
   assert.deepEqual(await postTag(bare, { db, github, now }), { tags: ["fence"] });
   const row = await db.prepare("SELECT n FROM tag_counts WHERE key = ?").bind("add:unknown:2026-12-06").first();
   assert.equal(row.n, 1);
@@ -226,7 +227,7 @@ test("a failure while clearing old counts does not fail the addition", async () 
 
 test("requests over the body limits are refused with 413 before reading", async () => {
   const db = fakeD1();
-  const big = (n) => ({ "Content-Length": String(n) });
+  const big = (n) => ({ ...JSON_TYPE, "Content-Length": String(n) });
   await rejects(postTag(new Request("https://x/", { method: "POST", body: "{}", headers: big(4097) }), { db, github: fakeGitHub(), now }), 413, /large/);
   await rejects(adminTags(new Request("https://x/", { method: "POST", body: "{}", headers: big(2 * 1024 * 1024 + 1) }), { db, kv: fakeKv(), adminPasscode: "secret", now }), 413, /large/);
 });
@@ -237,10 +238,11 @@ test("the unknown-mesh message echoes at most 200 characters", async () => {
   assert.ok(error.message.length < 230);
 });
 
-test("the 31st wrong admin passcode from fresh addresses is refused, even a right one", async () => {
+test("wrong admin passcodes from many addresses never lock the owner out", async () => {
   const { db, kv } = await seeded();
-  for (let i = 0; i < 30; i++) await rejects(run({ db, kv }, { passcode: "nope", action: "list" }, `10.0.0.${i}`), 403, /passcode/i);
-  await rejects(run({ db, kv }, { passcode: "secret", action: "list" }, "10.9.9.9"), 429, /Too many/);
+  for (let i = 0; i < 40; i++) await rejects(run({ db, kv }, { passcode: "nope", action: "list" }, `10.0.0.${i}`), 403, /passcode/i);
+  assert.equal((await run({ db, kv }, { passcode: "secret", action: "list" }, "10.9.9.9")).tags.fence, 1);
+  assert.ok(![...kv.values.keys()].some((key) => key.startsWith("fail:admin:")));
 });
 
 test("wrong admin passcodes are counted per IPv6 /64", async () => {
@@ -257,7 +259,7 @@ test("admin replace lowercases mesh paths", async () => {
 
 test("POST /tags through the Worker carries the CORS origin header", async () => {
   const e = env({ REPO: "owner/catalog" });
-  const request = new Request("https://relay.example/tags", { method: "POST", body: "nope", headers: { Origin: "https://sebdevar.github.io" } });
+  const request = new Request("https://relay.example/tags", { method: "POST", body: "nope", headers: { ...JSON_TYPE, Origin: "https://sebdevar.github.io" } });
   const response = await worker.fetch(request, e);
   assert.equal(response.status, 400);
   assert.equal(response.headers.get("Access-Control-Allow-Origin"), "https://sebdevar.github.io");
@@ -267,14 +269,14 @@ const streamed = (text) => new Request("https://x/", {
   method: "POST",
   body: new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(text)); c.close(); } }),
   duplex: "half",
-  headers: { "CF-Connecting-IP": "1.2.3.4" },
+  headers: { ...JSON_TYPE, "CF-Connecting-IP": "1.2.3.4" },
 });
 
 test("the body limit holds without a Content-Length header, or with a bad one", async () => {
   const db = fakeD1();
   const padded = JSON.stringify({ mesh: KNOWN, tag: "fence", pad: "x".repeat(5000) });
   await rejects(postTag(streamed(padded), { db, github: fakeGitHub(), now }), 413, /large/);
-  await rejects(postTag(new Request("https://x/", { method: "POST", body: padded, headers: { "Content-Length": "abc" } }), { db, github: fakeGitHub(), now }), 413, /large/);
+  await rejects(postTag(new Request("https://x/", { method: "POST", body: padded, headers: { ...JSON_TYPE, "Content-Length": "abc" } }), { db, github: fakeGitHub(), now }), 413, /large/);
   await rejects(adminTags(streamed(JSON.stringify({ passcode: "x", pad: "x".repeat(2 * 1024 * 1024) })), { db, kv: fakeKv(), adminPasscode: "secret", now }), 413, /large/);
 });
 
@@ -282,5 +284,48 @@ test("a small body without a Content-Length header still works, and an empty bod
   const db = fakeD1();
   assert.deepEqual(await postTag(streamed(JSON.stringify({ mesh: KNOWN, tag: "fence" })), { db, github: fakeGitHub(), now }), { tags: ["fence"] });
   await rejects(postTag(streamed(""), { db, github: fakeGitHub(), now }), 400, /JSON/);
-  await rejects(postTag(new Request("https://x/", { method: "POST" }), { db, github: fakeGitHub(), now }), 400, /JSON/);
+  await rejects(postTag(new Request("https://x/", { method: "POST", headers: JSON_TYPE }), { db, github: fakeGitHub(), now }), 400, /JSON/);
+});
+
+const typed = (url, type, body = JSON.stringify({ mesh: KNOWN, tag: "fence" })) => new Request(url, {
+  method: "POST",
+  body,
+  headers: type ? { "Content-Type": type, "CF-Connecting-IP": "1.2.3.4" } : { "CF-Connecting-IP": "1.2.3.4" },
+});
+
+test("postTag and adminTags refuse a body that is not sent as JSON with 415", async () => {
+  const db = fakeD1();
+  const kv = fakeKv();
+  for (const type of ["text/plain", "application/x-www-form-urlencoded", "multipart/form-data; boundary=x", null]) {
+    await rejects(postTag(typed("https://x/tags", type), { db, github: fakeGitHub(), now }), 415, /^Send JSON\.$/);
+    await rejects(adminTags(typed("https://x/admin/tags", type, JSON.stringify({ passcode: "nope", action: "list" })), { db, kv, adminPasscode: "secret", now }), 415, /^Send JSON\.$/);
+  }
+  assert.equal(kv.values.size, 0, "a refused type is not a wrong passcode");
+  assert.deepEqual(await postTag(typed("https://x/tags", "application/json; charset=utf-8"), { db, github: fakeGitHub(), now }), { tags: ["fence"] });
+});
+
+const viaWorker = (path, origin, body) => worker.fetch(new Request(`https://relay.example${path}`, {
+  method: "POST",
+  body,
+  headers: origin ? { ...JSON_TYPE, Origin: origin } : JSON_TYPE,
+}), env());
+
+test("POST /tags and /admin/tags refuse a foreign Origin with 403", async () => {
+  for (const path of ["/tags", "/admin/tags"]) {
+    for (const origin of ["https://elsewhere.example", "null"]) {
+      const response = await viaWorker(path, origin, JSON.stringify({ passcode: "secret", action: "list", mesh: KNOWN, tag: "fence" }));
+      assert.equal(response.status, 403, `${path} from ${origin}`);
+      assert.match((await response.json()).error, /site/);
+      assert.equal(response.headers.get("Access-Control-Allow-Origin"), null);
+    }
+  }
+});
+
+test("POST /tags and /admin/tags accept an allowed Origin and no Origin at all", async () => {
+  for (const origin of ["https://sebdevar.github.io", null]) {
+    assert.equal((await viaWorker("/tags", origin, "not json")).status, 400, "past the origin check, refused for the body");
+    const admin = await viaWorker("/admin/tags", origin, JSON.stringify({ passcode: "secret", action: "list" }));
+    assert.equal(admin.status, 200);
+    assert.deepEqual(await admin.json(), { tags: {}, meshes: {} });
+  }
 });

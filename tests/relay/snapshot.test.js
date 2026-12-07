@@ -14,6 +14,7 @@ const KEY = generateKeyPairSync("rsa", { modulusLength: 2048 }).privateKey.expor
 const NOW = Date.parse("2026-12-06T12:00:00Z");
 const TAGS_ROUTE = `GET /repos/${REPO}/contents/data/tags.json?ref=main-sha`;
 const PULLS_ROUTE = `GET /repos/${REPO}/pulls?state=open&head=owner:tags/snapshot`;
+const BRANCH_TAGS_ROUTE = `GET /repos/${REPO}/contents/data/tags.json?ref=tags/snapshot`;
 
 /** A stand-in for api.github.com that records every call and answers from `routes` ("METHOD /path" -> answer). */
 function fakeGitHub(overrides = {}) {
@@ -25,6 +26,7 @@ function fakeGitHub(overrides = {}) {
     [`GET /repos/${REPO}/contents/data/meshes.json?ref=main-sha`]: JSON.stringify([{ path: A }, { path: B }]),
     [TAGS_ROUTE]: "{}",
     [PULLS_ROUTE]: [],
+    [BRANCH_TAGS_ROUTE]: "{}\n",
     [`POST /repos/${REPO}/git/blobs`]: { sha: "blob-1" },
     [`POST /repos/${REPO}/git/trees`]: { sha: "new-tree" },
     [`POST /repos/${REPO}/git/commits`]: { sha: "new-commit" },
@@ -107,6 +109,26 @@ test("with a pull request already open the branch is moved and no second pull re
   assert.deepEqual(calls.find((c) => c.route.startsWith("PATCH ")).body, { sha: "new-commit", force: true });
   assert.deepEqual(calls.find((c) => c.route === `POST /repos/${REPO}/git/commits`).body.parents, ["main-sha"]);
   assert.ok(!calls.some((c) => c.route === `POST /repos/${REPO}/pulls` || c.route === `POST /repos/${REPO}/git/refs`));
+});
+
+test("with a pull request open whose branch already holds the same tags.json, nothing is written", async () => {
+  const db = await dbWith([A, "Fence"]);
+  const { calls, github, wrote } = fakeGitHub({
+    [PULLS_ROUTE]: [{ number: 11, html_url: "https://github.com/owner/catalog/pull/11" }],
+    [BRANCH_TAGS_ROUTE]: snapshotText({ [A]: ["Fence"] }),
+  });
+  assert.equal(await runSnapshot({ db, github, now: NOW }), "unchanged");
+  assert.deepEqual(wrote(), []);
+  assert.ok(calls.some((c) => c.route === BRANCH_TAGS_ROUTE));
+});
+
+test("with a pull request open but its branch gone, the branch is moved to a new commit", async () => {
+  const db = await dbWith([A, "Fence"]);
+  const { github } = fakeGitHub({
+    [PULLS_ROUTE]: [{ number: 11, html_url: "https://github.com/owner/catalog/pull/11" }],
+    [BRANCH_TAGS_ROUTE]: { status: 404, text: "Not Found" },
+  });
+  assert.equal(await runSnapshot({ db, github, now: NOW }), "updated");
 });
 
 test("when the tags match main again, a still-open snapshot pull request is closed and its branch deleted", async () => {

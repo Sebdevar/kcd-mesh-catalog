@@ -6,9 +6,11 @@ const json = (body, status = 200) => ({ ok: status < 400, status, json: async ()
 const never = (url, { signal }) => new Promise((_, reject) => signal.addEventListener("abort", () => reject(new Error("aborted"))));
 const FILE = { "a.cgf": ["Fence"] };
 
-test("a relay answer is live", async () => {
-  const fetch = async (url) => json({ tags: { Fence: 1 }, meshes: { "b.cgf": ["Fence"] } });
+test("a relay answer is live, fetched without the browser's cache", async () => {
+  let seen;
+  const fetch = async (url, options) => { seen = options; return json({ tags: { Fence: 1 }, meshes: { "b.cgf": ["Fence"] } }); };
   assert.deepEqual(await loadTags({ relayUrl: "https://r", fetch }), { meshes: { "b.cgf": ["Fence"] }, live: true });
+  assert.equal(seen.cache, "no-cache");
 });
 
 test("a relay that never answers falls back to the file after the timeout", async () => {

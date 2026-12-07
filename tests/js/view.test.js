@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cardTags, tagFilterEntries } from "../../js/view.js";
+import { cardTags, tagFilterEntries, visibleTagNames } from "../../js/view.js";
 
 test("cards show up to three tags, then how many more", () => {
   assert.deepEqual(cardTags([]), { shown: [], more: "" });
@@ -33,4 +33,19 @@ test("tag filters: counts for tag names that are Object.prototype members", () =
     { name: "constructor", count: 0, pressed: true },
   ]);
   assert.deepEqual(tagFilterEntries(JSON.parse('{"__proto__": 4}'), []), [{ name: "__proto__", count: 4, pressed: false }]);
+});
+
+const many = (n) => tagFilterEntries(Object.fromEntries(Array.from({ length: n }, (_, i) => [`T${String(i).padStart(2, "0")}`, 100 - i])), []);
+
+test("tag filters: the 15 most used are shown, the rest wait behind More tags", () => {
+  assert.deepEqual(visibleTagNames(many(20), []), names(many(15)));
+  assert.deepEqual(visibleTagNames(many(10), []), names(many(10)));
+  assert.deepEqual(visibleTagNames(many(20), [], 3), ["T00", "T01", "T02"]);
+  assert.deepEqual(visibleTagNames([], []), []);
+});
+
+test("tag filters: a selected tag past the 15 stays shown, ignoring case", () => {
+  assert.deepEqual(visibleTagNames(many(20), ["t18", "T02"]), [...names(many(15)), "T18"]);
+  const entries = tagFilterEntries({ A: 3, B: 2, C: 1 }, ["Gone"]);
+  assert.deepEqual(visibleTagNames(entries, ["Gone"], 1), ["A", "Gone"]);
 });

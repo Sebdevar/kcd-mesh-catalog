@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { countAdded, editorSuggestions, nextOption, tagChoice } from "../../js/tag-editor.js";
+import { alreadyTagged, countAdded, editorSuggestions, nextOption, tagChoice } from "../../js/tag-editor.js";
 
 const COUNTS = { Fence: 12, Decal: 4, "Prefab piece": 2 };
 
@@ -65,4 +65,8 @@ test("countAdded leaves the given counts alone", () => {
 test("suggestions work with a tag named constructor", () => {
   assert.deepEqual(editorSuggestions("con", { constructor: 3, Cone: 1 }, []), ["constructor", "Cone"]);
   assert.deepEqual(tagChoice("Constructor", { constructor: 3 }, []), { kind: "add", name: "constructor" });
+});
+
+test("a tag the mesh already has is named in the message line", () => {
+  assert.equal(alreadyTagged("Fence"), "Already tagged Fence.");
 });

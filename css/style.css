@@ -42,7 +42,8 @@ h1 { font: 600 30px/1.1 var(--serif); margin: 0; color: var(--gold); letter-spac
 .groups button:hover { color: var(--text); }
 .groups button[aria-pressed="true"] { color: var(--on-gold); background: var(--gold); border-color: var(--gold); }
 .group-count { opacity: 0.65; margin-left: 4px; }
-.tag-filters { margin-top: 0; }
+.tag-filters { margin-top: 0; max-height: 30vh; overflow-y: auto; } /* a backstop: the row is in the sticky header */
+.tag-filters .tag-more-toggle { border-style: dashed; }
 .tag-filters button { font-size: 12px; padding: 2px 9px; }
 .tag-filters[hidden] { display: none; }
 .result-count { color: var(--dim); font-size: 13px; margin: 6px 0 0; }

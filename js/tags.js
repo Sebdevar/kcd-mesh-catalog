@@ -5,10 +5,10 @@ export const MAX_TAG_LENGTH = 30;
 
 const ALLOWED = /^[\p{L}\p{N}' -]+$/u;
 
-/** Trimmed, inner whitespace collapsed; null when not a string, empty, too long or using other characters. */
+/** NFC-normalized, trimmed, inner whitespace collapsed; null when not a string, empty, too long or using other characters. */
 export function cleanTagName(raw) {
   if (typeof raw !== "string") return null;
-  const name = raw.trim().replace(/\s+/g, " ");
+  const name = raw.normalize("NFC").trim().replace(/\s+/g, " ");
   if (name.length < 1 || name.length > MAX_TAG_LENGTH || !ALLOWED.test(name)) return null;
   return name;
 }
