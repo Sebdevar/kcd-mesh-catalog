@@ -34,6 +34,14 @@ class TagNameProblemTest(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIsInstance(tag_name_problem(name), str)
 
+    def test_characters_newer_than_pythons_unicode_data_are_accepted(self):
+        """U+A7CE is a letter in Node 24's Unicode data but unassigned in Python 3.14's; the relay already checked it."""
+        self.assertIsNone(tag_name_problem("Hook ꟎"))
+
+    def test_known_non_letters_are_still_refused(self):
+        self.assertIsInstance(tag_name_problem("Hook!"), str)
+        self.assertIsInstance(tag_name_problem("Hook ꟎!"), str)
+
     def test_longest_name(self):
         self.assertIsNone(tag_name_problem("x" * 30))
 

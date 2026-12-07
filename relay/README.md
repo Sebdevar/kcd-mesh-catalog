@@ -7,7 +7,7 @@ GitHub as a GitHub App, so neither ever reaches a browser. It also keeps the tag
 - `POST /upload`: a form with `passcode`, `mesh`, `name` (optional) and `photo1` to `photo4` (JPEG).
 - `GET /tags`: every tag with its mesh count, and each mesh's tags. Kept for 30 seconds.
 - `POST /tags`: JSON `{"mesh", "tag"}`, adds a tag to a mesh. No passcode. A tag the mesh already has changes
-  nothing. Limits per day: 200 tags and 20 new tag names per IP address, 1,000 tags in all.
+  nothing. Limits per day: 200 tags and 20 new tag names per IP address, 1,000 tags and 100 new tag names in all.
 - `POST /admin/tags`: JSON `{"passcode", "action", ...}`, the owner's `list`, `remove`, `delete`, `merge`, `rename`
   and `replace`, behind the admin passcode. `tools/tags.py` sends these.
 

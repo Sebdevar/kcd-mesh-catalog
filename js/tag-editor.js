@@ -139,12 +139,18 @@ export function tagEditor({ tags, counts, onAdd }) {
     prompt.hidden = false;
   }
 
-  /** Empties the box and says the mesh already has the tag, in the mesh's spelling. */
+  /** Shows `text` on the message line (empty clears it): red for an error, muted for a note. */
+  function showMessage(text, note = false) {
+    error.textContent = text;
+    error.classList.toggle("tag-note", note);
+  }
+
+  /** Empties the box and says the mesh already has the tag, in the mesh's spelling (a note, not an error). */
   function showHave(name) {
     input.value = "";
     closeList();
     hidePrompt();
-    error.textContent = alreadyTagged(tags.find((tag) => includesTag([name], tag)) ?? name);
+    showMessage(alreadyTagged(tags.find((tag) => includesTag([name], tag)) ?? name), true);
   }
 
   async function add(name) {
@@ -153,7 +159,7 @@ export function tagEditor({ tags, counts, onAdd }) {
     sending = true;
     closeList();
     hidePrompt();
-    error.textContent = "";
+    showMessage("");
     input.disabled = true;
     try {
       const now = await onAdd(name);
@@ -162,7 +168,7 @@ export function tagEditor({ tags, counts, onAdd }) {
       renderLabels();
       input.value = "";
     } catch (failure) {
-      error.textContent = failure.message;
+      showMessage(failure.message);
     } finally {
       sending = false;
       input.disabled = false;
@@ -174,7 +180,7 @@ export function tagEditor({ tags, counts, onAdd }) {
     const choice = tagChoice(input.value, counts, tags);
     if (choice.kind === "empty") return;
     closeList();
-    if (choice.kind === "invalid") error.textContent = INVALID_NAME;
+    if (choice.kind === "invalid") showMessage(INVALID_NAME);
     else if (choice.kind === "have") showHave(choice.name);
     else if (choice.kind === "ask") showPrompt(choice.name, choice.typed);
     else add(choice.name);
@@ -182,7 +188,7 @@ export function tagEditor({ tags, counts, onAdd }) {
 
   input.addEventListener("input", () => {
     hidePrompt();
-    error.textContent = "";
+    showMessage("");
     openList();
   });
   input.addEventListener("click", () => {

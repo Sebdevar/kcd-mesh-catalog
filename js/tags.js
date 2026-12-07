@@ -93,11 +93,14 @@ export function suggestTags(input, counts, limit = 8) {
   return ranked.slice(0, limit).map((entry) => entry.name);
 }
 
-/** The existing tag sharing a key (same: true, use silently) or the nearest typo (same: false), else null. */
+/** The existing tag differing only in case (same: true, use silently, as the relay matches), else the nearest plural
+ * form or typo (same: false, ask first; plural forms rank ahead of typos), else null. */
 export function closeTag(input, counts) {
   const text = typeof input === "string" ? input.trim() : "";
   if (!text) return null;
   const inputKeys = tagKeys(text);
+  const exact = Object.keys(counts).find((name) => name.toLowerCase() === inputKeys[0]);
+  if (exact !== undefined) return { name: exact, same: true };
   const limit = typoLimit(inputKeys[0]);
   let best = null;
   for (const name of Object.keys(counts)) {
@@ -110,5 +113,5 @@ export function closeTag(input, counts) {
       best = { name, distance };
     }
   }
-  return best && { name: best.name, same: best.distance === 0 };
+  return best && { name: best.name, same: false };
 }

@@ -46,17 +46,30 @@ test("small typos still match", () => {
 
 test("empty input suggests the most-used tags", () => assert.deepEqual(suggestTags("", COUNTS, 2), ["Commonly Used", "Fence"]));
 
-test("closeTag: same tag in another form, or a near miss", () => {
-  assert.deepEqual(closeTag("fences", COUNTS), { name: "Fence", same: true });
+test("closeTag: same tag in another case, or a near miss", () => {
+  assert.deepEqual(closeTag("fences", COUNTS), { name: "Fence", same: false });
   assert.deepEqual(closeTag("FENCE", COUNTS), { name: "Fence", same: true });
   assert.deepEqual(closeTag("Fense", COUNTS), { name: "Fence", same: false });
   assert.equal(closeTag("Interactable", COUNTS), null);
 });
 
-test("closeTag: plural forms are the same tag", () => {
-  assert.deepEqual(closeTag("Houses", { House: 1 }), { name: "House", same: true });
-  assert.deepEqual(closeTag("Glasses", { Glass: 1 }), { name: "Glass", same: true });
-  assert.deepEqual(closeTag("glass", { Glasses: 2 }), { name: "Glasses", same: true });
+test("closeTag: only a case-only difference is the same tag, as the relay matches", () => {
+  assert.deepEqual(closeTag("arms", { Arms: 1 }), { name: "Arms", same: true });
+  assert.deepEqual(closeTag("Arm", { Arms: 1 }), { name: "Arms", same: false });
+});
+
+test("closeTag: plural forms are close but not the same tag", () => {
+  assert.deepEqual(closeTag("Houses", { House: 1 }), { name: "House", same: false });
+  assert.deepEqual(closeTag("Glasses", { Glass: 1 }), { name: "Glass", same: false });
+  assert.deepEqual(closeTag("glass", { Glasses: 2 }), { name: "Glasses", same: false });
+});
+
+test("closeTag: a plural match ranks ahead of a typo with a higher count", () => {
+  assert.deepEqual(closeTag("Arm", { Arms: 1, Art: 50 }), { name: "Arms", same: false });
+});
+
+test("closeTag: the same tag ranks ahead of a plural match with a higher count", () => {
+  assert.deepEqual(closeTag("arms", { Arm: 50, Arms: 1 }), { name: "Arms", same: true });
 });
 
 test("closeTag: ties go to the higher count", () => assert.deepEqual(closeTag("bat", { Bad: 2, Bar: 9 }), { name: "Bar", same: false }));

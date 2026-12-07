@@ -93,17 +93,20 @@ Setting the relay up, changing the passcode and taking photos down are described
 ## Tags
 
 Anyone can tag a mesh from its detail view, with no passcode. The box suggests the tags already in use, and asks
-"Did you mean" when a new name is close to an existing one. A name the catalogue already has, in any case or with a
-plural "s" or "es", is used as it is. Tag names are 1 to 30 letters, digits, spaces, hyphens or apostrophes. The tag
+"Did you mean" when a new name is close to an existing one, including a plural or singular form of it ("Arm" for
+"Arms"); the visitor can use the existing tag or keep their own spelling. A name the catalogue already has, in any
+case, is used as it is. Tag names are 1 to 30 letters, digits, spaces, hyphens or apostrophes. The tag
 buttons under the groups filter the meshes (`#t=` in the address bar), cards show up to three tags, and search words
 also match tag names. Nobody can remove a tag from the page.
 
 The tags live in the relay (`relay/`, in a Cloudflare D1 database). It takes at most 200 tags and 20 new tag names a
-day per IP address, and 1,000 tags a day in all.
+day per IP address, and 1,000 tags and 100 new tag names a day in all.
 
 Every night the relay copies the tags into `data/tags.json` with a pull request on the branch `tags/snapshot`. The
 upload guard workflow runs `main`'s `tools/tags_guard.py` on it, approves it if it only changes `data/tags.json` and
-the tags pass the data check, and it merges once CI passes. The page uses this copy when the relay does not answer
+the tags pass the data check, and it merges once CI passes. The guard refuses a copy that is empty, or that has fewer
+than half of the mesh-tag pairs in `main`'s copy when that has at least 20; the owner merges such a copy by hand if it
+is intended. The page uses this copy when the relay does not answer
 within 4 seconds. `tools/check_data.py` checks it, and `tools/build_catalog.py` drops the tags of meshes that are no
 longer in the catalogue.
 

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { clientKey, forgetOldCounts, NEW_TAGS_PER_IP, TAG_ADDS_PER_DAY, TAG_ADDS_PER_IP, takeTagAddition } from "../../relay/src/tag-limits.js";
+import { clientKey, forgetOldCounts, NEW_TAGS_PER_DAY, NEW_TAGS_PER_IP, TAG_ADDS_PER_DAY, TAG_ADDS_PER_IP, takeTagAddition } from "../../relay/src/tag-limits.js";
 import { fakeD1 } from "./fakes.js";
 
 const DAY = "2026-12-06";
@@ -19,6 +19,24 @@ test("the 21st new tag from one IP is refused, naming the limit, but old tags st
   for (let i = 0; i < NEW_TAGS_PER_IP; i++) assert.equal(await takeTagAddition(db, "1.1.1.1", DAY, true), null);
   assert.match(await takeTagAddition(db, "1.1.1.1", DAY, true), /20/);
   assert.equal(await takeTagAddition(db, "1.1.1.1", DAY, false), null);
+});
+
+test("the 101st new tag overall is refused, naming the limit, but old tags still go through", async () => {
+  const db = fakeD1();
+  assert.equal(NEW_TAGS_PER_DAY, 100);
+  for (let i = 0; i < NEW_TAGS_PER_DAY; i++) assert.equal(await takeTagAddition(db, `10.0.0.${i}`, DAY, true), null);
+  const refusal = await takeTagAddition(db, "9.9.9.9", DAY, true);
+  assert.equal(refusal, "The catalogue takes 100 new tags a day and has had them. Use an existing tag, or try again tomorrow.");
+  assert.equal(await takeTagAddition(db, "9.9.9.9", DAY, false), null);
+  assert.equal(await takeTagAddition(db, "9.9.9.9", "2026-12-07", true), null);
+});
+
+test("the per-IP refusals name an IP address, not a connection", async () => {
+  const db = fakeD1();
+  for (let i = 0; i < NEW_TAGS_PER_IP; i++) await takeTagAddition(db, "1.1.1.1", DAY, true);
+  assert.equal(await takeTagAddition(db, "1.1.1.1", DAY, true), "Only 20 new tags a day from one IP address. Try again tomorrow.");
+  for (let i = NEW_TAGS_PER_IP; i < TAG_ADDS_PER_IP; i++) await takeTagAddition(db, "1.1.1.1", DAY, false);
+  assert.equal(await takeTagAddition(db, "1.1.1.1", DAY, false), "Only 200 tags a day from one IP address. Try again tomorrow.");
 });
 
 test("the 1,001st addition overall is refused", async () => {
@@ -42,7 +60,7 @@ test("forgetOldCounts keeps today's and yesterday's keys only", async () => {
   const { results } = await db.prepare("SELECT key FROM tag_counts ORDER BY key").all();
   assert.deepEqual(results.map((r) => r.key), [
     "add:1.1.1.1:2026-12-05", "add:1.1.1.1:2026-12-06", "add:all:2026-12-05", "add:all:2026-12-06",
-    "new:1.1.1.1:2026-12-05", "new:1.1.1.1:2026-12-06",
+    "new:1.1.1.1:2026-12-05", "new:1.1.1.1:2026-12-06", "new:all:2026-12-05", "new:all:2026-12-06",
   ]);
 });
 
