@@ -17,8 +17,8 @@ TAGS_PATH = "data/tags.json"
 BRANCH = "tags/snapshot"
 
 
-def tags_guard_problems(files, head_tags, mesh_paths, branch):
-    """The nightly copy may only change data/tags.json, on its own branch, to tags that pass the data check."""
+def scope_problems(files, branch):
+    """Problems with where the copy comes from and which files it changes."""
     found = []
     if branch != BRANCH:
         found.append(f"branch should be {BRANCH}, not {branch}")
@@ -30,6 +30,14 @@ def tags_guard_problems(files, head_tags, mesh_paths, branch):
             found.append(f"{TAGS_PATH} is {status}, not modified or added")
     if TAGS_PATH not in changed:
         found.append(f"does not change {TAGS_PATH}")
+    return found
+
+
+def tags_guard_problems(files, head_tags, mesh_paths, branch):
+    """The nightly copy may only change data/tags.json, on its own branch, to tags that pass the data check."""
+    found = scope_problems(files, branch)
+    if head_tags == {}:
+        found.append(f"empties {TAGS_PATH} (would remove every tag); merge by hand if intended")
     return found + tag_problems(mesh_paths, head_tags)
 
 
@@ -38,7 +46,7 @@ def main(files_file, head_tags_file, branch):
     try:
         head_tags = json.loads(Path(head_tags_file).read_text(encoding="utf-8"))
     except ValueError:
-        found = [f"{TAGS_PATH} is not valid JSON"]
+        found = scope_problems(files, branch) + [f"{TAGS_PATH} is not valid JSON"]
     else:
         found = tags_guard_problems(files, head_tags, mesh_paths(), branch)
     for problem in found:
