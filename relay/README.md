@@ -7,13 +7,13 @@ GitHub as a GitHub App, so neither ever reaches a browser. It also keeps the tag
 - `POST /upload`: a form with `passcode`, `mesh`, `name` (optional) and `photo1` to `photo4` (JPEG).
 - `GET /tags`: every tag with its mesh count, and each mesh's tags. Kept for 30 seconds.
 - `POST /tags`: JSON `{"mesh", "tag"}`, adds a tag to a mesh. No passcode. A tag the mesh already has changes
-  nothing. Limits per day: 200 tags and 20 new tag names from one connection, 1,000 tags in all.
+  nothing. Limits per day: 200 tags and 20 new tag names per IP address, 1,000 tags in all.
 - `POST /admin/tags`: JSON `{"passcode", "action", ...}`, the owner's `list`, `remove`, `delete`, `merge`, `rename`
   and `replace`, behind the admin passcode. `tools/tags.py` sends these.
 
 For an upload, it checks:
 - the passcode
-- the daily limits: 10 uploads per IP address, 60 in total, and 10 wrong passcodes per address
+- the daily limits: 10 uploads per IP address, 60 in total, and 10 wrong passcodes per IP address
 - that there are 1 to 4 photos, each a JPEG of at most 500 KB
 - that the mesh is in `data/meshes.json`, has no entry in `data/shots.json`, and has no upload waiting
 
@@ -25,13 +25,14 @@ Every night (the cron in `wrangler.toml`) it copies the tags into `data/tags.jso
 a pull request, which the same workflow checks and merges. When nothing changed, it opens no pull request.
 
 Files:
-- `src/index.js`: the Worker. It routes the two requests and adds the cross-origin (CORS) headers.
-- `src/relay.js`: the two requests.
+- `src/index.js`: the Worker. It routes the requests above (and runs the nightly copy) and adds the cross-origin (CORS)
+  headers.
+- `src/relay.js`: `GET /pending` and `POST /upload`.
 - `src/checks.js`: what an upload must satisfy, and the `shots.json` it produces.
 - `src/github.js`: the GitHub calls.
 - `src/keys.js`: signing in as the App.
 - `src/limits.js`: the daily upload and passcode limits.
-- `src/tag-requests.js`: the three tag requests.
+- `src/tag-requests.js`: `GET /tags`, `POST /tags` and `POST /admin/tags`.
 - `src/tags-db.js`: the tags in D1.
 - `src/tag-limits.js`: the daily tag limits, counted in D1.
 - `src/snapshot.js`: the nightly copy into `data/tags.json`.
@@ -92,8 +93,8 @@ npx.cmd wrangler deploy
 ```
 
 Make `ADMIN_PASSCODE` long and random (for example 32 characters from a password manager), and never give it to the
-mappers. After 30 wrong admin passcodes in a day, from all connections together, admin edits are locked until the
-next day (UTC). Wrong passcodes also count toward the 10 per connection a day.
+mappers. After 30 wrong admin passcodes in a day, from all IP addresses together, admin edits are locked until the
+next day (UTC). Wrong passcodes also count toward the 10 per IP address a day.
 
 To create the database from scratch (a new Cloudflare account, for example), run this first and paste the
 `database_id` it prints into `wrangler.toml`, then run the three commands above:

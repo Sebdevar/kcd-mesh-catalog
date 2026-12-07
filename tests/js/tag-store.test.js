@@ -48,3 +48,10 @@ test("sendTag says so when the relay is unreachable", async () => {
   const fetch = async () => { throw new Error("offline"); };
   await assert.rejects(sendTag({ relayUrl: "https://r", mesh: "a.cgf", tag: "x", fetch }), { message: "The tag could not be saved. Try again later." });
 });
+
+test("sendTag gives up after the timeout with the usual message", async () => {
+  // answers only when aborted, so without a timeout this never settles
+  const hang = (url, options) => new Promise((_, reject) => options.signal?.addEventListener("abort", () => reject(new Error("aborted"))));
+  await assert.rejects(sendTag({ relayUrl: "https://r", mesh: "a.cgf", tag: "x", fetch: hang, timeoutMs: 20 }),
+    { message: "The tag could not be saved. Try again later." });
+});

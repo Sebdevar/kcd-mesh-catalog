@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { editorSuggestions, nextOption, tagChoice } from "../../js/tag-editor.js";
+import { countAdded, editorSuggestions, nextOption, tagChoice } from "../../js/tag-editor.js";
 
 const COUNTS = { Fence: 12, Decal: 4, "Prefab piece": 2 };
 
@@ -47,4 +47,22 @@ test("tagChoice: a near miss asks first", () => {
 
 test("tagChoice: a new name is added as typed, cleaned", () => {
   assert.deepEqual(tagChoice(" Water   trough ", COUNTS, []), { kind: "add", name: "Water trough" });
+});
+
+test("countAdded counts the newly added tags, whatever their names", () => {
+  const counts = countAdded({ Fence: 2 }, ["Fence"], ["Fence", "constructor"]);
+  assert.deepEqual({ ...counts }, { Fence: 2, constructor: 1 });
+  assert.deepEqual({ ...countAdded(counts, ["Fence", "constructor"], ["Fence", "constructor", "toString"]) }, { Fence: 2, constructor: 1, toString: 1 });
+  assert.deepEqual({ ...countAdded(JSON.parse('{"__proto__": 1}'), [], ["__proto__"]) }, JSON.parse('{"__proto__": 2}'));
+});
+
+test("countAdded leaves the given counts alone", () => {
+  const counts = { Fence: 2 };
+  countAdded(counts, [], ["Fence"]);
+  assert.deepEqual(counts, { Fence: 2 });
+});
+
+test("suggestions work with a tag named constructor", () => {
+  assert.deepEqual(editorSuggestions("con", { constructor: 3, Cone: 1 }, []), ["constructor", "Cone"]);
+  assert.deepEqual(tagChoice("Constructor", { constructor: 3 }, []), { kind: "add", name: "constructor" });
 });

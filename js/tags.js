@@ -13,6 +13,11 @@ export function cleanTagName(raw) {
   return name;
 }
 
+/** A tag's count in a counts map; 0 when absent. Reads own properties only, so a tag named "constructor" is safe. */
+export function countOf(counts, name) {
+  return Object.hasOwn(counts, name) ? counts[name] : 0;
+}
+
 /** True when `list` holds `name`, ignoring case (tag uniqueness ignores case). */
 export function includesTag(list, name) {
   const key = name.toLowerCase();
@@ -69,7 +74,7 @@ function matchRank(name, inputKeys) {
 }
 
 function byCountThenName(counts) {
-  return (a, b) => (counts[b] - counts[a]) || a.localeCompare(b);
+  return (a, b) => (countOf(counts, b) - countOf(counts, a)) || a.localeCompare(b);
 }
 
 /** Up to `limit` existing tag names for what was typed; empty input gives the most-used tags. */
@@ -101,7 +106,7 @@ export function closeTag(input, counts) {
       ? 0
       : Math.min(...keys.flatMap((key) => inputKeys.map((inputKey) => editDistance(key, inputKey))));
     if (distance > limit) continue;
-    if (!best || distance < best.distance || (distance === best.distance && counts[name] > counts[best.name])) {
+    if (!best || distance < best.distance || (distance === best.distance && countOf(counts, name) > countOf(counts, best.name))) {
       best = { name, distance };
     }
   }

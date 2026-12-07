@@ -66,7 +66,15 @@ test("tagsOf, setMeshTags and tagCounts (shown meshes only)", () => {
   catalogue.setTags({ "objects/a/table.cgf": ["Fence"], "objects/a/placeholder.cgf": ["Fence", "Junk"] });
   assert.deepEqual(catalogue.tagsOf(MESHES[2]), ["Fence"]);
   assert.deepEqual(catalogue.tagsOf(MESHES[1]), []);
-  assert.deepEqual(catalogue.tagCounts(), { Fence: 1 });
+  assert.deepEqual({ ...catalogue.tagCounts() }, { Fence: 1 });
   catalogue.setMeshTags("objects/b/bucket_a.cgf", ["Fence", "Pail"]);
-  assert.deepEqual(catalogue.tagCounts(), { Fence: 2, Pail: 1 });
+  assert.deepEqual({ ...catalogue.tagCounts() }, { Fence: 2, Pail: 1 });
+});
+
+test("tagCounts: tag names that are Object.prototype members count like any other", () => {
+  const tagged = new Catalogue(MESHES, SHOTS);
+  tagged.setTags({ "objects/b/bucket_a.cgf": ["constructor", "toString"], "objects/a/table.cgf": ["constructor", "hasOwnProperty"] });
+  const counts = tagged.tagCounts();
+  assert.deepEqual({ ...counts }, { constructor: 2, toString: 1, hasOwnProperty: 1 });
+  assert.equal(tagged.tagCounts().valueOf, undefined); // nothing inherited
 });

@@ -2,7 +2,7 @@
 // Tags cannot be removed here (the owner does that with tools/tags.py). Tag names are visitors' text, so they are
 // only ever put on the page as text, never as HTML.
 
-import { cleanTagName, closeTag, includesTag, suggestTags } from "./tags.js";
+import { cleanTagName, closeTag, countOf, includesTag, suggestTags } from "./tags.js";
 
 const SUGGESTIONS = 8;
 const INVALID_NAME = "Not a valid tag name: use 1 to 30 letters, digits, spaces, hyphens or apostrophes.";
@@ -13,6 +13,13 @@ export function nextOption(index, count, key) {
   if (key === "ArrowDown") return (index + 1) % count;
   if (key === "ArrowUp") return index <= 0 ? count - 1 : index - 1;
   return index;
+}
+
+/** A copy of `counts` (with no prototype, so any tag name is safe) with one more for each tag in `after` not in `before`. */
+export function countAdded(counts, before, after) {
+  const result = Object.assign(Object.create(null), counts);
+  for (const tag of after) if (!includesTag(before, tag)) result[tag] = countOf(result, tag) + 1;
+  return result;
 }
 
 /** Suggestions for what was typed, leaving out the tags the mesh already has. */
@@ -49,7 +56,7 @@ let editors = 0; // numbers each editor, for unique element ids
 /** The tag labels and the add box. `onAdd(name)` sends a tag and resolves to the mesh's tags, or rejects with a message to show. */
 export function tagEditor({ tags, counts, onAdd }) {
   tags = [...tags];
-  counts = { ...counts }; // updated here as tags are added, for the suggestions
+  counts = countAdded(counts, [], []); // a copy, updated here as tags are added, for the suggestions
   const id = `tagEditor${++editors}`;
 
   const labels = element("div", "tag-labels");
@@ -144,7 +151,7 @@ export function tagEditor({ tags, counts, onAdd }) {
     input.disabled = true;
     try {
       const now = await onAdd(name);
-      for (const tag of now) if (!includesTag(tags, tag)) counts[tag] = (counts[tag] ?? 0) + 1;
+      counts = countAdded(counts, tags, now);
       tags = [...now];
       renderLabels();
       input.value = "";
@@ -177,6 +184,7 @@ export function tagEditor({ tags, counts, onAdd }) {
   });
   input.addEventListener("blur", closeList);
   input.addEventListener("keydown", (event) => {
+    if (event.isComposing) return; // the keys belong to the input method (IME) until the text is confirmed
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       if (list.hidden) openList();
       active = nextOption(active, options.length, event.key);

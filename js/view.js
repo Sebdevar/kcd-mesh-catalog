@@ -1,7 +1,7 @@
 // Building the page's elements. These functions only draw what they are given;
 // they keep no state and know nothing about filtering.
 
-import { includesTag } from "./tags.js";
+import { countOf, includesTag } from "./tags.js";
 
 export const byId = (id) => document.getElementById(id);
 
@@ -27,10 +27,11 @@ export function cardTags(tags, max = CARD_TAGS) {
   return { shown: tags.slice(0, max), more: more > 0 ? `+${more}` : "" };
 }
 
-/** Tag filter buttons in order: most-used first, then by name; then selected tags no mesh has, so they can be turned off. */
-export function tagFilterNames(counts, selected) {
-  const names = Object.keys(counts).sort((a, b) => (counts[b] - counts[a]) || a.localeCompare(b));
-  return [...names, ...selected.filter((name) => !includesTag(names, name))];
+/** Tag filter buttons as {name, count, pressed}: most-used first, then by name; then selected tags no mesh has, so they can be turned off. */
+export function tagFilterEntries(counts, selected) {
+  const names = Object.keys(counts).sort((a, b) => (countOf(counts, b) - countOf(counts, a)) || a.localeCompare(b));
+  return [...names, ...selected.filter((name) => !includesTag(names, name))]
+    .map((name) => ({ name, count: countOf(counts, name), pressed: includesTag(selected, name) }));
 }
 
 /** One filter button per group, largest first; `onSelect(group)` runs on click. */
@@ -57,12 +58,12 @@ export function showSelectedGroup(selectedGroup) {
 export function renderTagFilters(counts, selected, onToggle) {
   const nav = byId("tagFilters");
   const focused = nav.contains(document.activeElement) ? document.activeElement.dataset.tag : null;
-  const buttons = tagFilterNames(counts, selected).map((name) => {
+  const buttons = tagFilterEntries(counts, selected).map(({ name, count, pressed }) => {
     const button = element("button", "", name);
     button.type = "button";
     button.dataset.tag = name;
-    button.setAttribute("aria-pressed", String(includesTag(selected, name)));
-    button.append(element("span", "group-count", counts[name] ?? 0));
+    button.setAttribute("aria-pressed", String(pressed));
+    button.append(element("span", "group-count", count));
     button.addEventListener("click", () => onToggle(name));
     return button;
   });
@@ -95,6 +96,7 @@ export function renderCards(cards, replace) {
 export function meshCard(mesh, photos, version, onOpen, tags = []) {
   const card = element("button", "card");
   card.type = "button";
+  card.dataset.path = mesh.path;
   // a button may only hold inline elements, so the card is built from spans (laid out by the stylesheet)
   const thumb = element("span", "thumb");
   if (photos.length) thumb.append(photo(photos[0], version, mesh.name));
@@ -112,6 +114,11 @@ export function meshCard(mesh, photos, version, onOpen, tags = []) {
   card.append(thumb, caption);
   card.addEventListener("click", () => onOpen(mesh));
   return card;
+}
+
+/** Puts keyboard focus on the card for `path`, if it is on the page (cards are redrawn after a tag is added). */
+export function focusCard(path) {
+  [...byId("grid").children].find((card) => card.dataset.path === path)?.focus();
 }
 
 /** Opens the detail dialog on the mesh's first photo; with several photos, small buttons and the arrow keys switch between them.

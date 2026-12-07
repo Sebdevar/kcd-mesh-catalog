@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cleanTagName, tagKeys, editDistance, suggestTags, closeTag, includesTag } from "../../js/tags.js";
+import { cleanTagName, tagKeys, editDistance, suggestTags, closeTag, includesTag, countOf } from "../../js/tags.js";
 
 test("names are trimmed and collapsed", () => assert.equal(cleanTagName("  Prefab   piece "), "Prefab piece"));
 
@@ -76,4 +76,19 @@ test("includesTag ignores case", () => {
   assert.equal(includesTag(["Fence", "Decal"], "fence"), true);
   assert.equal(includesTag(["Fence"], "Fences"), false);
   assert.equal(includesTag([], "Fence"), false);
+});
+
+test("countOf reads own counts only", () => {
+  assert.equal(countOf({}, "constructor"), 0);
+  assert.equal(countOf({ constructor: 3 }, "constructor"), 3);
+  assert.equal(countOf(JSON.parse('{"__proto__": 2}'), "__proto__"), 2);
+  assert.equal(countOf(Object.create(null), "toString"), 0);
+});
+
+test("suggestions rank tag names that are Object.prototype members by their counts", () => {
+  assert.deepEqual(suggestTags("con", { constructor: 1, Cone: 5 }), ["Cone", "constructor"]);
+  assert.deepEqual(suggestTags("con", { constructor: 9, Cone: 5 }), ["constructor", "Cone"]);
+  const fromJson = JSON.parse('{"__proto__": 2, "constructor": 3, "Fence": 1}');
+  assert.deepEqual(suggestTags("", fromJson), ["constructor", "__proto__", "Fence"]);
+  assert.deepEqual(closeTag("constructer", { constructor: 1 }), { name: "constructor", same: false });
 });

@@ -6,7 +6,7 @@ import { RELAY_URL } from "./relay-config.js";
 import { tagEditor } from "./tag-editor.js";
 import { loadTags, sendTag } from "./tag-store.js";
 import {
-  byId, meshCard, renderCards, renderGroups, renderResultCount, renderTagFilters, showDetail, showFilterControls, showLoadError,
+  byId, focusCard, meshCard, renderCards, renderGroups, renderResultCount, renderTagFilters, showDetail, showFilterControls, showLoadError,
   showSelectedGroup,
 } from "./view.js";
 
@@ -66,7 +66,11 @@ async function addTag(mesh, name) {
   return tags;
 }
 
+let openPath; // the mesh in the detail dialog, to put focus back on its card when the dialog closes
+byId("detail").addEventListener("close", () => focusCard(openPath));
+
 function openDetail(mesh) {
+  openPath = mesh.path;
   const editor = tagEditor({ tags: catalogue.tagsOf(mesh), counts: catalogue.tagCounts(), onAdd: (name) => addTag(mesh, name) });
   showDetail(mesh, catalogue.shotOf(mesh), catalogue.photosOf(mesh), editor);
 }

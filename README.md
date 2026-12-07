@@ -99,7 +99,7 @@ buttons under the groups filter the meshes (`#t=` in the address bar), cards sho
 also match tag names. Nobody can remove a tag from the page.
 
 The tags live in the relay (`relay/`, in a Cloudflare D1 database). It takes at most 200 tags and 20 new tag names a
-day from one connection, and 1,000 tags a day in all.
+day per IP address, and 1,000 tags a day in all.
 
 Every night the relay copies the tags into `data/tags.json` with a pull request on the branch `tags/snapshot`. The
 upload guard workflow runs `main`'s `tools/tags_guard.py` on it, approves it if it only changes `data/tags.json` and

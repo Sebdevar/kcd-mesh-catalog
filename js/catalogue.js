@@ -45,7 +45,7 @@ export class Catalogue {
 
   /** Tag names of a mesh; empty when it has none. */
   tagsOf(mesh) {
-    return this.tags[mesh.path] ?? [];
+    return Object.hasOwn(this.tags, mesh.path) ? this.tags[mesh.path] : [];
   }
 
   /** Sets one mesh's tags, by path. */
@@ -53,9 +53,9 @@ export class Catalogue {
     this.tags[path] = tags;
   }
 
-  /** Mesh count per tag name, over shown (not unusable) meshes only. */
+  /** Mesh count per tag name, over shown (not unusable) meshes only. No prototype, so any tag name is safe as a key. */
   tagCounts() {
-    const counts = {};
+    const counts = Object.create(null);
     for (const mesh of this.meshes) for (const name of this.tagsOf(mesh)) counts[name] = (counts[name] ?? 0) + 1;
     return counts;
   }
