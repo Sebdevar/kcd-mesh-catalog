@@ -5,19 +5,21 @@ export const MAX_TAG_LENGTH = 30;
 
 const ALLOWED = /^[\p{L}\p{N}' -]+$/u;
 
-/** Trimmed, inner whitespace collapsed; null when empty, too long or using other characters. */
+/** Trimmed, inner whitespace collapsed; null when not a string, empty, too long or using other characters. */
 export function cleanTagName(raw) {
-  const name = String(raw).trim().replace(/\s+/g, " ");
+  if (typeof raw !== "string") return null;
+  const name = raw.trim().replace(/\s+/g, " ");
   if (name.length < 1 || name.length > MAX_TAG_LENGTH || !ALLOWED.test(name)) return null;
   return name;
 }
 
-/** Lowercased, with a plural ending dropped (only when 3+ characters remain). For matching only. */
-export function tagKey(name) {
+/** Lowercased name plus each plural-stripped form (final "s", then "es") that keeps 3+ characters. For matching only. */
+export function tagKeys(name) {
   const key = name.toLowerCase();
-  if (/(s|x|z|ch|sh)es$/.test(key) && key.length - 2 >= 3) return key.slice(0, -2);
-  if (key.endsWith("s") && key.length - 1 >= 3) return key.slice(0, -1);
-  return key;
+  const keys = [key];
+  if (key.endsWith("s") && key.length - 1 >= 3) keys.push(key.slice(0, -1));
+  if (key.endsWith("es") && key.length - 2 >= 3) keys.push(key.slice(0, -2));
+  return keys;
 }
 
 /** Levenshtein distance between two strings. */
@@ -38,16 +40,26 @@ function typoLimit(key) {
   return key.length <= 5 ? 1 : 2;
 }
 
+/** Smallest edit distance between any key of the name (or of one word) and any input key, typo-limited; else null. */
+function typoDistance(name, inputKeys) {
+  let best = null;
+  for (const inputKey of inputKeys) {
+    if (inputKey.length < 3) continue; // too short for typos to mean anything
+    const limit = typoLimit(inputKey);
+    for (const candidate of [name, ...name.split(" ")].flatMap(tagKeys)) {
+      const distance = Math.min(editDistance(candidate, inputKey), editDistance(candidate.slice(0, inputKey.length), inputKey));
+      if (distance <= limit && (best === null || distance < best)) best = distance;
+    }
+  }
+  return best;
+}
+
 /** 0 prefix of the name, 1 prefix of a word in it, 2 within typo distance, null no match. */
-function matchRank(name, inputKey) {
-  const key = tagKey(name);
-  if (key.startsWith(inputKey)) return 0;
-  const wordKeys = name.split(" ").map(tagKey);
-  if (wordKeys.some((word) => word.startsWith(inputKey))) return 1;
-  const limit = typoLimit(inputKey);
-  const near = [key, ...wordKeys].some((candidate) =>
-    editDistance(candidate, inputKey) <= limit || editDistance(candidate.slice(0, inputKey.length), inputKey) <= limit);
-  return near ? 2 : null;
+function matchRank(name, inputKeys) {
+  const startsWithInput = (key) => inputKeys.some((inputKey) => key.startsWith(inputKey));
+  if (tagKeys(name).some(startsWithInput)) return 0;
+  if (name.split(" ").flatMap(tagKeys).some(startsWithInput)) return 1;
+  return typoDistance(name, inputKeys) === null ? null : 2;
 }
 
 function byCountThenName(counts) {
@@ -56,12 +68,13 @@ function byCountThenName(counts) {
 
 /** Up to `limit` existing tag names for what was typed; empty input gives the most-used tags. */
 export function suggestTags(input, counts, limit = 8) {
-  const inputKey = tagKey(input.trim());
+  const text = typeof input === "string" ? input.trim() : "";
   const names = Object.keys(counts);
-  if (!inputKey) return names.sort(byCountThenName(counts)).slice(0, limit);
+  if (!text) return names.sort(byCountThenName(counts)).slice(0, limit);
+  const inputKeys = tagKeys(text);
   const ranked = [];
   for (const name of names) {
-    const rank = matchRank(name, inputKey);
+    const rank = matchRank(name, inputKeys);
     if (rank !== null) ranked.push({ name, rank });
   }
   const tie = byCountThenName(counts);
@@ -69,14 +82,18 @@ export function suggestTags(input, counts, limit = 8) {
   return ranked.slice(0, limit).map((entry) => entry.name);
 }
 
-/** The existing tag with the same key (same: true, use silently) or the nearest typo (same: false), else null. */
+/** The existing tag sharing a key (same: true, use silently) or the nearest typo (same: false), else null. */
 export function closeTag(input, counts) {
-  const inputKey = tagKey(input.trim());
-  if (!inputKey) return null;
-  const limit = typoLimit(inputKey);
+  const text = typeof input === "string" ? input.trim() : "";
+  if (!text) return null;
+  const inputKeys = tagKeys(text);
+  const limit = typoLimit(inputKeys[0]);
   let best = null;
   for (const name of Object.keys(counts)) {
-    const distance = editDistance(tagKey(name), inputKey);
+    const keys = tagKeys(name);
+    const distance = keys.some((key) => inputKeys.includes(key))
+      ? 0
+      : Math.min(...keys.flatMap((key) => inputKeys.map((inputKey) => editDistance(key, inputKey))));
     if (distance > limit) continue;
     if (!best || distance < best.distance || (distance === best.distance && counts[name] > counts[best.name])) {
       best = { name, distance };

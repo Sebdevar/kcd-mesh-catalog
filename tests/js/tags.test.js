@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cleanTagName, tagKey, editDistance, suggestTags, closeTag } from "../../js/tags.js";
+import { cleanTagName, tagKeys, editDistance, suggestTags, closeTag } from "../../js/tags.js";
 
 test("names are trimmed and collapsed", () => assert.equal(cleanTagName("  Prefab   piece "), "Prefab piece"));
 
@@ -10,10 +10,17 @@ test("bad names are refused", () => {
   assert.equal(cleanTagName("a".repeat(30)), "a".repeat(30));
 });
 
-test("keys ignore case and plurals", () => {
-  assert.equal(tagKey("Fences"), "fence");
-  assert.equal(tagKey("Benches"), "bench");
-  assert.equal(tagKey("Bus"), "bus"); // too short to strip
+test("keys list the name and its plural-stripped forms", () => {
+  assert.deepEqual(tagKeys("Houses"), ["houses", "house", "hous"]);
+  assert.deepEqual(tagKeys("glass"), ["glass", "glas"]);
+  assert.deepEqual(tagKeys("Fence"), ["fence"]);
+  assert.ok(tagKeys("Benches").includes("bench"));
+  assert.deepEqual(tagKeys("Bus"), ["bus"]); // too short to strip
+});
+
+test("non-string names are refused", () => {
+  assert.equal(cleanTagName(null), null);
+  assert.equal(cleanTagName(undefined), null);
 });
 
 test("editDistance counts single-character edits", () => {
@@ -44,4 +51,23 @@ test("closeTag: same tag in another form, or a near miss", () => {
   assert.deepEqual(closeTag("FENCE", COUNTS), { name: "Fence", same: true });
   assert.deepEqual(closeTag("Fense", COUNTS), { name: "Fence", same: false });
   assert.equal(closeTag("Interactable", COUNTS), null);
+});
+
+test("closeTag: plural forms are the same tag", () => {
+  assert.deepEqual(closeTag("Houses", { House: 1 }), { name: "House", same: true });
+  assert.deepEqual(closeTag("Glasses", { Glass: 1 }), { name: "Glass", same: true });
+  assert.deepEqual(closeTag("glass", { Glasses: 2 }), { name: "Glasses", same: true });
+});
+
+test("closeTag: ties go to the higher count", () => assert.deepEqual(closeTag("bat", { Bad: 2, Bar: 9 }), { name: "Bar", same: false }));
+
+test("short input gets no typo matches", () => assert.deepEqual(suggestTags("do", COUNTS), []));
+
+test("rank beats count", () => assert.deepEqual(suggestTags("bench", { Bench: 1, Bunch: 100 }), ["Bench", "Bunch"]));
+
+test("non-string input is treated as empty", () => {
+  assert.deepEqual(suggestTags(null, COUNTS, 1), ["Commonly Used"]);
+  assert.deepEqual(suggestTags(undefined, COUNTS, 1), ["Commonly Used"]);
+  assert.equal(closeTag(null, COUNTS), null);
+  assert.equal(closeTag(undefined, COUNTS), null);
 });
