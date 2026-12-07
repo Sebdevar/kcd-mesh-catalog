@@ -78,3 +78,21 @@ test("tagCounts: tag names that are Object.prototype members count like any othe
   assert.deepEqual({ ...counts }, { constructor: 2, toString: 1, hasOwnProperty: 1 });
   assert.equal(tagged.tagCounts().valueOf, undefined); // nothing inherited
 });
+
+test("meshes tagged Unusable are hidden unless that tag is selected", () => {
+  const tagged = new Catalogue(MESHES, SHOTS);
+  tagged.setTags({ "objects/a/table.cgf": ["unusable", "Fence"], "objects/a/bucket_b.cgf": ["Fence"] });
+  const find = (filters) => paths(tagged.search({ query: "", group: ALL_GROUPS, photographedOnly: false, tags: [], ...filters }));
+  assert.deepEqual(find({}), ["objects/b/bucket_a.cgf", "objects/a/bucket_b.cgf"]);
+  assert.deepEqual(find({ tags: ["Fence"] }), ["objects/a/bucket_b.cgf"]);
+  assert.deepEqual(find({ query: "table" }), []);
+  assert.deepEqual(find({ tags: ["Unusable"] }), ["objects/a/table.cgf"]);
+  assert.deepEqual(find({ tags: ["UNUSABLE", "fence"] }), ["objects/a/table.cgf"]);
+});
+
+test("counts leave out meshes tagged Unusable, except the Unusable tag's own count", () => {
+  const tagged = new Catalogue(MESHES, SHOTS);
+  tagged.setTags({ "objects/a/table.cgf": ["Unusable", "Fence"], "objects/a/bucket_b.cgf": ["Fence"] });
+  assert.deepEqual(tagged.groupCounts(), { [ALL_GROUPS]: 2, Tools: 2 });
+  assert.deepEqual({ ...tagged.tagCounts() }, { Unusable: 1, Fence: 1 });
+});

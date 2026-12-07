@@ -100,6 +100,9 @@ case, is used as it is. Tag names are 1 to 30 letters, digits, spaces, hyphens o
 buttons under the groups filter the meshes (`#t=` in the address bar), cards show up to three tags, and search words
 also match tag names. Nobody can remove a tag from the page.
 
+Meshes tagged "Unusable" (in any case) are hidden from the grid, the search and the group counts until the
+"Unusable" tag button is selected. Since anyone can tag, the owner removes a wrong "Unusable" tag with `tools/tags.py`.
+
 The tags live in the relay (`relay/`, in a Cloudflare D1 database). It takes at most 200 tags and 20 new tag names a
 day per IP address, and 1,000 tags and 100 new tag names a day in all.
 
