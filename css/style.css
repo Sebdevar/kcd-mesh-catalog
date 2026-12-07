@@ -79,12 +79,18 @@ h1 { font: 600 30px/1.1 var(--serif); margin: 0; color: var(--gold); letter-spac
 dialog {
   width: min(920px, 94vw); padding: 0; border: 1px solid var(--line); border-radius: 12px;
   background: var(--panel); color: var(--text);
+  max-height: calc(100dvh - 32px);
 }
+/* fits the window: the large photo shrinks to leave room for the thumbnails and the text below it */
+dialog[open] { display: flex; flex-direction: column; }
+.detail-body { flex: none; }
 dialog::backdrop { background: rgb(0 0 0 / 0.7); }
 .close { position: absolute; right: 10px; top: 6px; margin: 0; }
 .close button { font-size: 26px; background: none; border: 0; color: var(--dim); }
-.detail-photos { min-height: 160px; }
-.detail-photos > img { width: 100%; max-height: 70vh; object-fit: contain; display: block; }
+.detail-photos { min-height: 160px; flex: 0 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+/* min-height keeps the photo usable in a very short window, where the dialog scrolls instead */
+.detail-photos > img { width: 100%; flex: 0 1 auto; min-height: 140px; object-fit: contain; display: block; }
+.gallery-thumbs { flex: none; }
 .gallery-thumbs { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 8px; }
 .gallery-thumbs button { padding: 0; background: var(--well); border: 2px solid var(--line); border-radius: 6px; overflow: hidden; cursor: pointer; }
 .gallery-thumbs button[aria-current="true"] { border-color: var(--gold); }
