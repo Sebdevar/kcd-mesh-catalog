@@ -33,6 +33,13 @@ export function tagKeys(name) {
   return keys;
 }
 
+/** The tag in `list` that `name` already stands for: one differing only in case first, else a plural or singular form
+ * of it (sharing a tagKeys key, "Fences" for "Fence"); undefined when none. */
+export function findTagLike(list, name) {
+  const keys = tagKeys(name);
+  return list.find((tag) => tag.toLowerCase() === keys[0]) ?? list.find((tag) => tagKeys(tag).some((key) => keys.includes(key)));
+}
+
 /** Levenshtein distance between two strings. */
 export function editDistance(a, b) {
   let previous = Array.from({ length: b.length + 1 }, (_, j) => j);

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cleanTagName, tagKeys, editDistance, suggestTags, closeTag, includesTag, countOf } from "../../js/tags.js";
+import { cleanTagName, tagKeys, editDistance, suggestTags, closeTag, includesTag, countOf, findTagLike } from "../../js/tags.js";
 
 test("names are trimmed and collapsed", () => assert.equal(cleanTagName("  Prefab   piece "), "Prefab piece"));
 
@@ -89,6 +89,15 @@ test("includesTag ignores case", () => {
   assert.equal(includesTag(["Fence", "Decal"], "fence"), true);
   assert.equal(includesTag(["Fence"], "Fences"), false);
   assert.equal(includesTag([], "Fence"), false);
+});
+
+test("findTagLike finds a tag in any case or as a plural or singular, preferring a case-only match", () => {
+  assert.equal(findTagLike(["Fence"], "fence"), "Fence");
+  assert.equal(findTagLike(["Decal", "Fence"], "Fences"), "Fence");
+  assert.equal(findTagLike(["Fences"], "Fence"), "Fences");
+  assert.equal(findTagLike(["Fence", "Fences"], "fences"), "Fences");
+  assert.equal(findTagLike(["Fence"], "Fense"), undefined);
+  assert.equal(findTagLike([], "Fence"), undefined);
 });
 
 test("countOf reads own counts only", () => {

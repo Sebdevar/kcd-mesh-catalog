@@ -20,6 +20,12 @@ test("suggestions leave out the mesh's own tags", () => {
   assert.deepEqual(editorSuggestions("fen", COUNTS, []), ["Fence"]);
 });
 
+test("suggestions leave out plurals and singulars of the mesh's own tags", () => {
+  assert.deepEqual(editorSuggestions("fen", { Fence: 3 }, ["Fences"]), []);
+  assert.deepEqual(editorSuggestions("fen", { Fences: 3 }, ["Fence"]), []);
+  assert.deepEqual(editorSuggestions("", { Fence: 3, Decal: 1 }, ["Fences"]), ["Decal"]);
+});
+
 test("suggestions stay at the limit when own tags are left out", () => {
   const counts = { A1: 5, A2: 4, A3: 3 };
   assert.deepEqual(editorSuggestions("", counts, ["A1"], 2), ["A2", "A3"]);
