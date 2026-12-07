@@ -666,6 +666,14 @@
     ],
     "v": 1796606118
   },
+  "objects/manmade/structures/industrial/waterworks/wells/well_crane_b.cgf": {
+    "photos": [
+      "img/manmade__structures__industrial__waterworks__wells__well_crane_b.jpg",
+      "img/manmade__structures__industrial__waterworks__wells__well_crane_b__2.jpg",
+      "img/manmade__structures__industrial__waterworks__wells__well_crane_b__3.jpg"
+    ],
+    "v": 1796606190
+  },
   "objects/manmade/structures/industrial/waterworks/wells/well_monastery.cgf": {
     "photos": [
       "img/manmade__structures__industrial__waterworks__wells__well_monastery.jpg",
