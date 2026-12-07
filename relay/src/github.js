@@ -103,6 +103,18 @@ export class GitHub {
     }
   }
 
+  /** Points an existing branch at `sha`, discarding what it had. */
+  async moveBranch(branch, sha) {
+    await this.call("PATCH", `/repos/${this.repo}/git/refs/heads/${branch}`, { body: { sha, force: true } });
+  }
+
+  /** The html_url of the first open pull request from `branch`, or null. */
+  async openPullForBranch(branch) {
+    const owner = this.repo.split("/")[0];
+    const pulls = await this.call("GET", `/repos/${this.repo}/pulls?state=open&head=${owner}:${branch}`);
+    return pulls[0]?.html_url ?? null;
+  }
+
   async openPull({ branch, title, body }) {
     const pull = await this.call("POST", `/repos/${this.repo}/pulls`, { body: { title, head: branch, base: "main", body } });
     return pull.html_url;

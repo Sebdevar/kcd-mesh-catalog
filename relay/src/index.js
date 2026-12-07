@@ -6,6 +6,8 @@
 //   POST /admin/tags  JSON {passcode, action, ...}: the owner's list, remove, delete, merge, rename, replace
 import { GitHub, GitHubError } from "./github.js";
 import { pending, Refusal, upload } from "./relay.js";
+import { runSnapshot } from "./snapshot.js";
+import { forgetOldCounts } from "./tag-limits.js";
 import { adminTags, getTags, postTag } from "./tag-requests.js";
 
 function corsHeaders(request, env) {
@@ -16,19 +18,40 @@ function corsHeaders(request, env) {
 
 const json = (status, value, headers) => new Response(JSON.stringify(value), { status, headers: { ...headers, "Content-Type": "application/json" } });
 
+/** The GitHub client for the Worker's App installation. */
+function githubFor(env) {
+  return new GitHub({
+    appId: env.APP_ID,
+    privateKey: env.APP_PRIVATE_KEY,
+    installationId: env.INSTALLATION_ID,
+    repo: env.REPO,
+    fetch: (...args) => fetch(...args),
+  });
+}
+
 export default {
+  /** The nightly cron: copies the tags into the repository and forgets old daily counts. Failures are logged, never thrown. */
+  async scheduled(event, env, ctx) {
+    const now = new Date();
+    const work = async (name, task) => {
+      try {
+        await task();
+      } catch (error) {
+        console.error(`${name} failed`, error);
+      }
+    };
+    ctx.waitUntil(Promise.all([
+      work("Tags snapshot", () => runSnapshot({ db: env.TAGS_DB, github: githubFor(env), now })),
+      work("Forgetting old counts", () => forgetOldCounts(env.TAGS_DB, now.toISOString().slice(0, 10))),
+    ]));
+  },
+
   async fetch(request, env) {
     const cors = corsHeaders(request, env);
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: { ...cors, "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" } });
     }
-    const github = new GitHub({
-      appId: env.APP_ID,
-      privateKey: env.APP_PRIVATE_KEY,
-      installationId: env.INSTALLATION_ID,
-      repo: env.REPO,
-      fetch: (...args) => fetch(...args),
-    });
+    const github = githubFor(env);
     const { pathname } = new URL(request.url);
     try {
       if (request.method === "GET" && pathname === "/pending") return json(200, await pending(github), cors);

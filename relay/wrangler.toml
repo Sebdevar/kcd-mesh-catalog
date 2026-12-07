@@ -3,6 +3,10 @@ name = "kcd-mesh-upload"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 
+# the nightly copy of the tags into the repository
+[triggers]
+crons = ["17 3 * * *"]
+
 [vars]
 REPO = "Sebdevar/kcd-mesh-catalog"
 ALLOWED_ORIGINS = "https://sebdevar.github.io,http://localhost:8765"
