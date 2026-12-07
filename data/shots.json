@@ -634,5 +634,12 @@
       "img/manmade__structures__industrial__waterworks__wells__well_castle_base_a__2.jpg"
     ],
     "v": 1796604993
+  },
+  "objects/manmade/structures/industrial/waterworks/wells/well_castle_mechanism.cgf": {
+    "photos": [
+      "img/manmade__structures__industrial__waterworks__wells__well_castle_mechanism.jpg",
+      "img/manmade__structures__industrial__waterworks__wells__well_castle_mechanism__2.jpg"
+    ],
+    "v": 1796605051
   }
 }
