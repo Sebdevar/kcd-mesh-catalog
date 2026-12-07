@@ -611,6 +611,15 @@
     ],
     "v": 1796585036
   },
+  "objects/manmade/structures/industrial/smitheries/unique/tachov/tachov_1_smithy.cgf": {
+    "photos": [
+      "img/manmade__structures__industrial__smitheries__unique__tachov__tachov_1_smithy.jpg",
+      "img/manmade__structures__industrial__smitheries__unique__tachov__tachov_1_smithy__2.jpg",
+      "img/manmade__structures__industrial__smitheries__unique__tachov__tachov_1_smithy__3.jpg",
+      "img/manmade__structures__industrial__smitheries__unique__tachov__tachov_1_smithy__4.jpg"
+    ],
+    "v": 1796680851
+  },
   "objects/manmade/structures/industrial/spa/unique/zelejov/sned_inn_spa_base.cgf": {
     "photos": [
       "img/manmade__structures__industrial__spa__unique__zelejov__sned_inn_spa_base.jpg",
