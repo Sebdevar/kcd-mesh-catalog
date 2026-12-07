@@ -711,5 +711,14 @@
       "img/manmade__structures__industrial__waterworks__wells__well_wooden_terrain__3.jpg"
     ],
     "v": 1796678372
+  },
+  "objects/manmade/task_specific_props/alchemy/alchemy_pot/alchemy_pot_surface_2.cgf": {
+    "photos": [
+      "img/manmade__task_specific_props__alchemy__alchemy_pot__alchemy_pot_surface_2.jpg",
+      "img/manmade__task_specific_props__alchemy__alchemy_pot__alchemy_pot_surface_2__2.jpg",
+      "img/manmade__task_specific_props__alchemy__alchemy_pot__alchemy_pot_surface_2__3.jpg",
+      "img/manmade__task_specific_props__alchemy__alchemy_pot__alchemy_pot_surface_2__4.jpg"
+    ],
+    "v": 1796679717
   }
 }
