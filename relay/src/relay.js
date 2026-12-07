@@ -44,7 +44,8 @@ export async function pending(github) {
 }
 
 /** Checks an upload and opens its pull request; returns { pr } or throws a Refusal. */
-export async function upload(request, { github, kv, passcode, now = () => Date.now() }) {
+/** `bypassPasscode` (optional) is accepted in place of the passcode, and its uploads skip the daily limits. */
+export async function upload(request, { github, kv, passcode, bypassPasscode, now = () => Date.now() }) {
   const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
   const day = new Date(now()).toISOString().slice(0, 10);
   if (Number(request.headers.get("Content-Length")) > MAX_REQUEST_BYTES) throw new Refusal(413, "The photos are too large.");
@@ -56,12 +57,16 @@ export async function upload(request, { github, kv, passcode, now = () => Date.n
   } catch {
     throw new Refusal(400, "Send the upload as a form.");
   }
-  if (!passcode || !(await sameText(String(form.get("passcode") ?? ""), passcode))) {
+  const given = String(form.get("passcode") ?? "");
+  const bypass = Boolean(bypassPasscode) && (await sameText(given, bypassPasscode));
+  if (!bypass && !(passcode && (await sameText(given, passcode)))) {
     await recordFailedPasscode(kv, ip, day);
     throw new Refusal(403, "Wrong passcode.");
   }
-  const limit = await takeUpload(kv, ip, day);
-  if (limit) throw new Refusal(429, limit);
+  if (!bypass) {
+    const limit = await takeUpload(kv, ip, day);
+    if (limit) throw new Refusal(429, limit);
+  }
 
   const meshPath = String(form.get("mesh") ?? "").toLowerCase();
   const photos = await photosFrom(form);

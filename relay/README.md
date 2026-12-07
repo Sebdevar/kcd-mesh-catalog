@@ -17,7 +17,9 @@ a web page whose origin is not in `ALLOWED_ORIGINS` gets 403; a request with no 
 
 For an upload, it checks:
 - the passcode
-- the daily limits: 10 uploads per IP address, 60 in total, and 10 wrong passcodes per IP address
+- the daily limits: 25 uploads per IP address, 60 in total, and 10 wrong passcodes per IP address. The bypass
+  passcode (`BYPASS_PASSCODE`) is accepted in place of the passcode and skips the upload limits; a mapper who
+  reaches a limit is told to ask Thornholt on Discord for it
 - that there are 1 to 4 photos, each a JPEG of at most 500 KB
 - that the mesh is in `data/meshes.json`, has no entry in `data/shots.json`, and has no upload waiting
 
@@ -80,6 +82,7 @@ npx wrangler secret put APP_ID              # the App ID
 npx wrangler secret put INSTALLATION_ID     # the installation ID
 npx wrangler secret put APP_PRIVATE_KEY     # paste the whole .pem file
 npx wrangler secret put UPLOAD_PASSCODE     # the passcode for the mappers
+npx wrangler secret put BYPASS_PASSCODE     # optional: the passcode that skips the daily limits
 npx wrangler deploy
 ```
 
@@ -114,6 +117,9 @@ Run `npx.cmd wrangler secret put ADMIN_PASSCODE` again, and set the new one in `
 
 ## Changing the passcode
 Run `npx wrangler secret put UPLOAD_PASSCODE` again and tell the mappers. It takes effect at once.
+
+The bypass passcode works the same way: `npx wrangler secret put BYPASS_PASSCODE`. Give it only to people who need
+more than the daily limits; changing it locks out everyone who had the old one.
 
 ## Taking photos down
 Run `python tools/remove_photos.py <mesh path>` and merge the change. It deletes the photos and blocks the mesh, so
