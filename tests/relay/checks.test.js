@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { MAX_BYTES, MAX_PHOTOS, shotsWithUpload, uploadProblem } from "../../relay/src/checks.js";
+import { MAX_PHOTO_BYTES, MAX_PHOTOS, shotsWithUpload, uploadProblem } from "../../relay/src/checks.js";
 
 const MESH = "objects/manmade/barrels/barrel_a.cgf";
 const jpeg = (size = 100) => Uint8Array.from({ length: size }, (_, i) => [0xff, 0xd8, 0xff][i] ?? 0);
@@ -9,18 +9,18 @@ const problem = (changes) => uploadProblem({ ...base, ...changes });
 
 test("limits", () => {
   assert.equal(MAX_PHOTOS, 4);
-  assert.equal(MAX_BYTES, 500 * 1024);
+  assert.equal(MAX_PHOTO_BYTES, 500 * 1024);
 });
 
 test("a good upload has no problem", () => {
   assert.equal(problem({}), null);
-  assert.equal(problem({ photos: [jpeg(), jpeg(), jpeg(), jpeg(MAX_BYTES)] }), null);
+  assert.equal(problem({ photos: [jpeg(), jpeg(), jpeg(), jpeg(MAX_PHOTO_BYTES)] }), null);
 });
 
 test("photo count, size and format", () => {
   assert.match(problem({ photos: [] }), /1 to 4 photos/);
   assert.match(problem({ photos: Array(5).fill(jpeg()) }), /1 to 4 photos/);
-  assert.match(problem({ photos: [jpeg(MAX_BYTES + 1)] }), /photo 1 is larger than 500 KB/);
+  assert.match(problem({ photos: [jpeg(MAX_PHOTO_BYTES + 1)] }), /photo 1 is larger than 500 KB/);
   assert.match(problem({ photos: [jpeg(), new Uint8Array([0x89, 0x50, 0x4e, 0x47])] }), /photo 2 is not a JPEG/);
 });
 

@@ -2,10 +2,10 @@
 // Tags cannot be removed here (the owner does that with tools/tags.py). Tag names are visitors' text, so they are
 // only ever put on the page as text, never as HTML.
 
-import { cleanTagName, closeTag, countOf, findTagLike, includesTag, MAX_TAG_LENGTH, suggestTags } from "./tags.js";
+import { button, element } from "./dom.js";
+import { cleanTagName, closeTag, countOf, findTagLike, includesTag, INVALID_TAG_NAME, MAX_TAG_LENGTH, suggestTags } from "./tags.js";
 
 const SUGGESTIONS = 8;
-const INVALID_NAME = "Not a valid tag name: use 1 to 30 letters, digits, spaces, hyphens or apostrophes.";
 
 /** The message for a tag the mesh already has. */
 export function alreadyTagged(name) {
@@ -42,21 +42,10 @@ export function tagChoice(input, counts, tags) {
   // a tag the mesh has in any case, or a plural or singular of it ("Fences" for "Fence"), is already there
   const own = findTagLike(tags, name);
   if (own !== undefined) return { kind: "have", name: own };
+  // a tag differing only in case is used as stored; a plural or a typo of one is asked about first
   const close = closeTag(name, counts);
-  const stored = close?.same ? close.name : name;
   if (close && !close.same) return { kind: "ask", name: close.name, typed: name };
-  return { kind: "add", name: stored };
-}
-
-function element(tag, className = "", text = "") {
-  return Object.assign(document.createElement(tag), { className, textContent: text });
-}
-
-function button(text, onClick) {
-  const result = element("button", "", text);
-  result.type = "button";
-  result.addEventListener("click", onClick);
-  return result;
+  return { kind: "add", name: close ? close.name : name };
 }
 
 let editors = 0; // numbers each editor, for unique element ids
@@ -183,7 +172,7 @@ export function tagEditor({ tags, counts, onAdd }) {
     const choice = tagChoice(input.value, counts, tags);
     if (choice.kind === "empty") return;
     closeList();
-    if (choice.kind === "invalid") showMessage(INVALID_NAME);
+    if (choice.kind === "invalid") showMessage(INVALID_TAG_NAME);
     else if (choice.kind === "have") showHave(choice.name);
     else if (choice.kind === "ask") showPrompt(choice.name, choice.typed);
     else add(choice.name);

@@ -3,10 +3,11 @@
 import { Catalogue } from "./catalogue.js";
 import { filtersFromHash, hashFromFilters, toggleTag } from "./filters.js";
 import { RELAY_URL } from "./relay-config.js";
+import { byId } from "./dom.js";
 import { tagEditor } from "./tag-editor.js";
 import { loadTags, sendTag } from "./tag-store.js";
 import {
-  byId, focusCard, meshCard, renderCards, renderGroups, renderResultCount, renderTagFilters, showDetail, showFilterControls, showLoadError,
+  focusCard, meshCard, renderCards, renderGroups, renderResultCount, renderTagFilters, showDetail, showFilterControls, showLoadError,
   showSelectedGroup,
 } from "./view.js";
 

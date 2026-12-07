@@ -2,6 +2,7 @@
 // (the relay imports this file, so keep it free of browser-only APIs).
 
 export const MAX_TAG_LENGTH = 30;
+export const INVALID_TAG_NAME = `Not a valid tag name: use 1 to ${MAX_TAG_LENGTH} letters, digits, spaces, hyphens or apostrophes.`;
 
 const ALLOWED = /^[\p{L}\p{N}' -]+$/u;
 
@@ -80,7 +81,8 @@ function matchRank(name, inputKeys) {
   return typoDistance(name, inputKeys) === null ? null : 2;
 }
 
-function byCountThenName(counts) {
+/** Sorts tag names most-used first, then by name. */
+export function byCountThenName(counts) {
   return (a, b) => (countOf(counts, b) - countOf(counts, a)) || a.localeCompare(b);
 }
 

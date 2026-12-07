@@ -1,6 +1,7 @@
 // The relay's tag requests: GET /tags, POST /tags and the owner's POST /admin/tags. index.js wires them to the Worker.
-import { cleanTagName } from "../../js/tags.js";
-import { Refusal, sameText } from "./relay.js";
+import { cleanTagName, INVALID_TAG_NAME } from "../../js/tags.js";
+import { meshPathsAt } from "./github.js";
+import { dayOf, ipOf, Refusal, sameText } from "./http.js";
 import { recordFailedPasscode, tooManyFailures } from "./limits.js";
 import { clientKey, forgetOldCounts, isFirstOfDay, takeTagAddition } from "./tag-limits.js";
 import { addMeshTag, deleteTag, existingTag, hasMeshTag, mergeTags, readTags, removeMeshTag, renameTag, replaceAll } from "./tags-db.js";
@@ -25,9 +26,6 @@ export function clearCaches() {
   meshesCache = null;
 }
 
-const dayOf = (now) => new Date(now()).toISOString().slice(0, 10);
-const ipOf = (request) => request.headers.get("CF-Connecting-IP") ?? "unknown";
-
 /** All tags with their mesh counts, and each mesh's tags: { tags, meshes }. Cached for 30 seconds. */
 export async function getTags({ db, now = () => Date.now() }) {
   if (tagsCache && now() - tagsCache.at < TAGS_TTL) return tagsCache.value;
@@ -39,8 +37,7 @@ export async function getTags({ db, now = () => Date.now() }) {
 /** The mesh paths on `main`, cached for 10 minutes. */
 async function meshPaths(github, now) {
   if (meshesCache && now() - meshesCache.at < MESHES_TTL) return meshesCache.paths;
-  const main = await github.mainCommit();
-  const paths = new Set(JSON.parse(await github.fileText(main.sha, "data/meshes.json")).map((mesh) => mesh.path));
+  const paths = await meshPathsAt(github, (await github.mainCommit()).sha);
   meshesCache = { at: now(), paths };
   return paths;
 }
@@ -93,11 +90,11 @@ export async function readJsonBody(request, maxBytes) {
 /** Adds a tag to a mesh; returns the mesh's tags, or throws a Refusal. */
 export async function postTag(request, { db, github, now = () => Date.now() }) {
   const ip = ipOf(request);
-  const day = dayOf(now);
+  const day = dayOf(now());
   requireJson(request);
   const body = await readJsonBody(request, MAX_TAG_BODY);
   const name = cleanTagName(body.tag);
-  if (name === null) throw new Refusal(400, "Not a valid tag name: use 1 to 30 letters, digits, spaces, hyphens or apostrophes.");
+  if (name === null) throw new Refusal(400, INVALID_TAG_NAME);
   const mesh = String(body.mesh ?? "").toLowerCase();
   if (!(await meshPaths(github, now)).has(mesh)) throw new Refusal(400, `Unknown mesh: ${mesh.slice(0, 200)}`);
 
@@ -161,7 +158,7 @@ function refusalFor(error) {
 /** The owner's tag edits, behind the admin passcode; returns the action's answer or throws a Refusal. */
 export async function adminTags(request, { db, kv, adminPasscode, now = () => Date.now() }) {
   const ip = clientKey(ipOf(request));
-  const day = dayOf(now);
+  const day = dayOf(now());
   if (!adminPasscode) throw new Refusal(403, "Admin edits are not set up on this relay.");
   if (await tooManyFailures(kv, ip, day)) throw new Refusal(429, "Too many wrong passcodes today. Try again tomorrow.");
   requireJson(request);

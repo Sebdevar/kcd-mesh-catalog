@@ -1,5 +1,6 @@
 // The nightly copy of the live tags (D1) into data/tags.json, as a pull request the guard workflow merges.
-import { GitHubError } from "./github.js";
+import { fileTextIfPresent, meshPathsAt } from "./github.js";
+import { dayOf } from "./http.js";
 import { readTags } from "./tags-db.js";
 
 export const SNAPSHOT_BRANCH = "tags/snapshot";
@@ -21,33 +22,13 @@ export function snapshotText(snapshot) {
   return JSON.stringify(snapshot, null, 2) + "\n";
 }
 
-/** The parsed tags.json on `main`; a missing file counts as no tags. */
-async function tagsOnMain(github, sha) {
-  try {
-    return JSON.parse(await github.fileText(sha, TAGS_PATH));
-  } catch (error) {
-    if (error instanceof GitHubError && error.status === 404) return {};
-    throw error;
-  }
-}
-
-/** The tags.json text on a branch, or null when the branch or the file is missing. */
-async function textOnBranch(github, branch) {
-  try {
-    return await github.fileText(branch, TAGS_PATH);
-  } catch (error) {
-    if (error instanceof GitHubError && error.status === 404) return null;
-    throw error;
-  }
-}
-
 /** Copies the tags in D1 into data/tags.json on the branch tags/snapshot with a pull request. Returns what it did. */
 export async function runSnapshot({ db, github, now = new Date() }) {
-  const day = new Date(now).toISOString().slice(0, 10);
+  const day = dayOf(now);
   const main = await github.mainCommit();
-  const known = new Set(JSON.parse(await github.fileText(main.sha, "data/meshes.json")).map((mesh) => mesh.path));
-  const snapshot = snapshotOf((await readTags(db)).meshes, known);
-  const current = await tagsOnMain(github, main.sha);
+  const snapshot = snapshotOf((await readTags(db)).meshes, await meshPathsAt(github, main.sha));
+  // a missing tags.json on main counts as no tags
+  const current = JSON.parse((await fileTextIfPresent(github, main.sha, TAGS_PATH)) ?? "{}");
   const text = snapshotText(snapshot);
   const open = await github.openPullForBranch(SNAPSHOT_BRANCH);
   if (text === snapshotText(snapshotOf(current, new Set(Object.keys(current))))) {
@@ -58,7 +39,7 @@ export async function runSnapshot({ db, github, now = new Date() }) {
     return "closed";
   }
   // the open pull request already carries these tags: a new commit would only re-run the checks
-  if (open && (await textOnBranch(github, SNAPSHOT_BRANCH)) === text) return "unchanged";
+  if (open && (await fileTextIfPresent(github, SNAPSHOT_BRANCH, TAGS_PATH)) === text) return "unchanged";
 
   const commit = await github.commitFiles({
     parent: main,
