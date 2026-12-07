@@ -1,0 +1,47 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { forgetOldCounts, NEW_TAGS_PER_IP, TAG_ADDS_PER_DAY, TAG_ADDS_PER_IP, takeTagAddition } from "../../relay/src/tag-limits.js";
+import { fakeD1 } from "./fakes.js";
+
+const DAY = "2026-12-06";
+
+test("the 201st addition from one IP on one day is refused, naming the limit", async () => {
+  const db = fakeD1();
+  for (let i = 0; i < TAG_ADDS_PER_IP; i++) assert.equal(await takeTagAddition(db, "1.1.1.1", DAY, false), null);
+  const refusal = await takeTagAddition(db, "1.1.1.1", DAY, false);
+  assert.match(refusal, /200/);
+  assert.equal(await takeTagAddition(db, "2.2.2.2", DAY, false), null);
+  assert.equal(await takeTagAddition(db, "1.1.1.1", "2026-12-07", false), null);
+});
+
+test("the 21st new tag from one IP is refused, naming the limit, but old tags still go through", async () => {
+  const db = fakeD1();
+  for (let i = 0; i < NEW_TAGS_PER_IP; i++) assert.equal(await takeTagAddition(db, "1.1.1.1", DAY, true), null);
+  assert.match(await takeTagAddition(db, "1.1.1.1", DAY, true), /20/);
+  assert.equal(await takeTagAddition(db, "1.1.1.1", DAY, false), null);
+});
+
+test("the 1,001st addition overall is refused", async () => {
+  const db = fakeD1();
+  for (let i = 0; i < TAG_ADDS_PER_DAY; i++) assert.equal(await takeTagAddition(db, `10.0.${Math.floor(i / 100)}.${i % 100}`, DAY, false), null);
+  assert.match(await takeTagAddition(db, "9.9.9.9", DAY, false), /1,?000/);
+});
+
+test("a refused addition is not counted", async () => {
+  const db = fakeD1();
+  for (let i = 0; i < NEW_TAGS_PER_IP; i++) await takeTagAddition(db, "1.1.1.1", DAY, true);
+  await takeTagAddition(db, "1.1.1.1", DAY, true);
+  const row = await db.prepare("SELECT n FROM tag_counts WHERE key = ?").bind(`add:1.1.1.1:${DAY}`).first();
+  assert.equal(row.n, NEW_TAGS_PER_IP);
+});
+
+test("forgetOldCounts keeps today's and yesterday's keys only", async () => {
+  const db = fakeD1();
+  for (const day of ["2026-12-04", "2026-12-05", "2026-12-06"]) await takeTagAddition(db, "1.1.1.1", day, true);
+  await forgetOldCounts(db, "2026-12-06");
+  const { results } = await db.prepare("SELECT key FROM tag_counts ORDER BY key").all();
+  assert.deepEqual(results.map((r) => r.key), [
+    "add:1.1.1.1:2026-12-05", "add:1.1.1.1:2026-12-06", "add:all:2026-12-05", "add:all:2026-12-06",
+    "new:1.1.1.1:2026-12-05", "new:1.1.1.1:2026-12-06",
+  ]);
+});

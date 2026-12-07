@@ -15,7 +15,7 @@ export class Refusal extends Error {
 }
 
 /** Compares two strings in time that does not depend on where they differ. */
-async function sameText(a, b) {
+export async function sameText(a, b) {
   const digest = async (text) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
   const [x, y] = await Promise.all([digest(a), digest(b)]);
   let difference = 0;

@@ -11,3 +11,9 @@ ALLOWED_ORIGINS = "https://sebdevar.github.io,http://localhost:8765"
 [[kv_namespaces]]
 binding = "LIMITS"
 id = "4e640e8934794528b8652aa2a16f29db"
+
+# the shared tags (created with `npx wrangler d1 create kcd-mesh-tags`, schema in schema.sql)
+[[d1_databases]]
+binding = "TAGS_DB"
+database_name = "kcd-mesh-tags"
+database_id = "<filled in by the owner>"
