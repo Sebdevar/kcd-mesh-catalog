@@ -2,7 +2,7 @@
 // Tags cannot be removed here (the owner does that with tools/tags.py). Tag names are visitors' text, so they are
 // only ever put on the page as text, never as HTML.
 
-import { cleanTagName, closeTag, countOf, includesTag, MAX_TAG_LENGTH, suggestTags } from "./tags.js";
+import { cleanTagName, closeTag, countOf, includesTag, MAX_TAG_LENGTH, suggestTags, tagKeys } from "./tags.js";
 
 const SUGGESTIONS = 8;
 const INVALID_NAME = "Not a valid tag name: use 1 to 30 letters, digits, spaces, hyphens or apostrophes.";
@@ -39,7 +39,9 @@ export function tagChoice(input, counts, tags) {
   if (name === null) return { kind: "invalid" };
   const close = closeTag(name, counts);
   const stored = close?.same ? close.name : name;
-  const own = tags.find((tag) => includesTag([name, stored], tag));
+  const typedKeys = tagKeys(name);
+  // a tag the mesh has in any case, or a plural or singular of it ("Fences" for "Fence"), is already there
+  const own = tags.find((tag) => includesTag([name, stored], tag) || tagKeys(tag).some((key) => typedKeys.includes(key)));
   if (own) return { kind: "have", name: own };
   if (close && !close.same) return { kind: "ask", name: close.name, typed: name };
   return { kind: "add", name: stored };

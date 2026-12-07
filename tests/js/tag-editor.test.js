@@ -38,12 +38,16 @@ test("tagChoice: an existing tag in another case is used silently, in its stored
 test("tagChoice: a plural of an existing tag asks first, like a near miss", () => {
   assert.deepEqual(tagChoice("Fences", COUNTS, []), { kind: "ask", name: "Fence", typed: "Fences" });
   assert.deepEqual(tagChoice("Arm", { Arms: 4 }, []), { kind: "ask", name: "Arms", typed: "Arm" });
-  assert.deepEqual(tagChoice("Fences", COUNTS, ["Fence"]), { kind: "ask", name: "Fence", typed: "Fences" });
 });
 
 test("tagChoice: a tag the mesh already has changes nothing", () => {
   assert.deepEqual(tagChoice("fence", COUNTS, ["Fence"]), { kind: "have", name: "Fence" });
   assert.deepEqual(tagChoice("FENCE", COUNTS, ["Fence"]), { kind: "have", name: "Fence" });
+});
+
+test("tagChoice: a plural or singular of a tag the mesh has counts as already tagged", () => {
+  assert.deepEqual(tagChoice("Fences", COUNTS, ["Fence"]), { kind: "have", name: "Fence" });
+  assert.deepEqual(tagChoice("Fence", COUNTS, ["Fences"]), { kind: "have", name: "Fences" });
 });
 
 test("tagChoice: a near miss asks first", () => {
