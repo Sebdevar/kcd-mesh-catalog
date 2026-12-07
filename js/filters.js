@@ -1,5 +1,5 @@
 // The search filters and their place in the address bar, so a filtered view can be shared as a link:
-//   #q=bucket&g=Furniture&shot=1
+//   #q=bucket&g=Furniture&shot=1&t=Fence,Decal
 
 import { ALL_GROUPS } from "./catalogue.js";
 
@@ -9,13 +9,15 @@ export function filtersFromHash(hash) {
     query: params.get("q") ?? "",
     group: params.get("g") ?? ALL_GROUPS,
     photographedOnly: params.get("shot") === "1",
+    tags: (params.get("t") ?? "").split(",").filter(Boolean), // tag names cannot contain commas
   };
 }
 
-export function hashFromFilters({ query, group, photographedOnly }) {
+export function hashFromFilters({ query, group, photographedOnly, tags }) {
   const params = new URLSearchParams();
   if (query) params.set("q", query);
   if (group !== ALL_GROUPS) params.set("g", group);
   if (photographedOnly) params.set("shot", "1");
-  return params.size ? `#${params}` : "";
+  if (tags.length) params.set("t", tags.join(","));
+  return params.size ? `#${params.toString().replaceAll("%2C", ",")}` : "";
 }
