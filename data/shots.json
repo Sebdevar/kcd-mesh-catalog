@@ -657,5 +657,13 @@
       "img/manmade__structures__industrial__waterworks__wells__well_castle_terrain_b__3.jpg"
     ],
     "v": 1796605360
+  },
+  "objects/manmade/structures/industrial/waterworks/wells/well_crane_a.cgf": {
+    "photos": [
+      "img/manmade__structures__industrial__waterworks__wells__well_crane_a.jpg",
+      "img/manmade__structures__industrial__waterworks__wells__well_crane_a__2.jpg",
+      "img/manmade__structures__industrial__waterworks__wells__well_crane_a__3.jpg"
+    ],
+    "v": 1796606118
   }
 }
