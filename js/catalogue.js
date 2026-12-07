@@ -4,6 +4,10 @@
 
 export const ALL_GROUPS = "All";
 
+/** Meshes with this tag (any case) are hidden unless the tag is one of the selected filters. */
+export const UNUSABLE_TAG = "Unusable";
+const isUnusableTag = (name) => name.toLowerCase() === UNUSABLE_TAG.toLowerCase();
+
 const byPath = (a, b) => (a.path > b.path) - (a.path < b.path);
 
 /** The lowercased words of a search query. */
@@ -56,28 +60,42 @@ export class Catalogue {
     this.tags[path] = tags;
   }
 
-  /** Mesh count per tag name, over shown (not unusable) meshes only. No prototype, so any tag name is safe as a key. */
+  /** Whether a mesh has the Unusable tag, in any case. */
+  isTaggedUnusable(mesh) {
+    return this.tagsOf(mesh).some(isUnusableTag);
+  }
+
+  /** Mesh count per tag name, over shown meshes only: a mesh tagged Unusable counts toward that tag alone.
+   *  No prototype, so any tag name is safe as a key. */
   tagCounts() {
     const counts = Object.create(null);
-    for (const mesh of this.meshes) for (const name of this.tagsOf(mesh)) counts[name] = (counts[name] ?? 0) + 1;
+    for (const mesh of this.meshes) {
+      const tags = this.tagsOf(mesh);
+      const unusable = tags.some(isUnusableTag);
+      for (const name of tags) if (!unusable || isUnusableTag(name)) counts[name] = (counts[name] ?? 0) + 1;
+    }
     return counts;
   }
 
-  /** Mesh count per group, plus the total under ALL_GROUPS. */
+  /** Mesh count per group, plus the total under ALL_GROUPS; meshes tagged Unusable are left out. */
   groupCounts() {
-    const counts = { [ALL_GROUPS]: this.meshes.length };
-    for (const mesh of this.meshes) counts[mesh.group] = (counts[mesh.group] ?? 0) + 1;
+    const shown = this.meshes.filter((mesh) => !this.isTaggedUnusable(mesh));
+    const counts = { [ALL_GROUPS]: shown.length };
+    for (const mesh of shown) counts[mesh.group] = (counts[mesh.group] ?? 0) + 1;
     return counts;
   }
 
-  /** Meshes matching the filters: photographed first, then by path. Query words match the path or a tag name; every tag must be present. */
+  /** Meshes matching the filters: photographed first, then by path. Query words match the path or a tag name; every tag must be present.
+   *  Meshes tagged Unusable only show when the Unusable tag is selected. */
   search({ query, group, photographedOnly, tags }) {
     const words = queryWords(query);
     const wanted = tags.map((tag) => tag.toLowerCase());
+    const showUnusable = tags.some(isUnusableTag);
     return this.meshes
       .filter((mesh) => {
         const have = this.tagsOf(mesh).map((tag) => tag.toLowerCase());
-        return (group === ALL_GROUPS || mesh.group === group) &&
+        return (showUnusable || !have.some(isUnusableTag)) &&
+          (group === ALL_GROUPS || mesh.group === group) &&
           (!photographedOnly || this.isPhotographed(mesh)) &&
           wanted.every((tag) => have.includes(tag)) &&
           words.every((word) => mesh.path.includes(word) || have.some((tag) => tag.includes(word)));
