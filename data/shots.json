@@ -703,5 +703,13 @@
       "img/manmade__structures__industrial__waterworks__wells__well_wooden__2.jpg"
     ],
     "v": 1796678337
+  },
+  "objects/manmade/structures/industrial/waterworks/wells/well_wooden_terrain.cgf": {
+    "photos": [
+      "img/manmade__structures__industrial__waterworks__wells__well_wooden_terrain.jpg",
+      "img/manmade__structures__industrial__waterworks__wells__well_wooden_terrain__2.jpg",
+      "img/manmade__structures__industrial__waterworks__wells__well_wooden_terrain__3.jpg"
+    ],
+    "v": 1796678372
   }
 }
