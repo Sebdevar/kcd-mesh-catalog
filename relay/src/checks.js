@@ -1,8 +1,8 @@
 // What an upload must satisfy, and the shots.json it produces. No network code here.
 import { imageName, meshStem } from "../../js/naming.js";
+import { MAX_PHOTO_BYTES, MAX_PHOTOS } from "../../js/uploadable.js";
 
-export const MAX_PHOTOS = 4;
-export const MAX_BYTES = 500 * 1024;
+export { MAX_PHOTO_BYTES, MAX_PHOTOS };
 
 const isJpeg = (bytes) => bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
 
@@ -10,7 +10,7 @@ const isJpeg = (bytes) => bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] ===
 export function uploadProblem({ meshPath, photos, meshPaths, shots, pendingStems }) {
   if (photos.length < 1 || photos.length > MAX_PHOTOS) return `Send 1 to ${MAX_PHOTOS} photos.`;
   for (const [index, photo] of photos.entries()) {
-    if (photo.length > MAX_BYTES) return `photo ${index + 1} is larger than 500 KB.`;
+    if (photo.length > MAX_PHOTO_BYTES) return `photo ${index + 1} is larger than ${MAX_PHOTO_BYTES / 1024} KB.`;
     if (!isJpeg(photo)) return `photo ${index + 1} is not a JPEG.`;
   }
   if (!meshPaths.has(meshPath)) return `${meshPath} is not in the catalogue.`;

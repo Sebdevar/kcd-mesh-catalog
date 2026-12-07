@@ -1,7 +1,7 @@
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../../relay/src/index.js";
-import { Refusal } from "../../relay/src/relay.js";
+import { Refusal } from "../../relay/src/http.js";
 import { adminTags, clearCaches, getTags, postTag } from "../../relay/src/tag-requests.js";
 import { TAG_ADDS_PER_IP } from "../../relay/src/tag-limits.js";
 import { fakeD1, fakeKv } from "./fakes.js";

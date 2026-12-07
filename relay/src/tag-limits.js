@@ -1,4 +1,6 @@
 // Daily tag limits, counted in D1 (tag_counts) so they are exact. Upload limits stay in KV (limits.js).
+import { dayOf } from "./http.js";
+
 export const TAG_ADDS_PER_IP = 200;
 export const NEW_TAGS_PER_IP = 20;
 export const TAG_ADDS_PER_DAY = 1000;
@@ -48,6 +50,6 @@ export async function isFirstOfDay(db, day) {
 
 /** Deletes the counts of every day except `day` and the day before. */
 export async function forgetOldCounts(db, day) {
-  const yesterday = new Date(Date.parse(day) - 24 * 3600 * 1000).toISOString().slice(0, 10);
+  const yesterday = dayOf(Date.parse(day) - 24 * 3600 * 1000);
   await db.prepare("DELETE FROM tag_counts WHERE key NOT LIKE ? AND key NOT LIKE ?").bind(`%:${day}`, `%:${yesterday}`).run();
 }

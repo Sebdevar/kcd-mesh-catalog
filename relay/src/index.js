@@ -5,7 +5,8 @@
 //   POST /tags     JSON {mesh, tag}: adds a tag to a mesh (no passcode, daily limits)
 //   POST /admin/tags  JSON {passcode, action, ...}: the owner's list, remove, delete, merge, rename, replace
 import { GitHub, GitHubError } from "./github.js";
-import { pending, Refusal, upload } from "./relay.js";
+import { dayOf, Refusal } from "./http.js";
+import { pending, upload } from "./relay.js";
 import { runSnapshot } from "./snapshot.js";
 import { forgetOldCounts } from "./tag-limits.js";
 import { adminTags, getTags, postTag } from "./tag-requests.js";
@@ -49,7 +50,7 @@ export default {
     };
     ctx.waitUntil(Promise.all([
       work("Tags snapshot", () => runSnapshot({ db: env.TAGS_DB, github: githubFor(env), now })),
-      work("Forgetting old counts", () => forgetOldCounts(env.TAGS_DB, now.toISOString().slice(0, 10))),
+      work("Forgetting old counts", () => forgetOldCounts(env.TAGS_DB, dayOf(now))),
     ]));
   },
 

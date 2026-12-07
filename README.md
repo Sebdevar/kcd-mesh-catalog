@@ -12,11 +12,12 @@ The site (no build step, plain ES modules):
 - `js/catalogue.js`: loads the data and answers questions about it (search, group and tag counts). No page code.
 - `js/filters.js`: reads and writes the filters in the address bar, so a filtered view can be shared as a link.
 - `js/view.js`: draws the group and tag buttons, cards and detail view from what it is given. Keeps no state.
+- `js/dom.js`: small element-building helpers shared by both pages.
 - `js/tags.js`: tag names and suggestions (cleaning a name, matching what was typed, "Did you mean"). Shared with the relay.
 - `js/tag-store.js`: loads the tags from the relay, or from `data/tags.json` when the relay does not answer, and sends new ones.
 - `js/tag-editor.js`: the tag box in the detail view, with its suggestion list.
 - `upload.html` and `js/upload.js`: the upload page (see Uploads).
-- `js/uploadable.js`: which meshes can take an upload, and finding one.
+- `js/uploadable.js`: which meshes can take an upload, finding one, and the photo limits (shared with the relay).
 - `js/naming.js`, `js/green.js`: photo names and the green background check, the same rules as the Python tools.
 - `js/relay-config.js`: the upload relay's address.
 

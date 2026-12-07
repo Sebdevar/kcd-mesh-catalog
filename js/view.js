@@ -1,18 +1,15 @@
 // Building the page's elements. These functions only draw what they are given;
 // they keep no state and know nothing about filtering.
 
-import { countOf, includesTag } from "./tags.js";
+import { button, byId, element } from "./dom.js";
+import { byCountThenName, countOf, includesTag } from "./tags.js";
 
-export const byId = (id) => document.getElementById(id);
-
-function element(tag, className = "", text = "") {
-  return Object.assign(document.createElement(tag), { className, textContent: text });
-}
+// `version` changes whenever a photo is replaced, so the browser does not show a cached copy
+const photoSrc = (file, version) => (version ? `${file}?v=${version}` : file);
 
 function photo(file, version, alt) {
-  // `version` changes whenever a photo is replaced, so the browser does not show a cached copy
   const img = element("img");
-  img.src = version ? `${file}?v=${version}` : file;
+  img.src = photoSrc(file, version);
   img.alt = alt;
   img.loading = "lazy";
   return img;
@@ -29,7 +26,7 @@ export function cardTags(tags, max = CARD_TAGS) {
 
 /** Tag filter buttons as {name, count, pressed}: most-used first, then by name; then selected tags no mesh has, so they can be turned off. */
 export function tagFilterEntries(counts, selected) {
-  const names = Object.keys(counts).sort((a, b) => (countOf(counts, b) - countOf(counts, a)) || a.localeCompare(b));
+  const names = Object.keys(counts).sort(byCountThenName(counts));
   return [...names, ...selected.filter((name) => !includesTag(names, name))]
     .map((name) => ({ name, count: countOf(counts, name), pressed: includesTag(selected, name) }));
 }
@@ -38,19 +35,17 @@ export function tagFilterEntries(counts, selected) {
 export function renderGroups(counts, onSelect) {
   const groups = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
   byId("groups").replaceChildren(...groups.map((group) => {
-    const button = element("button", "", group);
-    button.type = "button";
-    button.dataset.group = group;
-    button.append(element("span", "group-count", counts[group]));
-    button.addEventListener("click", () => onSelect(group));
-    return button;
+    const groupButton = button(group, () => onSelect(group));
+    groupButton.dataset.group = group;
+    groupButton.append(element("span", "group-count", counts[group]));
+    return groupButton;
   }));
 }
 
 /** Marks the selected group's button. The buttons stay in place, so keyboard focus is kept. */
 export function showSelectedGroup(selectedGroup) {
-  for (const button of byId("groups").children) {
-    button.setAttribute("aria-pressed", String(button.dataset.group === selectedGroup));
+  for (const groupButton of byId("groups").children) {
+    groupButton.setAttribute("aria-pressed", String(groupButton.dataset.group === selectedGroup));
   }
 }
 
@@ -73,28 +68,24 @@ export function renderTagFilters(counts, selected, onToggle) {
   const visible = visibleTagNames(entries, selected);
   const shown = expanded ? entries : entries.filter((entry) => visible.includes(entry.name));
   const buttons = shown.map(({ name, count, pressed }) => {
-    const button = element("button", "", name);
-    button.type = "button";
-    button.dataset.tag = name;
-    button.setAttribute("aria-pressed", String(pressed));
-    button.append(element("span", "group-count", count));
-    button.addEventListener("click", () => onToggle(name));
-    return button;
+    const tagButton = button(name, () => onToggle(name));
+    tagButton.dataset.tag = name;
+    tagButton.setAttribute("aria-pressed", String(pressed));
+    tagButton.append(element("span", "group-count", count));
+    return tagButton;
   });
   if (entries.length > visible.length) {
-    const more = element("button", "tag-more-toggle", expanded ? "Fewer tags" : `More tags (${entries.length - visible.length})`);
-    more.type = "button";
-    more.dataset.tag = ""; // so the focus stays on it after the click re-renders the row
-    more.setAttribute("aria-expanded", String(expanded));
-    more.addEventListener("click", () => {
+    const more = button(expanded ? "Fewer tags" : `More tags (${entries.length - visible.length})`, () => {
       nav.dataset.expanded = String(!expanded);
       renderTagFilters(counts, selected, onToggle);
-    });
+    }, { className: "tag-more-toggle" });
+    more.dataset.tag = ""; // so the focus stays on it after the click re-renders the row
+    more.setAttribute("aria-expanded", String(expanded));
     buttons.push(more);
   }
   nav.replaceChildren(...buttons);
   nav.hidden = buttons.length === 0;
-  buttons.find((button) => button.dataset.tag === focused)?.focus();
+  buttons.find((candidate) => candidate.dataset.tag === focused)?.focus();
 }
 
 /** Puts the filters into the search box and checkbox, for filters that came from the address bar. */
@@ -119,8 +110,7 @@ export function renderCards(cards, replace) {
 
 /** A clickable card with the mesh's first photo, name and tags; `onOpen(mesh)` runs on click. */
 export function meshCard(mesh, photos, version, onOpen, tags = []) {
-  const card = element("button", "card");
-  card.type = "button";
+  const card = button("", () => onOpen(mesh), { className: "card" });
   card.dataset.path = mesh.path;
   // a button may only hold inline elements, so the card is built from spans (laid out by the stylesheet)
   const thumb = element("span", "thumb");
@@ -137,7 +127,6 @@ export function meshCard(mesh, photos, version, onOpen, tags = []) {
     caption.append(labels);
   }
   card.append(thumb, caption);
-  card.addEventListener("click", () => onOpen(mesh));
   return card;
 }
 
@@ -162,18 +151,15 @@ export function showDetail(mesh, shot, photos, tagEditor) {
     if (total > 1) {
       let current = 0;
       const buttons = photos.map((file, index) => {
-        const button = element("button");
-        button.type = "button";
-        button.setAttribute("aria-label", `Photo ${index + 1} of ${total}`);
-        button.append(photo(file, version, ""));
-        button.addEventListener("click", () => show(index));
-        return button;
+        const thumbButton = button("", () => show(index), { label: `Photo ${index + 1} of ${total}` });
+        thumbButton.append(photo(file, version, ""));
+        return thumbButton;
       });
       const show = (index) => {
         current = Math.max(0, Math.min(total - 1, index));
-        large.src = version ? `${photos[current]}?v=${version}` : photos[current];
+        large.src = photoSrc(photos[current], version);
         large.alt = `${mesh.name}, photo ${current + 1} of ${total}`;
-        buttons.forEach((button, i) => button.setAttribute("aria-current", String(i === current)));
+        buttons.forEach((thumbButton, i) => thumbButton.setAttribute("aria-current", String(i === current)));
       };
       show(0);
       const thumbs = element("div", "gallery-thumbs");

@@ -6,6 +6,9 @@ export const ALL_GROUPS = "All";
 
 const byPath = (a, b) => (a.path > b.path) - (a.path < b.path);
 
+/** The lowercased words of a search query. */
+export const queryWords = (query) => query.toLowerCase().split(/\s+/).filter(Boolean);
+
 async function fetchJson(url) {
   const response = await fetch(url, { cache: "no-cache" });
   if (!response.ok) throw new Error(`${url}: ${response.status} ${response.statusText}`);
@@ -69,7 +72,7 @@ export class Catalogue {
 
   /** Meshes matching the filters: photographed first, then by path. Query words match the path or a tag name; every tag must be present. */
   search({ query, group, photographedOnly, tags }) {
-    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const words = queryWords(query);
     const wanted = tags.map((tag) => tag.toLowerCase());
     return this.meshes
       .filter((mesh) => {

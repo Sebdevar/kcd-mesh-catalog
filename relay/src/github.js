@@ -2,12 +2,27 @@
 import { appJwt } from "./keys.js";
 
 const API = "https://api.github.com";
-const UPLOAD_BRANCH_PREFIX = "upload/";
+export const UPLOAD_BRANCH_PREFIX = "upload/";
 
 export class GitHubError extends Error {
   constructor(status, message) {
     super(message);
     this.status = status;
+  }
+}
+
+/** The mesh paths in data/meshes.json at commit `sha`. */
+export async function meshPathsAt(github, sha) {
+  return new Set(JSON.parse(await github.fileText(sha, "data/meshes.json")).map((mesh) => mesh.path));
+}
+
+/** A file's text at `ref`, or null when the ref or the file is missing. */
+export async function fileTextIfPresent(github, ref, path) {
+  try {
+    return await github.fileText(ref, path);
+  } catch (error) {
+    if (error instanceof GitHubError && error.status === 404) return null;
+    throw error;
   }
 }
 
@@ -124,5 +139,3 @@ export class GitHub {
     return pull.html_url;
   }
 }
-
-export { UPLOAD_BRANCH_PREFIX };

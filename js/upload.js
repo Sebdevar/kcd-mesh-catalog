@@ -3,16 +3,13 @@
 
 import { Catalogue } from "./catalogue.js";
 import { GREEN_THRESHOLD, greenScore } from "./green.js";
+import { button, byId, element } from "./dom.js";
 import { RELAY_URL } from "./relay-config.js";
-import { MAX_PHOTOS, searchUploadable, uploadableMeshes } from "./uploadable.js";
+import { MAX_PHOTO_BYTES, MAX_PHOTOS, searchUploadable, uploadableMeshes } from "./uploadable.js";
 
 const MAX_SIDE = 1000;           // pixels, longest side
 const JPEG_QUALITY = 0.85;
-const MAX_BYTES = 500 * 1024;    // the relay refuses larger files
 const PASSCODE_KEY = "kcd-upload-passcode";
-
-const byId = (id) => document.getElementById(id);
-const element = (tag, className = "", text = "") => Object.assign(document.createElement(tag), { className, textContent: text });
 
 let meshes = [];   // the meshes that can take an upload
 let chosen = null; // the chosen mesh
@@ -29,10 +26,7 @@ function renderResults() {
   const found = query ? searchUploadable(meshes, query) : [];
   byId("meshResults").replaceChildren(...found.map((mesh) => {
     const item = element("li");
-    const button = element("button", "", mesh.path);
-    button.type = "button";
-    button.addEventListener("click", () => choose(mesh));
-    item.append(button);
+    item.append(button(mesh.path, () => choose(mesh)));
     return item;
   }));
 }
@@ -64,7 +58,7 @@ async function preparePhoto(file) {
   let blob;
   for (const quality of [JPEG_QUALITY, 0.75, 0.65]) {
     blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
-    if (blob.size <= MAX_BYTES) break;
+    if (blob.size <= MAX_PHOTO_BYTES) break;
   }
   return { blob, url: URL.createObjectURL(blob), score, name: file.name };
 }
@@ -73,7 +67,7 @@ function photoProblem(photo) {
   if (photo.score < GREEN_THRESHOLD) {
     return `Background is not green enough: ${Math.round(photo.score * 100)}% of the edge is green, it needs ${Math.round(GREEN_THRESHOLD * 100)}%.`;
   }
-  if (photo.blob.size > MAX_BYTES) return "Too large even after shrinking it.";
+  if (photo.blob.size > MAX_PHOTO_BYTES) return "Too large even after shrinking it.";
   return "";
 }
 
@@ -90,15 +84,6 @@ function remove(index) {
   renderPhotos();
 }
 
-function smallButton(text, label, onClick, disabled = false) {
-  const button = element("button", "", text);
-  button.type = "button";
-  button.setAttribute("aria-label", label);
-  button.disabled = disabled;
-  button.addEventListener("click", onClick);
-  return button;
-}
-
 function renderPhotos() {
   byId("photoSlots").replaceChildren(...photos.map((photo, index) => {
     const slot = element("li", "photo-slot");
@@ -111,9 +96,9 @@ function renderPhotos() {
     info.append(element("span", problem ? "photo-problem" : "photo-ok", problem || `Green background: ${Math.round(photo.score * 100)}%`));
     const tools = element("div", "photo-tools");
     tools.append(
-      smallButton("↑", `Move photo ${index + 1} up`, () => move(index, -1), index === 0),
-      smallButton("↓", `Move photo ${index + 1} down`, () => move(index, 1), index === photos.length - 1),
-      smallButton("Remove", `Remove photo ${index + 1}`, () => remove(index)),
+      button("↑", () => move(index, -1), { label: `Move photo ${index + 1} up`, disabled: index === 0 }),
+      button("↓", () => move(index, 1), { label: `Move photo ${index + 1} down`, disabled: index === photos.length - 1 }),
+      button("Remove", () => remove(index), { label: `Remove photo ${index + 1}` }),
     );
     slot.append(img, info, tools);
     return slot;

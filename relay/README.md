@@ -34,6 +34,7 @@ Files:
 - `src/index.js`: the Worker. It routes the requests above (and runs the nightly copy) and adds the cross-origin (CORS)
   headers.
 - `src/relay.js`: `GET /pending` and `POST /upload`.
+- `src/http.js`: what every request shares: refusals, passcode comparison, the caller's address and the day.
 - `src/checks.js`: what an upload must satisfy, and the `shots.json` it produces.
 - `src/github.js`: the GitHub calls.
 - `src/keys.js`: signing in as the App.
