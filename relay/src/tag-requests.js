@@ -1,12 +1,14 @@
 // The relay's tag requests: GET /tags, POST /tags and the owner's POST /admin/tags. index.js wires them to the Worker.
 import { cleanTagName } from "../../js/tags.js";
 import { Refusal, sameText } from "./relay.js";
-import { recordFailedPasscode, tooManyFailures } from "./limits.js";
-import { forgetOldCounts, takeTagAddition } from "./tag-limits.js";
-import { addMeshTag, deleteTag, existingTag, mergeTags, readTags, removeMeshTag, renameTag, replaceAll } from "./tags-db.js";
+import { recordAdminFailure, recordFailedPasscode, tooManyAdminFailures, tooManyFailures } from "./limits.js";
+import { clientKey, forgetOldCounts, isFirstOfDay, takeTagAddition } from "./tag-limits.js";
+import { addMeshTag, deleteTag, existingTag, hasMeshTag, mergeTags, readTags, removeMeshTag, renameTag, replaceAll } from "./tags-db.js";
 
 const TAGS_TTL = 30_000;
 const MESHES_TTL = 10 * 60_000;
+const MAX_TAG_BODY = 4 * 1024;
+const MAX_ADMIN_BODY = 2 * 1024 * 1024; // a "replace" carries every mesh's tags
 
 // module level, so they survive between requests in one Worker instance
 let tagsCache = null; // { at, value }
@@ -43,8 +45,9 @@ async function meshPaths(github, now) {
   return paths;
 }
 
-/** The request's JSON body as an object, or a 400 Refusal. */
-async function jsonBody(request) {
+/** The request's JSON body as an object, or a Refusal (413 when it is larger than `limit` bytes, 400 when it is not a JSON object). */
+async function jsonBody(request, limit) {
+  if (Number(request.headers.get("Content-Length")) > limit) throw new Refusal(413, "The request is too large.");
   let body;
   try {
     body = await request.json();
@@ -59,23 +62,24 @@ async function jsonBody(request) {
 export async function postTag(request, { db, github, now = () => Date.now() }) {
   const ip = ipOf(request);
   const day = dayOf(now);
-  const body = await jsonBody(request);
+  const body = await jsonBody(request, MAX_TAG_BODY);
   const name = cleanTagName(body.tag);
   if (name === null) throw new Refusal(400, "Not a valid tag name: use 1 to 30 letters, digits, spaces, hyphens or apostrophes.");
   const mesh = String(body.mesh ?? "").toLowerCase();
-  if (!(await meshPaths(github, now)).has(mesh)) throw new Refusal(400, `Unknown mesh: ${mesh}`);
+  if (!(await meshPaths(github, now)).has(mesh)) throw new Refusal(400, `Unknown mesh: ${mesh.slice(0, 200)}`);
 
   const stored = await existingTag(db, name);
-  const had = stored !== null && (await db.prepare("SELECT 1 AS found FROM mesh_tags WHERE mesh = ? AND tag_key = ?").bind(mesh, name.toLowerCase()).first()) !== null;
-  if (!had) {
+  if (!(await hasMeshTag(db, mesh, name))) {
     const limit = await takeTagAddition(db, ip, day, stored === null);
     if (limit) throw new Refusal(429, limit);
+    try {
+      if (await isFirstOfDay(db, day)) await forgetOldCounts(db, day);
+    } catch (error) {
+      console.error(error); // housekeeping only: the tag is still stored
+    }
   }
   const { tags, added, created } = await addMeshTag(db, mesh, name, now());
-  if (added || created) {
-    clearTagCache();
-    await forgetOldCounts(db, day);
-  }
+  if (added || created) clearTagCache();
   return { tags };
 }
 
@@ -107,8 +111,10 @@ const ACTIONS = {
     const valid = meshes !== null && typeof meshes === "object" && !Array.isArray(meshes)
       && Object.values(meshes).every((list) => Array.isArray(list) && list.every((tag) => typeof tag === "string"));
     if (!valid) throw new Refusal(400, 'The request needs "meshes" as an object of tag lists.');
-    await replaceAll(db, meshes, now());
-    return { meshes: Object.keys(meshes).length };
+    const lowered = {};
+    for (const [mesh, list] of Object.entries(meshes)) lowered[mesh.toLowerCase()] = [...(lowered[mesh.toLowerCase()] ?? []), ...list];
+    await replaceAll(db, lowered, now());
+    return { meshes: Object.keys(lowered).length };
   },
 };
 
@@ -121,13 +127,15 @@ function refusalFor(error) {
 
 /** The owner's tag edits, behind the admin passcode; returns the action's answer or throws a Refusal. */
 export async function adminTags(request, { db, kv, adminPasscode, now = () => Date.now() }) {
-  const ip = ipOf(request);
+  const ip = clientKey(ipOf(request));
   const day = dayOf(now);
   if (!adminPasscode) throw new Refusal(403, "Admin edits are not set up on this relay.");
   if (await tooManyFailures(kv, ip, day)) throw new Refusal(429, "Too many wrong passcodes today. Try again tomorrow.");
-  const body = await jsonBody(request);
+  if (await tooManyAdminFailures(kv, day)) throw new Refusal(429, "Too many wrong admin passcodes today. Try again tomorrow.");
+  const body = await jsonBody(request, MAX_ADMIN_BODY);
   if (typeof body.passcode !== "string" || !(await sameText(body.passcode, adminPasscode))) {
     await recordFailedPasscode(kv, ip, day);
+    await recordAdminFailure(kv, day);
     throw new Refusal(403, "Wrong passcode.");
   }
   if (typeof body.action !== "string") throw new Refusal(400, `The request needs an "action": ${Object.keys(ACTIONS).join(", ")}.`);

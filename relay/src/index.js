@@ -46,7 +46,9 @@ export default {
     } catch (error) {
       if (error instanceof Refusal) return json(error.status, { error: error.message }, cors);
       console.error(error);
-      const message = error instanceof GitHubError ? "GitHub refused the upload. Try again later." : "The relay failed. Try again later.";
+      const onTags = pathname === "/tags" || pathname === "/admin/tags";
+      const githubMessage = onTags ? "The catalogue could not be checked. Try again later." : "GitHub refused the upload. Try again later.";
+      const message = error instanceof GitHubError ? githubMessage : "The relay failed. Try again later.";
       return json(502, { error: message }, cors);
     }
   },

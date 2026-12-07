@@ -183,3 +183,82 @@ test("POST /admin/tags through the Worker answers a refusal as JSON", async () =
   assert.equal(response.status, 403);
   assert.match((await response.json()).error, /passcode/i);
 });
+
+test("the 201st addition from one IP is a 429 and writes nothing (counts set to the limit)", async () => {
+  const db = fakeD1();
+  const github = fakeGitHub();
+  for (let i = 0; i < TAG_ADDS_PER_IP; i++) await db.prepare("INSERT INTO tag_counts (key, n) VALUES ('add:1.2.3.4:2026-12-06', 1) ON CONFLICT(key) DO UPDATE SET n = n + 1").run();
+  await rejects(postTag(post({ mesh: KNOWN, tag: "t" }), { db, github, now }), 429, /200/);
+  assert.deepEqual((await getTags({ db, now })).meshes, {});
+});
+
+test("a request without CF-Connecting-IP works and is limited under \"unknown\"", async () => {
+  const db = fakeD1();
+  const github = fakeGitHub();
+  const bare = new Request("https://relay.example/tags", { method: "POST", body: JSON.stringify({ mesh: KNOWN, tag: "fence" }) });
+  assert.deepEqual(await postTag(bare, { db, github, now }), { tags: ["fence"] });
+  const row = await db.prepare("SELECT n FROM tag_counts WHERE key = ?").bind("add:unknown:2026-12-06").first();
+  assert.equal(row.n, 1);
+});
+
+test("old counts are cleared on the first addition of a day only", async () => {
+  const db = fakeD1();
+  const github = fakeGitHub();
+  let deletes = 0;
+  const spy = { ...db, prepare: (sql) => { if (/DELETE FROM tag_counts/.test(sql)) deletes++; return db.prepare(sql); }, batch: (s) => db.batch(s) };
+  await postTag(post({ mesh: KNOWN, tag: "a" }), { db: spy, github, now });
+  await postTag(post({ mesh: KNOWN, tag: "b" }), { db: spy, github, now });
+  assert.equal(deletes, 1);
+});
+
+test("a failure while clearing old counts does not fail the addition", async () => {
+  const db = fakeD1();
+  const github = fakeGitHub();
+  const broken = { ...db, prepare: (sql) => { if (/DELETE FROM tag_counts/.test(sql)) throw new Error("boom"); return db.prepare(sql); }, batch: (s) => db.batch(s) };
+  const log = console.error;
+  console.error = () => {};
+  try {
+    assert.deepEqual(await postTag(post({ mesh: KNOWN, tag: "a" }), { db: broken, github, now }), { tags: ["a"] });
+  } finally {
+    console.error = log;
+  }
+});
+
+test("requests over the body limits are refused with 413 before reading", async () => {
+  const db = fakeD1();
+  const big = (n) => ({ "Content-Length": String(n) });
+  await rejects(postTag(new Request("https://x/", { method: "POST", body: "{}", headers: big(4097) }), { db, github: fakeGitHub(), now }), 413, /large/);
+  await rejects(adminTags(new Request("https://x/", { method: "POST", body: "{}", headers: big(2 * 1024 * 1024 + 1) }), { db, kv: fakeKv(), adminPasscode: "secret", now }), 413, /large/);
+});
+
+test("the unknown-mesh message echoes at most 200 characters", async () => {
+  const error = await postTag(post({ mesh: "x".repeat(5000), tag: "a" }), { db: fakeD1(), github: fakeGitHub(), now }).catch((e) => e);
+  assert.equal(error.status, 400);
+  assert.ok(error.message.length < 230);
+});
+
+test("the 31st wrong admin passcode from fresh addresses is refused, even a right one", async () => {
+  const { db, kv } = await seeded();
+  for (let i = 0; i < 30; i++) await rejects(run({ db, kv }, { passcode: "nope", action: "list" }, `10.0.0.${i}`), 403, /passcode/i);
+  await rejects(run({ db, kv }, { passcode: "secret", action: "list" }, "10.9.9.9"), 429, /Too many/);
+});
+
+test("wrong admin passcodes are counted per IPv6 /64", async () => {
+  const { db, kv } = await seeded();
+  for (let i = 0; i < 10; i++) await rejects(run({ db, kv }, { passcode: "nope", action: "list" }, `2001:db8:1:2::${i + 1}`), 403, /passcode/i);
+  await rejects(run({ db, kv }, { passcode: "secret", action: "list" }, "2001:db8:1:2:9::9"), 429, /Too many/);
+});
+
+test("admin replace lowercases mesh paths", async () => {
+  const { db, kv } = await seeded();
+  await run({ db, kv }, { passcode: "secret", action: "replace", meshes: { "Objects/A.cgf": ["a"] } });
+  assert.deepEqual((await run({ db, kv }, { passcode: "secret", action: "list" })).meshes, { "objects/a.cgf": ["a"] });
+});
+
+test("POST /tags through the Worker carries the CORS origin header", async () => {
+  const e = env({ REPO: "owner/catalog" });
+  const request = new Request("https://relay.example/tags", { method: "POST", body: "nope", headers: { Origin: "https://sebdevar.github.io" } });
+  const response = await worker.fetch(request, e);
+  assert.equal(response.status, 400);
+  assert.equal(response.headers.get("Access-Control-Allow-Origin"), "https://sebdevar.github.io");
+});

@@ -22,6 +22,13 @@ export async function existingTag(db, name) {
   return row ? row.name : null;
 }
 
+/** True when the mesh already has the tag (false for a name that is not valid). */
+export async function hasMeshTag(db, mesh, name) {
+  const clean = cleanTagName(name);
+  if (clean === null) return false;
+  return (await db.prepare("SELECT 1 AS found FROM mesh_tags WHERE mesh = ? AND tag_key = ?").bind(mesh, keyOf(clean)).first()) !== null;
+}
+
 /** The key of a tag that must exist; throws otherwise. */
 async function requireKey(db, raw) {
   const key = keyOf(validName(raw));

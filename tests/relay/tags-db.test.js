@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { addMeshTag, deleteTag, existingTag, mergeTags, readTags, removeMeshTag, renameTag, replaceAll } from "../../relay/src/tags-db.js";
+import { addMeshTag, deleteTag, existingTag, hasMeshTag, mergeTags, readTags, removeMeshTag, renameTag, replaceAll } from "../../relay/src/tags-db.js";
 import { fakeD1 } from "./fakes.js";
 
 const M = "objects/a/one.cdf";
@@ -133,4 +133,12 @@ test("replaceAll uses the same number of statements for any size", async () => {
   }
   assert.equal(sizes.length, 2);
   assert.equal(sizes[0], sizes[1]);
+});
+
+test("hasMeshTag matches by key and is false for odd names", async () => {
+  const db = fakeD1();
+  await addMeshTag(db, M, "Fence", 1);
+  assert.equal(await hasMeshTag(db, M, " fence "), true);
+  assert.equal(await hasMeshTag(db, M2, "fence"), false);
+  assert.equal(await hasMeshTag(db, M, "a,b"), false);
 });

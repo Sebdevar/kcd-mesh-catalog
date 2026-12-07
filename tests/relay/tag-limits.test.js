@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { forgetOldCounts, NEW_TAGS_PER_IP, TAG_ADDS_PER_DAY, TAG_ADDS_PER_IP, takeTagAddition } from "../../relay/src/tag-limits.js";
+import { clientKey, forgetOldCounts, NEW_TAGS_PER_IP, TAG_ADDS_PER_DAY, TAG_ADDS_PER_IP, takeTagAddition } from "../../relay/src/tag-limits.js";
 import { fakeD1 } from "./fakes.js";
 
 const DAY = "2026-12-06";
@@ -44,4 +44,24 @@ test("forgetOldCounts keeps today's and yesterday's keys only", async () => {
     "add:1.1.1.1:2026-12-05", "add:1.1.1.1:2026-12-06", "add:all:2026-12-05", "add:all:2026-12-06",
     "new:1.1.1.1:2026-12-05", "new:1.1.1.1:2026-12-06",
   ]);
+});
+
+test("clientKey leaves IPv4 alone and reduces IPv6 to its /64, expanding ::", () => {
+  assert.equal(clientKey("1.2.3.4"), "1.2.3.4");
+  assert.equal(clientKey("unknown"), "unknown");
+  assert.equal(clientKey("2001:db8:1:2:aaaa:bbbb:cccc:dddd"), "2001:db8:1:2::/64");
+  assert.equal(clientKey("2001:DB8:0:0:1::5"), "2001:db8:0:0::/64");
+  assert.equal(clientKey("2001:db8::1"), "2001:db8:0:0::/64");
+  assert.equal(clientKey("::1"), "0:0:0:0::/64");
+  assert.equal(clientKey("::"), "0:0:0:0::/64");
+  assert.equal(clientKey("1:2:3::"), "1:2:3:0::/64");
+  assert.equal(clientKey("::ffff:1.2.3.4"), "0:0:0:0::/64");
+  assert.equal(clientKey("1:2:3:4:5:6:7:8:9"), "1:2:3:4:5:6:7:8:9");
+});
+
+test("two IPv6 addresses in one /64 share a limit", async () => {
+  const db = fakeD1();
+  for (let i = 0; i < TAG_ADDS_PER_IP; i++) await takeTagAddition(db, `2001:db8:1:2::${i.toString(16)}`, DAY, false);
+  assert.match(await takeTagAddition(db, "2001:db8:1:2:ffff::1", DAY, false), /200/);
+  assert.equal(await takeTagAddition(db, "2001:db8:1:3::1", DAY, false), null);
 });
