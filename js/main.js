@@ -68,7 +68,24 @@ async function addTag(mesh, name) {
 }
 
 let openPath; // the mesh in the detail dialog, to put focus back on its card when the dialog closes
-byId("detail").addEventListener("close", () => focusCard(openPath));
+const detail = byId("detail");
+detail.addEventListener("close", () => focusCard(openPath));
+
+// a click on the backdrop closes the dialog; both the press and the release must be outside it,
+// so selecting text inside and letting go outside keeps it open
+const outsideDetail = (event) => {
+  if (event.target !== detail) return false;
+  const box = detail.getBoundingClientRect();
+  return event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+};
+let pressedOutside = false;
+detail.addEventListener("pointerdown", (event) => {
+  pressedOutside = outsideDetail(event);
+});
+detail.addEventListener("click", (event) => {
+  if (pressedOutside && outsideDetail(event)) detail.close();
+  pressedOutside = false;
+});
 
 function openDetail(mesh) {
   openPath = mesh.path;
