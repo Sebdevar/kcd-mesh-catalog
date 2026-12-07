@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cleanTagName, tagKeys, editDistance, suggestTags, closeTag } from "../../js/tags.js";
+import { cleanTagName, tagKeys, editDistance, suggestTags, closeTag, includesTag } from "../../js/tags.js";
 
 test("names are trimmed and collapsed", () => assert.equal(cleanTagName("  Prefab   piece "), "Prefab piece"));
 
@@ -70,4 +70,10 @@ test("non-string input is treated as empty", () => {
   assert.deepEqual(suggestTags(undefined, COUNTS, 1), ["Commonly Used"]);
   assert.equal(closeTag(null, COUNTS), null);
   assert.equal(closeTag(undefined, COUNTS), null);
+});
+
+test("includesTag ignores case", () => {
+  assert.equal(includesTag(["Fence", "Decal"], "fence"), true);
+  assert.equal(includesTag(["Fence"], "Fences"), false);
+  assert.equal(includesTag([], "Fence"), false);
 });

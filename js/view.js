@@ -1,6 +1,8 @@
 // Building the page's elements. These functions only draw what they are given;
 // they keep no state and know nothing about filtering.
 
+import { includesTag } from "./tags.js";
+
 export const byId = (id) => document.getElementById(id);
 
 function element(tag, className = "", text = "") {
@@ -17,6 +19,19 @@ function photo(file, version, alt) {
 }
 
 const NO_PHOTO_TEXT = "not photographed yet";
+const CARD_TAGS = 3;
+
+/** The tags a card shows, and the "+N" label for the rest ("" when none are left out). */
+export function cardTags(tags, max = CARD_TAGS) {
+  const more = tags.length - max;
+  return { shown: tags.slice(0, max), more: more > 0 ? `+${more}` : "" };
+}
+
+/** Tag filter buttons in order: most-used first, then by name; then selected tags no mesh has, so they can be turned off. */
+export function tagFilterNames(counts, selected) {
+  const names = Object.keys(counts).sort((a, b) => (counts[b] - counts[a]) || a.localeCompare(b));
+  return [...names, ...selected.filter((name) => !includesTag(names, name))];
+}
 
 /** One filter button per group, largest first; `onSelect(group)` runs on click. */
 export function renderGroups(counts, onSelect) {
@@ -36,6 +51,24 @@ export function showSelectedGroup(selectedGroup) {
   for (const button of byId("groups").children) {
     button.setAttribute("aria-pressed", String(button.dataset.group === selectedGroup));
   }
+}
+
+/** One toggle button per tag; `onToggle(name)` runs on click. Hidden when there are none. Keeps keyboard focus on the same tag. */
+export function renderTagFilters(counts, selected, onToggle) {
+  const nav = byId("tagFilters");
+  const focused = nav.contains(document.activeElement) ? document.activeElement.dataset.tag : null;
+  const buttons = tagFilterNames(counts, selected).map((name) => {
+    const button = element("button", "", name);
+    button.type = "button";
+    button.dataset.tag = name;
+    button.setAttribute("aria-pressed", String(includesTag(selected, name)));
+    button.append(element("span", "group-count", counts[name] ?? 0));
+    button.addEventListener("click", () => onToggle(name));
+    return button;
+  });
+  nav.replaceChildren(...buttons);
+  nav.hidden = buttons.length === 0;
+  buttons.find((button) => button.dataset.tag === focused)?.focus();
 }
 
 /** Puts the filters into the search box and checkbox, for filters that came from the address bar. */
@@ -58,8 +91,8 @@ export function renderCards(cards, replace) {
   else byId("grid").append(...cards);
 }
 
-/** A clickable card with the mesh's first photo and name; `onOpen(mesh)` runs on click. */
-export function meshCard(mesh, photos, version, onOpen) {
+/** A clickable card with the mesh's first photo, name and tags; `onOpen(mesh)` runs on click. */
+export function meshCard(mesh, photos, version, onOpen, tags = []) {
   const card = element("button", "card");
   card.type = "button";
   // a button may only hold inline elements, so the card is built from spans (laid out by the stylesheet)
@@ -69,13 +102,21 @@ export function meshCard(mesh, photos, version, onOpen) {
   if (photos.length > 1) thumb.append(element("span", "photo-count", `${photos.length} photos`));
   const caption = element("span", "caption");
   caption.append(element("span", "name", mesh.name), element("span", "folder", mesh.folder));
+  if (tags.length) {
+    const { shown, more } = cardTags(tags);
+    const labels = element("span", "card-tags");
+    labels.append(...shown.map((name) => element("span", "tag-label", name)));
+    if (more) labels.append(element("span", "tag-more", more));
+    caption.append(labels);
+  }
   card.append(thumb, caption);
   card.addEventListener("click", () => onOpen(mesh));
   return card;
 }
 
-/** Opens the detail dialog on the mesh's first photo; with several photos, small buttons and the arrow keys switch between them. */
-export function showDetail(mesh, shot, photos) {
+/** Opens the detail dialog on the mesh's first photo; with several photos, small buttons and the arrow keys switch between them.
+ *  `tagEditor` (from tag-editor.js) goes under the group line. */
+export function showDetail(mesh, shot, photos, tagEditor) {
   const dialog = byId("detail");
   const box = byId("detailPhotos");
   const version = shot?.v;
@@ -109,6 +150,7 @@ export function showDetail(mesh, shot, photos) {
       // assigned (not added) so opening another mesh replaces the previous mesh's handler
       dialog.onkeydown = (event) => {
         if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.target instanceof HTMLInputElement) return; // the arrow keys move the caret in the tag box
         if (event.key === "ArrowLeft") show(current - 1);
         else if (event.key === "ArrowRight") show(current + 1);
         else return;
@@ -120,6 +162,7 @@ export function showDetail(mesh, shot, photos) {
   if (total < 2) dialog.onkeydown = null;
   byId("detailName").textContent = mesh.name;
   byId("detailGroup").textContent = `${mesh.group} · ${mesh.folder}`;
+  byId("detailTags").replaceChildren(...(tagEditor ? [tagEditor] : []));
   byId("detailPath").textContent = mesh.path;
   byId("detailNote").textContent = shot?.note ?? "";
   // only a mesh with no entry at all can take an upload (not one that is blocked or unusable)

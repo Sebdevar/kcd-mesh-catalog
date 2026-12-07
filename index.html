@@ -15,6 +15,7 @@
     <label class="toggle"><input id="photographedOnly" type="checkbox"> Photographed only</label>
   </div>
   <nav id="groups" class="groups" aria-label="Groups"></nav>
+  <nav id="tagFilters" class="groups tag-filters" aria-label="Tags" hidden></nav>
   <p id="resultCount" class="result-count"></p>
 </header>
 
@@ -27,6 +28,7 @@
   <div class="detail-body">
     <h2 id="detailName"></h2>
     <p id="detailGroup" class="detail-group"></p>
+    <div id="detailTags" class="detail-tags"></div>
     <div class="path-row">
       <code id="detailPath"></code>
       <button id="copyPath" type="button">Copy path</button>

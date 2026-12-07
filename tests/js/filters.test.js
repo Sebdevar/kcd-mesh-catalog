@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ALL_GROUPS } from "../../js/catalogue.js";
-import { filtersFromHash, hashFromFilters } from "../../js/filters.js";
+import { filtersFromHash, hashFromFilters, toggleTag } from "../../js/filters.js";
 
 const NO_FILTERS = { query: "", group: ALL_GROUPS, photographedOnly: false, tags: [] };
 
@@ -36,4 +36,10 @@ test("no t gives no tags, and empty entries are dropped", () => {
   assert.deepEqual(filtersFromHash("#q=a").tags, []);
   assert.deepEqual(filtersFromHash("#t=,").tags, []);
   assert.equal(hashFromFilters(NO_FILTERS), "");
+});
+
+test("toggleTag adds a tag, and removes it ignoring case", () => {
+  assert.deepEqual(toggleTag([], "Fence"), ["Fence"]);
+  assert.deepEqual(toggleTag(["Decal"], "Fence"), ["Decal", "Fence"]);
+  assert.deepEqual(toggleTag(["fence", "Decal"], "Fence"), ["Decal"]);
 });

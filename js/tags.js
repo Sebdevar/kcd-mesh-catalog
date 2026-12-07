@@ -13,6 +13,12 @@ export function cleanTagName(raw) {
   return name;
 }
 
+/** True when `list` holds `name`, ignoring case (tag uniqueness ignores case). */
+export function includesTag(list, name) {
+  const key = name.toLowerCase();
+  return list.some((tag) => tag.toLowerCase() === key);
+}
+
 /** Lowercased name plus each plural-stripped form (final "s", then "es") that keeps 3+ characters. For matching only. */
 export function tagKeys(name) {
   const key = name.toLowerCase();

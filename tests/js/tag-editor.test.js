@@ -1,0 +1,50 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { editorSuggestions, nextOption, tagChoice } from "../../js/tag-editor.js";
+
+const COUNTS = { Fence: 12, Decal: 4, "Prefab piece": 2 };
+
+test("arrow keys move through the options and wrap", () => {
+  assert.equal(nextOption(-1, 3, "ArrowDown"), 0);
+  assert.equal(nextOption(2, 3, "ArrowDown"), 0);
+  assert.equal(nextOption(-1, 3, "ArrowUp"), 2);
+  assert.equal(nextOption(0, 3, "ArrowUp"), 2);
+  assert.equal(nextOption(1, 3, "ArrowUp"), 0);
+  assert.equal(nextOption(1, 3, "Home"), 1);
+  assert.equal(nextOption(0, 0, "ArrowDown"), -1);
+});
+
+test("suggestions leave out the mesh's own tags", () => {
+  assert.deepEqual(editorSuggestions("", COUNTS, []), ["Fence", "Decal", "Prefab piece"]);
+  assert.deepEqual(editorSuggestions("", COUNTS, ["fence"]), ["Decal", "Prefab piece"]);
+  assert.deepEqual(editorSuggestions("fen", COUNTS, []), ["Fence"]);
+});
+
+test("suggestions stay at the limit when own tags are left out", () => {
+  const counts = { A1: 5, A2: 4, A3: 3 };
+  assert.deepEqual(editorSuggestions("", counts, ["A1"], 2), ["A2", "A3"]);
+});
+
+test("tagChoice: empty and invalid input", () => {
+  assert.deepEqual(tagChoice("   ", COUNTS, []), { kind: "empty" });
+  assert.deepEqual(tagChoice("Fence,Decal", COUNTS, []), { kind: "invalid" });
+  assert.deepEqual(tagChoice("a".repeat(31), COUNTS, []), { kind: "invalid" });
+});
+
+test("tagChoice: an existing tag is used silently, in its stored spelling", () => {
+  assert.deepEqual(tagChoice("  fence  ", COUNTS, []), { kind: "add", name: "Fence" });
+  assert.deepEqual(tagChoice("Fences", COUNTS, []), { kind: "add", name: "Fence" });
+});
+
+test("tagChoice: a tag the mesh already has changes nothing", () => {
+  assert.deepEqual(tagChoice("fence", COUNTS, ["Fence"]), { kind: "have", name: "Fence" });
+  assert.deepEqual(tagChoice("Fences", COUNTS, ["Fence"]), { kind: "have", name: "Fence" });
+});
+
+test("tagChoice: a near miss asks first", () => {
+  assert.deepEqual(tagChoice("Fense", COUNTS, []), { kind: "ask", name: "Fence", typed: "Fense" });
+});
+
+test("tagChoice: a new name is added as typed, cleaned", () => {
+  assert.deepEqual(tagChoice(" Water   trough ", COUNTS, []), { kind: "add", name: "Water trough" });
+});
