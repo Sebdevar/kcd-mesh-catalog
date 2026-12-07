@@ -1,5 +1,6 @@
 """Where the catalogue's files live, how photos are named, and reading and writing its JSON data. Shared by the tools."""
 import json
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,7 +30,8 @@ def tag_name_problem(name):
     """Why a stored tag name is not already clean by the rules of cleanTagName in js/tags.js, or None when it is."""
     if not 1 <= len(name.encode("utf-16-le")) // 2 <= 30:  # UTF-16 units, as JavaScript counts
         return f"tag {name!r} must be 1 to 30 characters"
-    if not all(c.isalnum() or c in " '-" for c in name):
+    # A character Python's Unicode data does not know yet (category Cn) is accepted: the relay checked it with newer data.
+    if not all(c.isalnum() or c in " '-" or unicodedata.category(c) == "Cn" for c in name):
         return f"tag {name!r} may only have letters, digits, spaces, hyphens and apostrophes"
     if name != " ".join(name.split()):
         return f"tag {name!r} has leading, trailing or repeated spaces"

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cleanTagName, tagKeys, editDistance, suggestTags, closeTag, includesTag, countOf } from "../../js/tags.js";
+import { cleanTagName, tagKeys, editDistance, suggestTags, closeTag, includesTag, countOf, findTagLike } from "../../js/tags.js";
 
 test("names are trimmed and collapsed", () => assert.equal(cleanTagName("  Prefab   piece "), "Prefab piece"));
 
@@ -46,17 +46,30 @@ test("small typos still match", () => {
 
 test("empty input suggests the most-used tags", () => assert.deepEqual(suggestTags("", COUNTS, 2), ["Commonly Used", "Fence"]));
 
-test("closeTag: same tag in another form, or a near miss", () => {
-  assert.deepEqual(closeTag("fences", COUNTS), { name: "Fence", same: true });
+test("closeTag: same tag in another case, or a near miss", () => {
+  assert.deepEqual(closeTag("fences", COUNTS), { name: "Fence", same: false });
   assert.deepEqual(closeTag("FENCE", COUNTS), { name: "Fence", same: true });
   assert.deepEqual(closeTag("Fense", COUNTS), { name: "Fence", same: false });
   assert.equal(closeTag("Interactable", COUNTS), null);
 });
 
-test("closeTag: plural forms are the same tag", () => {
-  assert.deepEqual(closeTag("Houses", { House: 1 }), { name: "House", same: true });
-  assert.deepEqual(closeTag("Glasses", { Glass: 1 }), { name: "Glass", same: true });
-  assert.deepEqual(closeTag("glass", { Glasses: 2 }), { name: "Glasses", same: true });
+test("closeTag: only a case-only difference is the same tag, as the relay matches", () => {
+  assert.deepEqual(closeTag("arms", { Arms: 1 }), { name: "Arms", same: true });
+  assert.deepEqual(closeTag("Arm", { Arms: 1 }), { name: "Arms", same: false });
+});
+
+test("closeTag: plural forms are close but not the same tag", () => {
+  assert.deepEqual(closeTag("Houses", { House: 1 }), { name: "House", same: false });
+  assert.deepEqual(closeTag("Glasses", { Glass: 1 }), { name: "Glass", same: false });
+  assert.deepEqual(closeTag("glass", { Glasses: 2 }), { name: "Glasses", same: false });
+});
+
+test("closeTag: a plural match ranks ahead of a typo with a higher count", () => {
+  assert.deepEqual(closeTag("Arm", { Arms: 1, Art: 50 }), { name: "Arms", same: false });
+});
+
+test("closeTag: the same tag ranks ahead of a plural match with a higher count", () => {
+  assert.deepEqual(closeTag("arms", { Arm: 50, Arms: 1 }), { name: "Arms", same: true });
 });
 
 test("closeTag: ties go to the higher count", () => assert.deepEqual(closeTag("bat", { Bad: 2, Bar: 9 }), { name: "Bar", same: false }));
@@ -76,6 +89,15 @@ test("includesTag ignores case", () => {
   assert.equal(includesTag(["Fence", "Decal"], "fence"), true);
   assert.equal(includesTag(["Fence"], "Fences"), false);
   assert.equal(includesTag([], "Fence"), false);
+});
+
+test("findTagLike finds a tag in any case or as a plural or singular, preferring a case-only match", () => {
+  assert.equal(findTagLike(["Fence"], "fence"), "Fence");
+  assert.equal(findTagLike(["Decal", "Fence"], "Fences"), "Fence");
+  assert.equal(findTagLike(["Fences"], "Fence"), "Fences");
+  assert.equal(findTagLike(["Fence", "Fences"], "fences"), "Fences");
+  assert.equal(findTagLike(["Fence"], "Fense"), undefined);
+  assert.equal(findTagLike([], "Fence"), undefined);
 });
 
 test("countOf reads own counts only", () => {

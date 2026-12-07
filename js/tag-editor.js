@@ -2,7 +2,7 @@
 // Tags cannot be removed here (the owner does that with tools/tags.py). Tag names are visitors' text, so they are
 // only ever put on the page as text, never as HTML.
 
-import { cleanTagName, closeTag, countOf, includesTag, MAX_TAG_LENGTH, suggestTags } from "./tags.js";
+import { cleanTagName, closeTag, countOf, findTagLike, includesTag, MAX_TAG_LENGTH, suggestTags } from "./tags.js";
 
 const SUGGESTIONS = 8;
 const INVALID_NAME = "Not a valid tag name: use 1 to 30 letters, digits, spaces, hyphens or apostrophes.";
@@ -27,9 +27,11 @@ export function countAdded(counts, before, after) {
   return result;
 }
 
-/** Suggestions for what was typed, leaving out the tags the mesh already has. */
+/** Suggestions for what was typed, leaving out the tags the mesh already has, in any case or as a plural or singular. */
 export function editorSuggestions(input, counts, tags, limit = SUGGESTIONS) {
-  return suggestTags(input, counts, limit + tags.length).filter((name) => !includesTag(tags, name)).slice(0, limit);
+  const own = (name) => findTagLike(tags, name) !== undefined;
+  // each own tag usually hides at most 3 names (itself, a plural, a singular): ask for enough to fill the list
+  return suggestTags(input, counts, limit + 3 * tags.length).filter((name) => !own(name)).slice(0, limit);
 }
 
 /** What typing `input` and pressing Enter means: empty, invalid, have (nothing to do), ask ("Did you mean"), or add `name`. */
@@ -37,10 +39,11 @@ export function tagChoice(input, counts, tags) {
   if (typeof input !== "string" || !input.trim()) return { kind: "empty" };
   const name = cleanTagName(input);
   if (name === null) return { kind: "invalid" };
+  // a tag the mesh has in any case, or a plural or singular of it ("Fences" for "Fence"), is already there
+  const own = findTagLike(tags, name);
+  if (own !== undefined) return { kind: "have", name: own };
   const close = closeTag(name, counts);
   const stored = close?.same ? close.name : name;
-  const own = tags.find((tag) => includesTag([name, stored], tag));
-  if (own) return { kind: "have", name: own };
   if (close && !close.same) return { kind: "ask", name: close.name, typed: name };
   return { kind: "add", name: stored };
 }
@@ -139,21 +142,27 @@ export function tagEditor({ tags, counts, onAdd }) {
     prompt.hidden = false;
   }
 
-  /** Empties the box and says the mesh already has the tag, in the mesh's spelling. */
+  /** Shows `text` on the message line (empty clears it): red for an error, muted for a note. */
+  function showMessage(text, note = false) {
+    error.textContent = text;
+    error.classList.toggle("tag-note", note);
+  }
+
+  /** Empties the box and says the mesh already has the tag, in the mesh's spelling (a note, not an error). */
   function showHave(name) {
     input.value = "";
     closeList();
     hidePrompt();
-    error.textContent = alreadyTagged(tags.find((tag) => includesTag([name], tag)) ?? name);
+    showMessage(alreadyTagged(findTagLike(tags, name) ?? name), true);
   }
 
   async function add(name) {
     if (sending) return;
-    if (includesTag(tags, name)) return showHave(name);
+    if (findTagLike(tags, name) !== undefined) return showHave(name); // a clicked suggestion or "Use"/"Create" too
     sending = true;
     closeList();
     hidePrompt();
-    error.textContent = "";
+    showMessage("");
     input.disabled = true;
     try {
       const now = await onAdd(name);
@@ -162,7 +171,7 @@ export function tagEditor({ tags, counts, onAdd }) {
       renderLabels();
       input.value = "";
     } catch (failure) {
-      error.textContent = failure.message;
+      showMessage(failure.message);
     } finally {
       sending = false;
       input.disabled = false;
@@ -174,7 +183,7 @@ export function tagEditor({ tags, counts, onAdd }) {
     const choice = tagChoice(input.value, counts, tags);
     if (choice.kind === "empty") return;
     closeList();
-    if (choice.kind === "invalid") error.textContent = INVALID_NAME;
+    if (choice.kind === "invalid") showMessage(INVALID_NAME);
     else if (choice.kind === "have") showHave(choice.name);
     else if (choice.kind === "ask") showPrompt(choice.name, choice.typed);
     else add(choice.name);
@@ -182,7 +191,7 @@ export function tagEditor({ tags, counts, onAdd }) {
 
   input.addEventListener("input", () => {
     hidePrompt();
-    error.textContent = "";
+    showMessage("");
     openList();
   });
   input.addEventListener("click", () => {

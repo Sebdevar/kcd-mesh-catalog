@@ -20,6 +20,12 @@ test("suggestions leave out the mesh's own tags", () => {
   assert.deepEqual(editorSuggestions("fen", COUNTS, []), ["Fence"]);
 });
 
+test("suggestions leave out plurals and singulars of the mesh's own tags", () => {
+  assert.deepEqual(editorSuggestions("fen", { Fence: 3 }, ["Fences"]), []);
+  assert.deepEqual(editorSuggestions("fen", { Fences: 3 }, ["Fence"]), []);
+  assert.deepEqual(editorSuggestions("", { Fence: 3, Decal: 1 }, ["Fences"]), ["Decal"]);
+});
+
 test("suggestions stay at the limit when own tags are left out", () => {
   const counts = { A1: 5, A2: 4, A3: 3 };
   assert.deepEqual(editorSuggestions("", counts, ["A1"], 2), ["A2", "A3"]);
@@ -31,14 +37,23 @@ test("tagChoice: empty and invalid input", () => {
   assert.deepEqual(tagChoice("a".repeat(31), COUNTS, []), { kind: "invalid" });
 });
 
-test("tagChoice: an existing tag is used silently, in its stored spelling", () => {
+test("tagChoice: an existing tag in another case is used silently, in its stored spelling", () => {
   assert.deepEqual(tagChoice("  fence  ", COUNTS, []), { kind: "add", name: "Fence" });
-  assert.deepEqual(tagChoice("Fences", COUNTS, []), { kind: "add", name: "Fence" });
+});
+
+test("tagChoice: a plural of an existing tag asks first, like a near miss", () => {
+  assert.deepEqual(tagChoice("Fences", COUNTS, []), { kind: "ask", name: "Fence", typed: "Fences" });
+  assert.deepEqual(tagChoice("Arm", { Arms: 4 }, []), { kind: "ask", name: "Arms", typed: "Arm" });
 });
 
 test("tagChoice: a tag the mesh already has changes nothing", () => {
   assert.deepEqual(tagChoice("fence", COUNTS, ["Fence"]), { kind: "have", name: "Fence" });
+  assert.deepEqual(tagChoice("FENCE", COUNTS, ["Fence"]), { kind: "have", name: "Fence" });
+});
+
+test("tagChoice: a plural or singular of a tag the mesh has counts as already tagged", () => {
   assert.deepEqual(tagChoice("Fences", COUNTS, ["Fence"]), { kind: "have", name: "Fence" });
+  assert.deepEqual(tagChoice("Fence", COUNTS, ["Fences"]), { kind: "have", name: "Fences" });
 });
 
 test("tagChoice: a near miss asks first", () => {

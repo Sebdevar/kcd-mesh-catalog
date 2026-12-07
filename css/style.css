@@ -136,6 +136,7 @@ dialog::backdrop { background: rgb(0 0 0 / 0.7); }
 .tag-prompt button:hover { border-color: var(--gold-dim); }
 .tag-error { color: #e2775a; font-size: 13px; margin: 6px 0 0; }
 .tag-error:empty { display: none; }
+.tag-error.tag-note { color: var(--dim); } /* "Already tagged ...": not an error */
 .hint { color: var(--dim); font-size: 13px; }
 .note { border-left: 3px solid var(--gold-dim); padding-left: 10px; }
 .note:empty { display: none; }

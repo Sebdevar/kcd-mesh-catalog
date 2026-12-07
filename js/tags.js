@@ -33,6 +33,13 @@ export function tagKeys(name) {
   return keys;
 }
 
+/** The tag in `list` that `name` already stands for: one differing only in case first, else a plural or singular form
+ * of it (sharing a tagKeys key, "Fences" for "Fence"); undefined when none. */
+export function findTagLike(list, name) {
+  const keys = tagKeys(name);
+  return list.find((tag) => tag.toLowerCase() === keys[0]) ?? list.find((tag) => tagKeys(tag).some((key) => keys.includes(key)));
+}
+
 /** Levenshtein distance between two strings. */
 export function editDistance(a, b) {
   let previous = Array.from({ length: b.length + 1 }, (_, j) => j);
@@ -93,11 +100,14 @@ export function suggestTags(input, counts, limit = 8) {
   return ranked.slice(0, limit).map((entry) => entry.name);
 }
 
-/** The existing tag sharing a key (same: true, use silently) or the nearest typo (same: false), else null. */
+/** The existing tag differing only in case (same: true, use silently, as the relay matches), else the nearest plural
+ * form or typo (same: false, ask first; plural forms rank ahead of typos), else null. */
 export function closeTag(input, counts) {
   const text = typeof input === "string" ? input.trim() : "";
   if (!text) return null;
   const inputKeys = tagKeys(text);
+  const exact = Object.keys(counts).find((name) => name.toLowerCase() === inputKeys[0]);
+  if (exact !== undefined) return { name: exact, same: true };
   const limit = typoLimit(inputKeys[0]);
   let best = null;
   for (const name of Object.keys(counts)) {
@@ -110,5 +120,5 @@ export function closeTag(input, counts) {
       best = { name, distance };
     }
   }
-  return best && { name: best.name, same: best.distance === 0 };
+  return best && { name: best.name, same: false };
 }
