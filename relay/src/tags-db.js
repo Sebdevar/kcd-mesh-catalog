@@ -1,5 +1,5 @@
 // The shared tag store on D1: reading tags, adding a tag to a mesh, and the admin edits.
-// Names compare case-insensitively (the schema's NOCASE); the first spelling used is the stored one.
+// Tags are matched by key (the name lowercased in JS, so any alphabet works); the first spelling used is displayed.
 import { cleanTagName } from "../../js/tags.js";
 
 /** The cleaned name, or an Error when it is not a valid tag name. */
@@ -9,42 +9,53 @@ function validName(raw) {
   return name;
 }
 
-/** The stored spelling of a tag, or null when there is no such tag. */
+/** The matching key of a valid tag name. */
+function keyOf(name) {
+  return name.toLowerCase();
+}
+
+/** The stored spelling of a tag, or null when there is no such tag (or the name is not valid). */
 export async function existingTag(db, name) {
-  const row = await db.prepare("SELECT name FROM tags WHERE name = ?").bind(name).first();
+  const clean = cleanTagName(name);
+  if (clean === null) return null;
+  const row = await db.prepare("SELECT name FROM tags WHERE key = ?").bind(keyOf(clean)).first();
   return row ? row.name : null;
 }
 
-/** The stored spelling of a tag that must exist; throws otherwise. */
-async function requireTag(db, raw) {
-  const stored = await existingTag(db, validName(raw));
-  if (stored === null) throw new Error(`No such tag: ${raw}`);
-  return stored;
+/** The key of a tag that must exist; throws otherwise. */
+async function requireKey(db, raw) {
+  const key = keyOf(validName(raw));
+  const row = await db.prepare("SELECT key FROM tags WHERE key = ?").bind(key).first();
+  if (row === null) throw new Error(`No such tag: ${raw}`);
+  return key;
 }
 
 /** All tags with their mesh counts (0 when unused), and each mesh's sorted tag list. */
 export async function readTags(db) {
-  const counts = await db.prepare(
-    "SELECT tags.name AS name, COUNT(mesh_tags.mesh) AS n FROM tags LEFT JOIN mesh_tags ON mesh_tags.tag = tags.name GROUP BY tags.name",
-  ).all();
-  const pairs = await db.prepare("SELECT mesh, tag FROM mesh_tags ORDER BY tag COLLATE NOCASE, tag").all();
+  const [counts, pairs] = await db.batch([
+    db.prepare("SELECT tags.name AS name, COUNT(mesh_tags.mesh) AS n FROM tags LEFT JOIN mesh_tags ON mesh_tags.tag_key = tags.key GROUP BY tags.key"),
+    db.prepare("SELECT mesh_tags.mesh AS mesh, tags.name AS name FROM mesh_tags JOIN tags ON tags.key = mesh_tags.tag_key ORDER BY tags.key"),
+  ]);
   const tags = {};
   for (const { name, n } of counts.results) tags[name] = n;
   const meshes = {};
-  for (const { mesh, tag } of pairs.results) (meshes[mesh] ??= []).push(tag);
+  for (const { mesh, name } of pairs.results) (meshes[mesh] ??= []).push(name);
   return { tags, meshes };
 }
 
 /** Adds a tag to a mesh, creating the tag if new. Returns the mesh's tags and whether the tag/pair was new. */
 export async function addMeshTag(db, mesh, rawName, now) {
   const name = validName(rawName);
+  const key = keyOf(name);
   const [createdTag, addedPair] = await db.batch([
-    db.prepare("INSERT OR IGNORE INTO tags (name, created_at) VALUES (?, ?)").bind(name, now),
-    db.prepare("INSERT OR IGNORE INTO mesh_tags (mesh, tag, added_at) SELECT ?, name, ? FROM tags WHERE name = ?").bind(mesh, now, name),
+    db.prepare("INSERT OR IGNORE INTO tags (key, name, created_at) VALUES (?, ?, ?)").bind(key, name, now),
+    db.prepare("INSERT OR IGNORE INTO mesh_tags (mesh, tag_key, added_at) VALUES (?, ?, ?)").bind(mesh, key, now),
   ]);
-  const rows = await db.prepare("SELECT tag FROM mesh_tags WHERE mesh = ? ORDER BY tag COLLATE NOCASE, tag").bind(mesh).all();
+  const rows = await db.prepare(
+    "SELECT tags.name AS name FROM mesh_tags JOIN tags ON tags.key = mesh_tags.tag_key WHERE mesh_tags.mesh = ? ORDER BY tags.key",
+  ).bind(mesh).all();
   return {
-    tags: rows.results.map((row) => row.tag),
+    tags: rows.results.map((row) => row.name),
     created: createdTag.meta.changes > 0,
     added: addedPair.meta.changes > 0,
   };
@@ -52,65 +63,72 @@ export async function addMeshTag(db, mesh, rawName, now) {
 
 /** Removes one tag from one mesh (the tag itself stays). True when the mesh had it. */
 export async function removeMeshTag(db, mesh, rawName) {
-  const result = await db.prepare("DELETE FROM mesh_tags WHERE mesh = ? AND tag = ?").bind(mesh, validName(rawName)).run();
+  const result = await db.prepare("DELETE FROM mesh_tags WHERE mesh = ? AND tag_key = ?").bind(mesh, keyOf(validName(rawName))).run();
   return result.meta.changes > 0;
 }
 
 /** Number of meshes carrying a tag. */
-async function meshCount(db, stored) {
-  const row = await db.prepare("SELECT COUNT(*) AS n FROM mesh_tags WHERE tag = ?").bind(stored).first();
+async function meshCount(db, key) {
+  const row = await db.prepare("SELECT COUNT(*) AS n FROM mesh_tags WHERE tag_key = ?").bind(key).first();
   return row.n;
 }
 
 /** Deletes a tag and removes it from every mesh. Returns how many meshes had it. */
 export async function deleteTag(db, rawName) {
-  const stored = await requireTag(db, rawName);
-  const affected = await meshCount(db, stored);
+  const key = await requireKey(db, rawName);
+  const affected = await meshCount(db, key);
   await db.batch([
-    db.prepare("DELETE FROM mesh_tags WHERE tag = ?").bind(stored),
-    db.prepare("DELETE FROM tags WHERE name = ?").bind(stored),
+    db.prepare("DELETE FROM mesh_tags WHERE tag_key = ?").bind(key),
+    db.prepare("DELETE FROM tags WHERE key = ?").bind(key),
   ]);
   return affected;
 }
 
 /** Moves every mesh of tag `from` onto tag `into`, then deletes `from`. Returns how many meshes had `from`. */
 export async function mergeTags(db, from, into) {
-  const source = await requireTag(db, from);
-  const target = await requireTag(db, into);
-  if (source.toLowerCase() === target.toLowerCase()) throw new Error("Cannot merge a tag into itself");
+  const source = await requireKey(db, from);
+  const target = await requireKey(db, into);
+  if (source === target) throw new Error("Cannot merge a tag into itself");
   const affected = await meshCount(db, source);
   await db.batch([
-    db.prepare("INSERT OR IGNORE INTO mesh_tags (mesh, tag, added_at) SELECT mesh, ?, added_at FROM mesh_tags WHERE tag = ?").bind(target, source),
-    db.prepare("DELETE FROM mesh_tags WHERE tag = ?").bind(source),
-    db.prepare("DELETE FROM tags WHERE name = ?").bind(source),
+    db.prepare("INSERT OR IGNORE INTO mesh_tags (mesh, tag_key, added_at) SELECT mesh, ?, added_at FROM mesh_tags WHERE tag_key = ?").bind(target, source),
+    db.prepare("DELETE FROM mesh_tags WHERE tag_key = ?").bind(source),
+    db.prepare("DELETE FROM tags WHERE key = ?").bind(source),
   ]);
   return affected;
 }
 
 /** Renames a tag (or only changes its capitals). Throws when the new name is another existing tag. */
 export async function renameTag(db, rawName, rawNewName) {
-  const stored = await requireTag(db, rawName);
+  const key = await requireKey(db, rawName);
   const newName = validName(rawNewName);
-  const clash = await existingTag(db, newName);
-  if (clash !== null && clash !== stored) throw new Error(`Tag already exists: ${clash}`);
+  const newKey = keyOf(newName);
+  if (newKey !== key && (await existingTag(db, newName)) !== null) throw new Error(`Tag already exists: ${newName}`);
   await db.batch([
     db.prepare("PRAGMA defer_foreign_keys = ON"),
-    db.prepare("UPDATE tags SET name = ? WHERE name = ?").bind(newName, stored),
-    db.prepare("UPDATE mesh_tags SET tag = ? WHERE tag = ?").bind(newName, stored),
+    db.prepare("UPDATE tags SET key = ?, name = ? WHERE key = ?").bind(newKey, newName, key),
+    db.prepare("UPDATE mesh_tags SET tag_key = ? WHERE tag_key = ?").bind(newKey, key),
   ]);
 }
 
-/** Replaces the whole store with `byMesh` ({mesh: [tag names]}). */
+/** Replaces the whole store with `byMesh` ({mesh: [tag names]}), in a fixed number of statements however large it is. */
 export async function replaceAll(db, byMesh, now) {
-  const statements = [db.prepare("DELETE FROM mesh_tags"), db.prepare("DELETE FROM tags")];
-  for (const [mesh, names] of Object.entries(byMesh)) {
-    for (const raw of names) {
+  const names = new Map(); // key -> first spelling seen
+  const pairs = new Map(); // "mesh\n key" -> pair, so repeats collapse
+  for (const [mesh, list] of Object.entries(byMesh)) {
+    for (const raw of list) {
       const name = validName(raw);
-      statements.push(
-        db.prepare("INSERT OR IGNORE INTO tags (name, created_at) VALUES (?, ?)").bind(name, now),
-        db.prepare("INSERT OR IGNORE INTO mesh_tags (mesh, tag, added_at) SELECT ?, name, ? FROM tags WHERE name = ?").bind(mesh, now, name),
-      );
+      const key = keyOf(name);
+      if (!names.has(key)) names.set(key, name);
+      pairs.set(`${mesh}\n${key}`, { mesh, key });
     }
   }
-  await db.batch(statements);
+  const tagRows = JSON.stringify([...names].map(([key, name]) => ({ key, name })));
+  const pairRows = JSON.stringify([...pairs.values()]);
+  await db.batch([
+    db.prepare("DELETE FROM mesh_tags"),
+    db.prepare("DELETE FROM tags"),
+    db.prepare("INSERT INTO tags (key, name, created_at) SELECT json_extract(value, '$.key'), json_extract(value, '$.name'), ? FROM json_each(?)").bind(now, tagRows),
+    db.prepare("INSERT INTO mesh_tags (mesh, tag_key, added_at) SELECT json_extract(value, '$.mesh'), json_extract(value, '$.key'), ? FROM json_each(?)").bind(now, pairRows),
+  ]);
 }

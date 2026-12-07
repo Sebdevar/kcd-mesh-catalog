@@ -97,3 +97,40 @@ test("replaceAll merges tags that differ only in capitals", async () => {
   await replaceAll(db, { [M]: ["Decal", "decal"], [M2]: ["DECAL"] }, 5);
   assert.deepEqual(await readTags(db), { tags: { Decal: 2 }, meshes: { [M]: ["Decal"], [M2]: ["Decal"] } });
 });
+
+test("tags are matched across non-ASCII capitals", async () => {
+  const db = fakeD1();
+  await addMeshTag(db, M, "Řetěz", 1);
+  assert.deepEqual(await addMeshTag(db, M2, "řetěz", 2), { tags: ["Řetěz"], created: false, added: true });
+  assert.equal(await existingTag(db, "ŘETĚZ"), "Řetěz");
+  assert.deepEqual((await readTags(db)).tags, { Řetěz: 2 });
+});
+
+test("mergeTags and renameTag work across non-ASCII capitals", async () => {
+  const db = fakeD1();
+  await addMeshTag(db, M, "Řetězy", 1);
+  await addMeshTag(db, M2, "Řetěz", 1);
+  assert.equal(await mergeTags(db, "řetězy", "ŘETĚZ"), 1);
+  assert.deepEqual((await readTags(db)).meshes, { [M]: ["Řetěz"], [M2]: ["Řetěz"] });
+  await assert.rejects(mergeTags(db, "Řetěz", "řetěz"), Error);
+  await renameTag(db, "řetěz", "řetěz");
+  assert.deepEqual((await readTags(db)).tags, { řetěz: 2 });
+});
+
+test("replaceAll uses the same number of statements for any size", async () => {
+  const sizes = [];
+  for (const count of [1, 500]) {
+    const db = fakeD1();
+    const batch = db.batch;
+    db.batch = (statements) => {
+      sizes.push(statements.length);
+      return batch(statements);
+    };
+    const byMesh = Object.fromEntries(Array.from({ length: count }, (_, i) => [`m${i}`, ["Fence", `Tag ${i}`]]));
+    await replaceAll(db, byMesh, 5);
+    db.batch = batch;
+    assert.equal(Object.keys((await readTags(db)).meshes).length, count);
+  }
+  assert.equal(sizes.length, 2);
+  assert.equal(sizes[0], sizes[1]);
+});

@@ -35,6 +35,7 @@ export function fakeD1() {
         return row ? plain(row) : null;
       },
       run: async () => run(),
+      // used by batch: runs the statement now (the public methods are async)
       execute: () => (/^\s*select/i.test(sql) ? { results: sqlite.prepare(sql).all(...values).map(plain), success: true } : run()),
     };
   }
