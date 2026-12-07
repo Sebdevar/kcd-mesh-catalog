@@ -619,5 +619,13 @@
       "img/manmade__structures__industrial__spa__unique__zelejov__sned_inn_spa_base__4.jpg"
     ],
     "v": 1796583196
+  },
+  "objects/manmade/structures/industrial/waterworks/wells/well_castle.cgf": {
+    "photos": [
+      "img/manmade__structures__industrial__waterworks__wells__well_castle.jpg",
+      "img/manmade__structures__industrial__waterworks__wells__well_castle__2.jpg",
+      "img/manmade__structures__industrial__waterworks__wells__well_castle__3.jpg"
+    ],
+    "v": 1796604333
   }
 }
