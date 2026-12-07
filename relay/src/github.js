@@ -108,11 +108,15 @@ export class GitHub {
     await this.call("PATCH", `/repos/${this.repo}/git/refs/heads/${branch}`, { body: { sha, force: true } });
   }
 
-  /** The html_url of the first open pull request from `branch`, or null. */
+  /** The {number, url} of the first open pull request from `branch`, or null. */
   async openPullForBranch(branch) {
     const owner = this.repo.split("/")[0];
     const pulls = await this.call("GET", `/repos/${this.repo}/pulls?state=open&head=${owner}:${branch}`);
-    return pulls[0]?.html_url ?? null;
+    return pulls[0] ? { number: pulls[0].number, url: pulls[0].html_url } : null;
+  }
+
+  async closePull(number) {
+    await this.call("PATCH", `/repos/${this.repo}/pulls/${number}`, { body: { state: "closed" } });
   }
 
   async openPull({ branch, title, body }) {

@@ -102,10 +102,24 @@ test("a difference commits on tags/snapshot and opens a pull request", async () 
 
 test("with a pull request already open the branch is moved and no second pull request is opened", async () => {
   const db = await dbWith([A, "Fence"]);
-  const { calls, github } = fakeGitHub({ [PULLS_ROUTE]: [{ html_url: "https://github.com/owner/catalog/pull/11" }] });
+  const { calls, github } = fakeGitHub({ [PULLS_ROUTE]: [{ number: 11, html_url: "https://github.com/owner/catalog/pull/11" }] });
   assert.equal(await runSnapshot({ db, github, now: NOW }), "updated");
   assert.deepEqual(calls.find((c) => c.route.startsWith("PATCH ")).body, { sha: "new-commit", force: true });
+  assert.deepEqual(calls.find((c) => c.route === `POST /repos/${REPO}/git/commits`).body.parents, ["main-sha"]);
   assert.ok(!calls.some((c) => c.route === `POST /repos/${REPO}/pulls` || c.route === `POST /repos/${REPO}/git/refs`));
+});
+
+test("when the tags match main again, a still-open snapshot pull request is closed and its branch deleted", async () => {
+  const db = await dbWith([A, "Fence"]);
+  const { calls, github } = fakeGitHub({
+    [TAGS_ROUTE]: JSON.stringify({ [A]: ["Fence"] }),
+    [PULLS_ROUTE]: [{ number: 11, html_url: "https://github.com/owner/catalog/pull/11" }],
+    [`PATCH /repos/${REPO}/pulls/11`]: { number: 11 },
+  });
+  assert.equal(await runSnapshot({ db, github, now: NOW }), "closed");
+  assert.deepEqual(calls.find((c) => c.route === `PATCH /repos/${REPO}/pulls/11`).body, { state: "closed" });
+  assert.ok(calls.some((c) => c.route === `DELETE /repos/${REPO}/git/refs/heads/tags/snapshot`));
+  assert.ok(!calls.some((c) => c.route === `POST /repos/${REPO}/git/commits` || c.route === `POST /repos/${REPO}/pulls`));
 });
 
 test("a leftover branch without an open pull request is deleted and recreated", async () => {
@@ -135,4 +149,28 @@ test("scheduled runs the snapshot and forgets old counts, and logs a failure ins
     globalThis.fetch = realFetch;
   }
   assert.ok(logged.length >= 1);
+});
+
+test("scheduled deletes old daily counts and logs nothing when all goes well", async () => {
+  const db = fakeD1();
+  await db.prepare("INSERT INTO tag_counts (key, n) VALUES (?, 1), (?, 1)").bind("add:all:2020-01-01", `add:all:${new Date().toISOString().slice(0, 10)}`).run();
+  const waits = [];
+  const env = { TAGS_DB: db, APP_ID: "1", APP_PRIVATE_KEY: KEY, INSTALLATION_ID: "7", REPO };
+  const { calls, github } = fakeGitHub({ [TAGS_ROUTE]: "{}" });
+  const realError = console.error;
+  const realFetch = globalThis.fetch;
+  const logged = [];
+  console.error = (...args) => logged.push(args);
+  globalThis.fetch = (url, init) => github.fetch(url, init);
+  try {
+    await worker.scheduled({}, env, { waitUntil: (promise) => waits.push(promise) });
+    await Promise.all(waits);
+  } finally {
+    console.error = realError;
+    globalThis.fetch = realFetch;
+  }
+  assert.deepEqual(logged, []);
+  assert.ok(calls.length > 0);
+  const left = await db.prepare("SELECT key FROM tag_counts").all();
+  assert.deepEqual(left.results.map((row) => row.key), [`add:all:${new Date().toISOString().slice(0, 10)}`]);
 });

@@ -39,14 +39,21 @@ export async function runSnapshot({ db, github, now = new Date() }) {
   const snapshot = snapshotOf((await readTags(db)).meshes, known);
   const current = await tagsOnMain(github, main.sha);
   const text = snapshotText(snapshot);
-  if (text === snapshotText(snapshotOf(current, new Set(Object.keys(current))))) return "unchanged";
+  const open = await github.openPullForBranch(SNAPSHOT_BRANCH);
+  if (text === snapshotText(snapshotOf(current, new Set(Object.keys(current))))) {
+    if (!open) return "unchanged";
+    // an earlier copy that never merged would bring back stale tags
+    await github.closePull(open.number);
+    await github.deleteBranchIfPresent(SNAPSHOT_BRANCH);
+    return "closed";
+  }
 
   const commit = await github.commitFiles({
     parent: main,
     files: [{ path: TAGS_PATH, text }],
     message: `Tags snapshot ${day}`,
   });
-  if (await github.openPullForBranch(SNAPSHOT_BRANCH)) {
+  if (open) {
     await github.moveBranch(SNAPSHOT_BRANCH, commit);
     return "updated";
   }
