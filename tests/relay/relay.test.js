@@ -57,7 +57,7 @@ function uploadRequest({ passcode = "letmein", mesh = MESH, photos = [JPEG, JPEG
   return new Request("https://relay.example/upload", { method: "POST", body: form, headers: { "CF-Connecting-IP": ip } });
 }
 
-const send = (github, kv, options) => upload(uploadRequest(options), { github, kv, passcode: "letmein", now: () => NOW });
+const send = (github, kv, options) => upload(uploadRequest(options), { github, kv, passcode: "letmein", bypassPasscode: "owner-key", now: () => NOW });
 
 test("an upload becomes one commit on a new upload branch and a pull request", async () => {
   const { calls, github } = fakeGitHub();
@@ -93,6 +93,20 @@ test("a wrong passcode is refused before GitHub is asked, and 10 lock the addres
   for (let i = 0; i < 10; i++) await assert.rejects(send(github, kv, { passcode: "guess" }), { status: 403 });
   await assert.rejects(send(github, kv), { status: 429 });
   assert.equal(calls.length, 0);
+});
+
+test("the bypass passcode is accepted and skips the daily limits", async () => {
+  const kv = fakeKv();
+  for (let i = 0; i < 25; i++) await send(fakeGitHub().github, kv);
+  await assert.rejects(send(fakeGitHub().github, kv), { status: 429, message: /bypass passcode/ });
+  const answer = await send(fakeGitHub().github, kv, { passcode: "owner-key" });
+  assert.deepEqual(answer, { pr: "https://github.com/owner/catalog/pull/9" });
+  assert.equal(kv.values.get("ip:1.2.3.4:2026-12-06"), "25", "a bypass upload is not counted");
+});
+
+test("without a bypass passcode set, an empty passcode is still refused", async () => {
+  const { github } = fakeGitHub();
+  await assert.rejects(upload(uploadRequest({ passcode: "" }), { github, kv: fakeKv(), passcode: "letmein", now: () => NOW }), { status: 403 });
 });
 
 test("a mesh with photos or an upload waiting is refused and nothing is created", async () => {

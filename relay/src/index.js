@@ -29,7 +29,7 @@ export default {
     try {
       if (request.method === "GET" && pathname === "/pending") return json(200, await pending(github), cors);
       if (request.method === "POST" && pathname === "/upload") {
-        return json(201, await upload(request, { github, kv: env.LIMITS, passcode: env.UPLOAD_PASSCODE }), cors);
+        return json(201, await upload(request, { github, kv: env.LIMITS, passcode: env.UPLOAD_PASSCODE, bypassPasscode: env.BYPASS_PASSCODE }), cors);
       }
       return json(404, { error: "Not found." }, cors);
     } catch (error) {
