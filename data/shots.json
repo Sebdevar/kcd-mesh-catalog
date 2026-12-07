@@ -681,5 +681,13 @@
       "img/manmade__structures__industrial__waterworks__wells__well_monastery__3.jpg"
     ],
     "v": 1796606284
+  },
+  "objects/manmade/structures/industrial/waterworks/wells/well_monastery_ambit.cgf": {
+    "photos": [
+      "img/manmade__structures__industrial__waterworks__wells__well_monastery_ambit.jpg",
+      "img/manmade__structures__industrial__waterworks__wells__well_monastery_ambit__2.jpg",
+      "img/manmade__structures__industrial__waterworks__wells__well_monastery_ambit__3.jpg"
+    ],
+    "v": 1796606908
   }
 }
