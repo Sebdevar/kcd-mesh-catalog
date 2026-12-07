@@ -7,13 +7,12 @@ Reads only the file lists inside the .pak archives (they are zip files): every m
 *Objects*.pak, plus the animated doors (.cdf) in *Characters*.pak, which the editor places like meshes.
 Skips level-of-detail copies, shadow proxies and designer helper folders.
 """
-import json
 import re
 import sys
 import zipfile
 from pathlib import Path
 
-from catalogue_files import MESHES_FILE, TAGS_FILE, read_json, write_json
+from catalogue_files import MESHES_FILE, TAGS_FILE, read_json, write_json, write_tags
 
 DOORS_FOLDER = "objects/characters/assets/doors/"
 
@@ -91,6 +90,18 @@ def pruned_tags(tags, paths):
     return {path: names for path, names in tags.items() if path in paths}
 
 
+def prune_tags_file(paths):
+    """Drop tags of meshes no longer in `paths` from data/tags.json, rewriting it only when something was dropped."""
+    tags = read_json(TAGS_FILE, {})
+    if not isinstance(tags, dict):
+        print(f"warning: {TAGS_FILE} is not an object, left alone")
+        return
+    kept = pruned_tags(tags, paths)
+    if kept != tags:
+        write_tags(TAGS_FILE, kept)
+        print(f"{len(tags) - len(kept)} meshes no longer in the game dropped from {TAGS_FILE}")
+
+
 def main(data_dir):
     meshes = {path for path in files_in_archives(data_dir, "*Objects*.pak") if path.endswith(".cgf")}
     doors = {path for path in files_in_archives(data_dir, "*Characters*.pak")
@@ -100,13 +111,7 @@ def main(data_dir):
 
     write_json(MESHES_FILE, entries, compact=True)
     print(f"{len(entries)} meshes -> {MESHES_FILE}")
-
-    tags = read_json(TAGS_FILE, {})
-    kept = pruned_tags(tags, {entry["path"] for entry in entries})
-    if kept != tags:
-        # Same format as the relay's nightly copy (sorted keys, 2-space indent, trailing newline), so it makes no diff.
-        TAGS_FILE.write_text(json.dumps(kept, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"{len(tags) - len(kept)} meshes no longer in the game dropped from {TAGS_FILE}")
+    prune_tags_file({entry["path"] for entry in entries})
 
 
 if __name__ == "__main__":

@@ -27,13 +27,19 @@ def mesh_paths():
 
 def tag_name_problem(name):
     """Why a stored tag name is not already clean by the rules of cleanTagName in js/tags.js, or None when it is."""
-    if not 1 <= len(name) <= 30:
+    if not 1 <= len(name.encode("utf-16-le")) // 2 <= 30:  # UTF-16 units, as JavaScript counts
         return f"tag {name!r} must be 1 to 30 characters"
     if not all(c.isalnum() or c in " '-" for c in name):
         return f"tag {name!r} may only have letters, digits, spaces, hyphens and apostrophes"
     if name != " ".join(name.split()):
         return f"tag {name!r} has leading, trailing or repeated spaces"
     return None
+
+
+def write_tags(path, tags):
+    """Write tags in the relay's format: sorted keys, 2-space indent, UTF-8, LF newlines even on Windows, trailing newline."""
+    text = json.dumps(tags, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    path.write_bytes(text.encode("utf-8"))
 
 
 def image_name(mesh_path, position):

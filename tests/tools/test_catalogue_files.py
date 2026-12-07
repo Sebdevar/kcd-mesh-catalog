@@ -1,7 +1,9 @@
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
-from catalogue_files import ROOT, image_name, tag_name_problem
+from catalogue_files import ROOT, image_name, tag_name_problem, write_tags
 
 MESH = "objects/manmade/barrels/barrel_a.cgf"
 
@@ -34,6 +36,22 @@ class TagNameProblemTest(unittest.TestCase):
 
     def test_longest_name(self):
         self.assertIsNone(tag_name_problem("x" * 30))
+
+    def test_length_counts_utf16_units_like_javascript(self):
+        self.assertIsNone(tag_name_problem("\U0001D400" * 15))
+        self.assertIsInstance(tag_name_problem("\U0001D400" * 16), str)
+
+
+class WriteTagsTest(unittest.TestCase):
+    def test_bytes_match_the_relay_format_with_lf_newlines(self):
+        tags = {"objects/b.cgf": ["Z", "a"], "objects/a.cgf": ["K\u0159\u00ed\u017e"]}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "tags.json"
+            write_tags(path, tags)
+            data = path.read_bytes()
+        expected = json.dumps(tags, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+        self.assertEqual(data, expected.encode("utf-8"))
+        self.assertNotIn(b"\r", data)
 
 
 if __name__ == "__main__":

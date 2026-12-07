@@ -1,6 +1,11 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
-from build_catalog import DOORS_FOLDER, catalogue_entry, group_of, is_wanted, pruned_tags
+import build_catalog
+from build_catalog import DOORS_FOLDER, catalogue_entry, group_of, is_wanted, prune_tags_file, pruned_tags
 
 
 class IsWantedTest(unittest.TestCase):
@@ -43,6 +48,28 @@ class PrunedTagsTest(unittest.TestCase):
         tags = {"objects/gone.cgf": ["Decal"]}
         pruned_tags(tags, set())
         self.assertEqual(tags, {"objects/gone.cgf": ["Decal"]})
+
+
+class PruneTagsFileTest(unittest.TestCase):
+    def prune(self, text, paths):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "tags.json"
+            path.write_bytes(text.encode("utf-8"))
+            with mock.patch.object(build_catalog, "TAGS_FILE", path), mock.patch("builtins.print") as self.printed:
+                prune_tags_file(paths)
+            return path.read_bytes().decode("utf-8")
+
+    def test_rewrites_in_relay_format_when_pruned(self):
+        out = self.prune('{"objects/a.cgf": ["K\u0159"], "objects/gone.cgf": ["Decal"]}', {"objects/a.cgf"})
+        self.assertEqual(out, '{\n  "objects/a.cgf": [\n    "K\u0159"\n  ]\n}\n')
+
+    def test_leaves_an_unchanged_file_alone(self):
+        text = '{"objects/a.cgf":["Fence"]}'
+        self.assertEqual(self.prune(text, {"objects/a.cgf"}), text)
+
+    def test_leaves_a_malformed_file_alone_with_a_warning(self):
+        self.assertEqual(self.prune('["Decal"]', set()), '["Decal"]')
+        self.assertIn("not an object", self.printed.call_args[0][0])
 
 
 if __name__ == "__main__":
