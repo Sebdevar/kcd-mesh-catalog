@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MESHES_FILE = ROOT / "data" / "meshes.json"
 SHOTS_FILE = ROOT / "data" / "shots.json"
+TAGS_FILE = ROOT / "data" / "tags.json"
 IMAGES_FOLDER = ROOT / "img"
 
 
@@ -22,6 +23,17 @@ def write_json(path, data, compact=False):
 def mesh_paths():
     """The path of every mesh in data/meshes.json."""
     return {mesh["path"] for mesh in read_json(MESHES_FILE, [])}
+
+
+def tag_name_problem(name):
+    """Why a stored tag name is not already clean by the rules of cleanTagName in js/tags.js, or None when it is."""
+    if not 1 <= len(name) <= 30:
+        return f"tag {name!r} must be 1 to 30 characters"
+    if not all(c.isalnum() or c in " '-" for c in name):
+        return f"tag {name!r} may only have letters, digits, spaces, hyphens and apostrophes"
+    if name != " ".join(name.split()):
+        return f"tag {name!r} has leading, trailing or repeated spaces"
+    return None
 
 
 def image_name(mesh_path, position):

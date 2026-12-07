@@ -1,6 +1,6 @@
 import unittest
 
-from build_catalog import DOORS_FOLDER, catalogue_entry, group_of, is_wanted
+from build_catalog import DOORS_FOLDER, catalogue_entry, group_of, is_wanted, pruned_tags
 
 
 class IsWantedTest(unittest.TestCase):
@@ -32,6 +32,17 @@ class CatalogueEntryTest(unittest.TestCase):
             "folder": "characters/assets/doors",
             "group": "Doors",
         })
+
+
+class PrunedTagsTest(unittest.TestCase):
+    def test_drops_meshes_the_game_no_longer_has(self):
+        tags = {"objects/a.cgf": ["Fence"], "objects/gone.cgf": ["Decal"]}
+        self.assertEqual(pruned_tags(tags, {"objects/a.cgf"}), {"objects/a.cgf": ["Fence"]})
+
+    def test_leaves_the_input_alone(self):
+        tags = {"objects/gone.cgf": ["Decal"]}
+        pruned_tags(tags, set())
+        self.assertEqual(tags, {"objects/gone.cgf": ["Decal"]})
 
 
 if __name__ == "__main__":
