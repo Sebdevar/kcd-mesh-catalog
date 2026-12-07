@@ -1,0 +1,51 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { cardTags, tagFilterEntries, visibleTagNames } from "../../js/view.js";
+
+test("cards show up to three tags, then how many more", () => {
+  assert.deepEqual(cardTags([]), { shown: [], more: "" });
+  assert.deepEqual(cardTags(["A", "B", "C"]), { shown: ["A", "B", "C"], more: "" });
+  assert.deepEqual(cardTags(["A", "B", "C", "D", "E"]), { shown: ["A", "B", "C"], more: "+2" });
+});
+
+const names = (entries) => entries.map((entry) => entry.name);
+
+test("tag filters: most-used first, then by name", () => {
+  assert.deepEqual(names(tagFilterEntries({ Decal: 2, Fence: 5, Bench: 2 }, [])), ["Fence", "Bench", "Decal"]);
+  assert.deepEqual(tagFilterEntries({}, []), []);
+});
+
+test("tag filters: a selected tag nobody uses stays, so it can be turned off", () => {
+  assert.deepEqual(tagFilterEntries({ Fence: 1 }, ["fence", "Nope"]), [
+    { name: "Fence", count: 1, pressed: true },
+    { name: "Nope", count: 0, pressed: true },
+  ]);
+});
+
+test("tag filters: counts for tag names that are Object.prototype members", () => {
+  assert.deepEqual(tagFilterEntries({ constructor: 2, Fence: 3 }, []), [
+    { name: "Fence", count: 3, pressed: false },
+    { name: "constructor", count: 2, pressed: false },
+  ]);
+  assert.deepEqual(tagFilterEntries({ Fence: 1 }, ["toString", "constructor"]), [
+    { name: "Fence", count: 1, pressed: false },
+    { name: "toString", count: 0, pressed: true },
+    { name: "constructor", count: 0, pressed: true },
+  ]);
+  assert.deepEqual(tagFilterEntries(JSON.parse('{"__proto__": 4}'), []), [{ name: "__proto__", count: 4, pressed: false }]);
+});
+
+const many = (n) => tagFilterEntries(Object.fromEntries(Array.from({ length: n }, (_, i) => [`T${String(i).padStart(2, "0")}`, 100 - i])), []);
+
+test("tag filters: the 15 most used are shown, the rest wait behind More tags", () => {
+  assert.deepEqual(visibleTagNames(many(20), []), names(many(15)));
+  assert.deepEqual(visibleTagNames(many(10), []), names(many(10)));
+  assert.deepEqual(visibleTagNames(many(20), [], 3), ["T00", "T01", "T02"]);
+  assert.deepEqual(visibleTagNames([], []), []);
+});
+
+test("tag filters: a selected tag past the 15 stays shown, ignoring case", () => {
+  assert.deepEqual(visibleTagNames(many(20), ["t18", "T02"]), [...names(many(15)), "T18"]);
+  const entries = tagFilterEntries({ A: 3, B: 2, C: 1 }, ["Gone"]);
+  assert.deepEqual(visibleTagNames(entries, ["Gone"], 1), ["A", "Gone"]);
+});

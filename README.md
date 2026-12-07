@@ -9,9 +9,12 @@ The site (no build step, plain ES modules):
 - `index.html`: the page.
 - `css/style.css`: its look.
 - `js/main.js`: the entry point. Holds the page state and connects the controls to the modules below.
-- `js/catalogue.js`: loads the data and answers questions about it (search, group counts). No page code.
+- `js/catalogue.js`: loads the data and answers questions about it (search, group and tag counts). No page code.
 - `js/filters.js`: reads and writes the filters in the address bar, so a filtered view can be shared as a link.
-- `js/view.js`: draws the group buttons, cards and detail view from what it is given. Keeps no state.
+- `js/view.js`: draws the group and tag buttons, cards and detail view from what it is given. Keeps no state.
+- `js/tags.js`: tag names and suggestions (cleaning a name, matching what was typed, "Did you mean"). Shared with the relay.
+- `js/tag-store.js`: loads the tags from the relay, or from `data/tags.json` when the relay does not answer, and sends new ones.
+- `js/tag-editor.js`: the tag box in the detail view, with its suggestion list.
 - `upload.html` and `js/upload.js`: the upload page (see Uploads).
 - `js/uploadable.js`: which meshes can take an upload, and finding one.
 - `js/naming.js`, `js/green.js`: photo names and the green background check, the same rules as the Python tools.
@@ -27,6 +30,10 @@ The data:
   `"photos"` is an ordered list: photo 1 is the thumbnail, and photo N is named `...__N.jpg` (photo 1 has no suffix), e.g. `..._barrel_a__2.jpg`. Doors use photo 2 for the back.
   `"unusable": true` hides a mesh that turns out to be a white or green designer placeholder.
   `"blocked": true` (with no photos) marks a mesh whose photos were taken down with `tools/remove_photos.py`: it shows as not photographed, and uploads to it are refused. Delete the entry to allow uploads again.
+- `data/tags.json`: a nightly copy of the tags, keyed by mesh path (see Tags):
+  ```json
+  { "objects/manmade/common_furniture/barrels/barrel_a.cgf": ["Barrel", "Prefab piece"] }
+  ```
 - `img/`: the photos. Every photo is taken against the editor's green background; `tools/check_data.py` refuses one that is not (see below).
 
 The tools:
@@ -53,6 +60,8 @@ The tools:
 - `tools/add_door.ps1`: files a door's front and back screenshots as photos 1 and 2 in one go, replacing them on a door that already has them (converts them, then calls `add_shot.py`).
 - `tools/to_jpg.ps1`, `tools/crop.ps1`: convert a screenshot to JPEG, or crop part of one.
 - `tools/upload_guard.py`, `tools/rebuild_uploads.py`: run by the upload workflows (see Uploads).
+- `tools/tags.py`: the owner's tag edits (see Tags).
+- `tools/tags_guard.py`: run by the upload guard workflow on the nightly tags copy (see Tags).
 
 ## Tests
 
@@ -80,6 +89,38 @@ Mappers with the passcode add photos from `upload.html`, for meshes that have no
    it rebuilds that upload on top of `main`.
 
 Setting the relay up, changing the passcode and taking photos down are described in `relay/README.md`.
+
+## Tags
+
+Anyone can tag a mesh from its detail view, with no passcode. The box suggests the tags already in use, and asks
+"Did you mean" when a new name is close to an existing one. A name the catalogue already has, in any case or with a
+plural "s" or "es", is used as it is. Tag names are 1 to 30 letters, digits, spaces, hyphens or apostrophes. The tag
+buttons under the groups filter the meshes (`#t=` in the address bar), cards show up to three tags, and search words
+also match tag names. Nobody can remove a tag from the page.
+
+The tags live in the relay (`relay/`, in a Cloudflare D1 database). It takes at most 200 tags and 20 new tag names a
+day per IP address, and 1,000 tags a day in all.
+
+Every night the relay copies the tags into `data/tags.json` with a pull request on the branch `tags/snapshot`. The
+upload guard workflow runs `main`'s `tools/tags_guard.py` on it, approves it if it only changes `data/tags.json` and
+the tags pass the data check, and it merges once CI passes. The page uses this copy when the relay does not answer
+within 4 seconds. `tools/check_data.py` checks it, and `tools/build_catalog.py` drops the tags of meshes that are no
+longer in the catalogue.
+
+The owner removes, deletes, merges and renames tags with `tools/tags.py`:
+```
+python tools/tags.py list
+python tools/tags.py remove <mesh path> <tag>
+python tools/tags.py delete <tag>
+python tools/tags.py merge <from tag> <into tag>
+python tools/tags.py rename <tag> <new name>
+python tools/tags.py restore
+```
+`restore` puts back the tags in `data/tags.json`, after showing what would be lost and asking for "yes". The tool
+needs the relay's admin passcode (`ADMIN_PASSCODE`, see `relay/README.md`). Set it for the PowerShell window first:
+```
+$env:TAGS_ADMIN_PASSCODE = "..."
+```
 
 ## What is left out
 

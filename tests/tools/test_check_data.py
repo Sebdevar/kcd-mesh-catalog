@@ -1,7 +1,7 @@
 import unittest
 
 from catalogue_files import image_name
-from check_data import problems
+from check_data import problems, tag_problems
 
 MESH = "objects/manmade/barrels/barrel_a.cgf"
 P1 = image_name(MESH, 1)
@@ -49,6 +49,31 @@ class ProblemsTest(unittest.TestCase):
 
     def test_old_fields_are_rejected(self):
         self.assertEqual(problems({MESH}, {MESH: {"img": P1, "photos": [P1]}}, {P1}), [f"{MESH}: uses the old img/back fields"])
+
+
+class TagProblemsTest(unittest.TestCase):
+    def test_consistent_tags(self):
+        self.assertEqual(tag_problems({MESH}, {MESH: ["Decal", "Fence"]}), [])
+
+    def test_no_tags_at_all(self):
+        self.assertEqual(tag_problems({MESH}, {}), [])
+
+    def test_unknown_mesh(self):
+        self.assertEqual(tag_problems({MESH}, {"objects/gone.cgf": ["Decal"]}), ["objects/gone.cgf: not in data/meshes.json"])
+
+    def test_value_must_be_a_non_empty_list(self):
+        self.assertEqual(tag_problems({MESH}, {MESH: "Decal"}), [f"{MESH}: tags must be a list"])
+        self.assertEqual(tag_problems({MESH}, {MESH: []}), [f"{MESH}: has an empty tag list"])
+
+    def test_bad_name(self):
+        self.assertEqual(len(tag_problems({MESH}, {MESH: ["Fence,Decal"]})), 1)
+
+    def test_same_tag_in_different_capitals(self):
+        self.assertEqual(tag_problems({MESH}, {MESH: ["Fence", "fence"]}), [f"{MESH}: tag 'fence' appears twice"])
+
+    def test_malformed_input_does_not_crash(self):
+        self.assertEqual(tag_problems({MESH}, ["Decal"]), ["data/tags.json: must be an object"])
+        self.assertEqual(len(tag_problems({MESH}, {MESH: [5]})), 1)
 
 
 if __name__ == "__main__":

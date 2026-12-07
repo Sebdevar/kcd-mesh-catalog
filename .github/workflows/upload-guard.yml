@@ -1,13 +1,14 @@
 name: Upload guard
 
-# Approves an upload pull request from the relay's GitHub App when it only adds photos for a mesh that had none,
-# and turns on auto-merge, so it merges once CI passes. Anything else waits for a person.
+# Approves a pull request from the relay's GitHub App and turns on auto-merge, so it merges once CI passes, when it is
+# either an upload that only adds photos for a mesh that had none, or the nightly tags copy (branch tags/snapshot)
+# that only changes data/tags.json. Anything else waits for a person.
 #
-# It runs main's tools/upload_guard.py: the pull request's code is never checked out or run, and its file list and
-# shots.json are read through the API as data. The trigger is pull_request (GitHub blocks pull_request_target on
-# public repositories by default), so this file is taken from the pull request's branch. That is safe only because
-# the upload App has no "Workflows" permission, so GitHub refuses any upload branch that changes this file.
-# Never give the App that permission.
+# It runs main's tools/upload_guard.py or tools/tags_guard.py: the pull request's code is never checked out or run,
+# and its file list and shots.json or tags.json are read through the API as data. The trigger is pull_request (GitHub
+# blocks pull_request_target on public repositories by default), so this file is taken from the pull request's
+# branch. That is safe only because the App has no "Workflows" permission, so GitHub refuses any branch it pushes
+# (upload/* and tags/snapshot) that changes this file. Never give the App that permission.
 on:
   pull_request:
     types: [opened, synchronize, reopened]
@@ -76,5 +77,62 @@ jobs:
         if: steps.check.outcome == 'failure'
         run: |
           { echo "The upload guard did not approve this pull request, so it waits for a person:"; echo; cat "$RUNNER_TEMP/result.txt"; } > "$RUNNER_TEMP/comment.md"
+          gh pr comment "$PR" -R "$REPO" --body-file "$RUNNER_TEMP/comment.md"
+          exit 1
+
+  tags-guard:
+    if: >-
+      github.event.pull_request.head.ref == 'tags/snapshot' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == vars.UPLOAD_BOT_LOGIN
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      BRANCH: ${{ github.event.pull_request.head.ref }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main # not the pull request
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      - name: Read the pull request
+        run: |
+          gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[] | {filename, status}' | jq -s . > "$RUNNER_TEMP/files.json"
+          gh api "repos/$REPO/contents/data/tags.json?ref=$HEAD_SHA" -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/head_tags.json" || echo null > "$RUNNER_TEMP/head_tags.json"
+
+      - name: Check it
+        id: check
+        continue-on-error: true
+        run: python tools/tags_guard.py "$RUNNER_TEMP/files.json" "$RUNNER_TEMP/head_tags.json" "$BRANCH" | tee "$RUNNER_TEMP/result.txt"; exit "${PIPESTATUS[0]}"
+
+      - name: Approve
+        if: steps.check.outcome == 'success'
+        run: |
+          gh pr review "$PR" -R "$REPO" --approve --body "The tags guard checked this pull request: it only changes data/tags.json, and the tags pass the data check. It merges once CI passes."
+
+      - name: Sign in as the upload App
+        if: steps.check.outcome == 'success'
+        id: app
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.UPLOAD_APP_ID }}
+          private-key: ${{ secrets.UPLOAD_APP_PRIVATE_KEY }}
+
+      # with the App's token rather than this workflow's, so the merge starts the deploy workflow
+      - name: Merge once CI passes
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: gh pr merge "$PR" -R "$REPO" --auto --squash --match-head-commit "$HEAD_SHA"
+
+      - name: Explain why it waits for a person
+        if: steps.check.outcome == 'failure'
+        run: |
+          { echo "The tags guard did not approve this pull request, so it waits for a person:"; echo; cat "$RUNNER_TEMP/result.txt"; } > "$RUNNER_TEMP/comment.md"
           gh pr comment "$PR" -R "$REPO" --body-file "$RUNNER_TEMP/comment.md"
           exit 1

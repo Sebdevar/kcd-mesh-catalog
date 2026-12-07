@@ -16,7 +16,7 @@ const SHOTS = {
 };
 const catalogue = new Catalogue(MESHES, SHOTS);
 const paths = (meshes) => meshes.map((m) => m.path);
-const search = (filters) => paths(catalogue.search({ query: "", group: ALL_GROUPS, photographedOnly: false, ...filters }));
+const search = (filters) => paths(catalogue.search({ query: "", group: ALL_GROUPS, photographedOnly: false, tags: [], ...filters }));
 
 test("unusable meshes are left out", () => {
   assert.equal(catalogue.meshes.length, 3);
@@ -47,4 +47,34 @@ test("group and photographed-only filters", () => {
 
 test("group counts include the total", () => {
   assert.deepEqual(catalogue.groupCounts(), { [ALL_GROUPS]: 3, Tools: 2, Furniture: 1 });
+});
+
+test("tags: a mesh must have every tag, case-insensitively", () => {
+  catalogue.setTags({ "objects/a/table.cgf": ["Fence", "Decal"], "objects/b/bucket_a.cgf": ["Fence"] });
+  assert.deepEqual(search({ tags: ["fence"] }), ["objects/b/bucket_a.cgf", "objects/a/table.cgf"]);
+  assert.deepEqual(search({ tags: ["FENCE", "decal"] }), ["objects/a/table.cgf"]);
+  assert.deepEqual(search({ tags: ["Nope"] }), []);
+});
+
+test("query words also match tag names", () => {
+  catalogue.setTags({ "objects/a/table.cgf": ["Decal"] });
+  assert.deepEqual(search({ query: "decal" }), ["objects/a/table.cgf"]);
+  assert.deepEqual(search({ query: "decal table" }), ["objects/a/table.cgf"]);
+});
+
+test("tagsOf, setMeshTags and tagCounts (shown meshes only)", () => {
+  catalogue.setTags({ "objects/a/table.cgf": ["Fence"], "objects/a/placeholder.cgf": ["Fence", "Junk"] });
+  assert.deepEqual(catalogue.tagsOf(MESHES[2]), ["Fence"]);
+  assert.deepEqual(catalogue.tagsOf(MESHES[1]), []);
+  assert.deepEqual({ ...catalogue.tagCounts() }, { Fence: 1 });
+  catalogue.setMeshTags("objects/b/bucket_a.cgf", ["Fence", "Pail"]);
+  assert.deepEqual({ ...catalogue.tagCounts() }, { Fence: 2, Pail: 1 });
+});
+
+test("tagCounts: tag names that are Object.prototype members count like any other", () => {
+  const tagged = new Catalogue(MESHES, SHOTS);
+  tagged.setTags({ "objects/b/bucket_a.cgf": ["constructor", "toString"], "objects/a/table.cgf": ["constructor", "hasOwnProperty"] });
+  const counts = tagged.tagCounts();
+  assert.deepEqual({ ...counts }, { constructor: 2, toString: 1, hasOwnProperty: 1 });
+  assert.equal(tagged.tagCounts().valueOf, undefined); // nothing inherited
 });
