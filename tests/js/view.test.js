@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cardTags, tagFilterEntries, visibleTagNames } from "../../js/view.js";
+import { cardTags, pathToCopy, tagFilterEntries, visibleTagNames } from "../../js/view.js";
+
+test("copied paths drop objects/, except for the interactable doors", () => {
+  assert.equal(pathToCopy("objects/manmade/common_fixtures/doors/door_a.cgf"), "manmade/common_fixtures/doors/door_a.cgf");
+  assert.equal(pathToCopy("objects/characters/assets/doors/gate_a.cdf"), "objects/characters/assets/doors/gate_a.cdf");
+});
 
 test("cards show up to three tags, then how many more", () => {
   assert.deepEqual(cardTags([]), { shown: [], more: "" });
