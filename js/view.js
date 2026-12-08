@@ -15,6 +15,11 @@ function photo(file, version, alt) {
   return img;
 }
 
+// The animated (interactable) doors are placed by their full path; everything else without "objects/"
+const DOORS_FOLDER = "objects/characters/assets/doors/";
+export const pathToCopy = (path) =>
+  path.startsWith(DOORS_FOLDER) ? path : path.replace(/^objects\//, "");
+
 const NO_PHOTO_TEXT = "not photographed yet";
 const CARD_TAGS = 3;
 
@@ -190,7 +195,7 @@ export function showDetail(mesh, shot, photos, tagEditor) {
   const copyButton = byId("copyPath");
   copyButton.textContent = "Copy path";
   copyButton.onclick = async () => {
-    await navigator.clipboard.writeText(mesh.path);
+    await navigator.clipboard.writeText(pathToCopy(mesh.path));
     copyButton.textContent = "Copied";
   };
   dialog.showModal();
