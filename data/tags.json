@@ -1,1 +1,281 @@
-{}
+{
+  "objects/characters/assets/doors/cin_lvl3_door_townhouse_g_left.cdf": [
+    "Unusable"
+  ],
+  "objects/characters/assets/doors/gate_a.cdf": [
+    "Unusable"
+  ],
+  "objects/characters/assets/doors/lvl1_door_a_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl1_door_a_left_dark.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl1_door_a_left_medium.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl1_door_a_left_plague.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl1_door_a_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl1_door_a_right_dark.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl1_door_a_right_medium.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl1_door_b_bright_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl1_door_b_bright_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl1_door_b_dark_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl1_door_b_dark_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl1_door_b_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl1_door_b_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl2_door_a_dark_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl2_door_a_dark_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl2_door_a_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl2_door_a_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl2_door_gate_a_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_red_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_red_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_wooda_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_wooda_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_woodb_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_woodb_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_woodc_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl2_door_townhouse_d_woodc_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_cave_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_e_green_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_e_green_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_e_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_e_red_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_e_red_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_e_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_f_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_f_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_leaf_sedlec_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_prison_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_prison_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_prison_right_cs.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_sedlec_a_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_black_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_black_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_green_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_green_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_wooda_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_wooda_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_woodb_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_b_woodb_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_d_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_d_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_black_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_black_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_red_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_red_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_wooda_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_wooda_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_woodb_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_door_townhouse_g_woodb_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_doors_double_a_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl3_doors_double_a_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_door_h_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_door_h_long_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_door_h_long_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_door_h_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_door_townhouse_g_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_door_townhouse_g_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_doors_double_a_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_doors_double_a_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_doors_f_v1_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_doors_f_v1_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_doors_f_v2_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_doors_f_v2_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_doors_f_v3_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_doors_f_v3_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_doors_g_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_doors_g_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_doors_townhouse_j2_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_doors_townhouse_j4_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_doors_townhouse_j5_right.cdf": [
+    "Interactable Door"
+  ],
+  "objects/characters/assets/doors/lvl4_doors_townhouse_j_left.cdf": [
+    "Interactable Door"
+  ],
+  "objects/manmade/structures/industrial/smitheries/unique/tachov/cv_tachov_1_smithy_01.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/smitheries/unique/tachov/cv_tachov_1_smithy_02.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/smitheries/unique/tachov/cv_tachov_1_smithy_03.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/smitheries/unique/tachov/cv_tachov_1_smithy_04.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/smitheries/unique/tachov/cv_tachov_1_smithy_05.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/smitheries/unique/tachov/cv_tachov_1_smithy_06.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/smitheries/unique/tachov/tachov_1_smithy.cgf": [
+    "Prefab Piece"
+  ],
+  "objects/manmade/structures/industrial/smitheries/unique/tachov/tachov_1_smithy_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/smitheries/unique/tachov/tachov_1_smithy_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/spa/unique/zelejov/sned_inn_spa_base.cgf": [
+    "Construction Site"
+  ],
+  "objects/manmade/task_specific_props/alchemy/alchemy_pot/alchemy_pot_surface_2.cgf": [
+    "Water"
+  ]
+}
