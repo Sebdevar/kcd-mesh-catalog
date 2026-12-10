@@ -27,7 +27,8 @@
     "Interactable Door"
   ],
   "objects/characters/assets/doors/lvl1_door_b_bright_left.cdf": [
-    "Interactable Door"
+    "Interactable Door",
+    "Unusable"
   ],
   "objects/characters/assets/doors/lvl1_door_b_bright_right.cdf": [
     "Interactable Door"
