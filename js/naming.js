@@ -15,3 +15,7 @@ export function imageName(shotKey, position) {
   const [meshPath, look] = mark < 0 ? [shotKey, ""] : [shotKey.slice(0, mark), `@${shotKey.slice(mark + 1)}`];
   return `img/${meshStem(meshPath)}${look}${position === 1 ? "" : `__${position}`}.jpg`;
 }
+
+/** The name an upload's branch takes after "upload/": photo 1's name without folder or extension, so
+ *  <stem> for a mesh and <stem>@<material> for a variant (stem_branch in tools/upload_guard.py). */
+export const uploadStem = (shotKey) => imageName(shotKey, 1).slice("img/".length, -".jpg".length);

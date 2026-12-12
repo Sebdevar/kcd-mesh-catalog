@@ -1,6 +1,7 @@
 // The upload relay, a Cloudflare Worker. See relay/README.md for setting it up.
-//   GET  /pending  the mesh stems with an upload waiting to merge
-//   POST /upload   a form: passcode, mesh, name (optional), photo1..photo4 (JPEG)
+//   GET  /pending  the stems with an upload waiting to merge: <mesh stem>, or <mesh stem>@<material>
+//   POST /upload   a form: passcode, mesh, material (optional: one of its other materials), name (optional),
+//                  photo1..photo4 (JPEG; photo1..photo2 with a material)
 //   GET  /tags     every tag with its mesh count, and each mesh's tags
 //   POST /tags     JSON {mesh, tag}: adds a tag to a mesh (no passcode, daily limits)
 //   POST /admin/tags  JSON {passcode, action, ...}: the owner's list, remove, delete, merge, rename, replace

@@ -20,7 +20,7 @@ function fakeGitHub(overrides = {}) {
     "POST /app/installations/7/access_tokens": { token: "installation-token", expires_at: "2026-12-06T13:00:00Z" },
     [`GET /repos/${REPO}/git/ref/heads/main`]: { object: { sha: "main-sha" } },
     [`GET /repos/${REPO}/git/commits/main-sha`]: { sha: "main-sha", tree: { sha: "main-tree" } },
-    [`GET /repos/${REPO}/contents/data/meshes.json?ref=main-sha`]: JSON.stringify([{ path: MESH }, { path: OTHER }]),
+    [`GET /repos/${REPO}/contents/data/meshes.json?ref=main-sha`]: JSON.stringify([{ path: MESH, material: "objects/manmade/barrels/barrel_a", materials: ["barrel_dark"] }, { path: OTHER }]),
     [`GET /repos/${REPO}/contents/data/shots.json?ref=main-sha`]: JSON.stringify({ [OTHER]: { photos: ["img/manmade__barrels__barrel_b.jpg"] } }),
     [`GET /repos/${REPO}/pulls?state=open&per_page=100`]: [
       { head: { ref: "upload/manmade__x", repo: { full_name: REPO } } },
@@ -48,10 +48,11 @@ function fakeGitHub(overrides = {}) {
   return { calls, github: new GitHub({ appId: "1", privateKey: KEY, installationId: "7", repo: REPO, fetch, now: () => NOW }) };
 }
 
-function uploadRequest({ passcode = "letmein", mesh = MESH, photos = [JPEG, JPEG], name = "Jan of Rattay", ip = "1.2.3.4" } = {}) {
+function uploadRequest({ passcode = "letmein", mesh = MESH, material, photos = [JPEG, JPEG], name = "Jan of Rattay", ip = "1.2.3.4" } = {}) {
   const form = new FormData();
   form.append("passcode", passcode);
   form.append("mesh", mesh);
+  if (material !== undefined) form.append("material", material);
   form.append("name", name);
   photos.forEach((photo, i) => form.append(`photo${i + 1}`, new Blob([photo], { type: "image/jpeg" }), `photo${i + 1}.jpg`));
   return new Request("https://relay.example/upload", { method: "POST", body: form, headers: { "CF-Connecting-IP": ip } });
@@ -85,6 +86,50 @@ test("an upload becomes one commit on a new upload branch and a pull request", a
   assert.equal(pull.base, "main");
   assert.match(pull.body, /by Jan of Rattay/);
   assert.equal(calls.find((c) => c.route.includes("/repos/")).headers.Authorization, "Bearer installation-token");
+});
+
+test("photos of another material go under mesh#material, named stem@material, on upload/<stem>@<material>", async () => {
+  const { calls, github } = fakeGitHub();
+  const answer = await send(github, fakeKv(), { material: "Barrel_Dark" });
+  assert.deepEqual(answer, { pr: "https://github.com/owner/catalog/pull/9" });
+
+  const call = (route) => calls.find((c) => c.route === route);
+  const blobs = calls.filter((c) => c.route.endsWith("/git/blobs"));
+  const shots = JSON.parse(blobs[2].body.content);
+  const variant = `${MESH}#barrel_dark`;
+  const photos = ["img/manmade__barrels__barrel_a@barrel_dark.jpg", "img/manmade__barrels__barrel_a@barrel_dark__2.jpg"];
+  assert.deepEqual(shots[variant], { photos, v: NOW / 1000 });
+  assert.equal(shots[MESH], undefined, "the mesh's own entry is left alone");
+  assert.deepEqual(call(`POST /repos/${REPO}/git/trees`).body.tree.map((entry) => entry.path), [...photos, "data/shots.json"]);
+  assert.equal(call(`POST /repos/${REPO}/git/commits`).body.message, `Photos for ${MESH} with the barrel_dark material`);
+  assert.deepEqual(call(`POST /repos/${REPO}/git/refs`).body, { ref: "refs/heads/upload/manmade__barrels__barrel_a@barrel_dark", sha: "new-commit" });
+  const pull = call(`POST /repos/${REPO}/pulls`).body;
+  assert.equal(pull.head, "upload/manmade__barrels__barrel_a@barrel_dark");
+  assert.match(pull.body, /^2 photos for `objects\/manmade\/barrels\/barrel_a.cgf` with the `barrel_dark` material, sent from the upload page by Jan of Rattay\./);
+});
+
+test("photos of another material: refused for an unknown material, 3 photos, or an upload waiting; nothing is created", async () => {
+  const cases = [
+    [{ material: "barrel_gold" }, {}, { status: 400, message: /barrel_gold is not one of the other materials/ }],
+    [{ mesh: OTHER, material: "barrel_dark" }, {}, { status: 400, message: /not one of the other materials/ }],
+    [{ material: "barrel_dark", photos: [JPEG, JPEG, JPEG] }, {}, { status: 400, message: /1 to 2 photos/ }],
+    [{ material: "barrel_dark" }, { [`GET /repos/${REPO}/pulls?state=open&per_page=100`]: pullsWith("upload/manmade__barrels__barrel_a@barrel_dark") },
+      { status: 409, message: /upload waiting/ }],
+    [{ material: "barrel_dark" }, { [`GET /repos/${REPO}/contents/data/shots.json?ref=main-sha`]: JSON.stringify({ [`${MESH}#barrel_dark`]: { photos: ["img/x.jpg"] } }) },
+      { status: 409, message: /already has photos/ }],
+  ];
+  for (const [options, overrides, refusal] of cases) {
+    const { calls, github } = fakeGitHub(overrides);
+    await assert.rejects(send(github, fakeKv(), options), refusal);
+    assert.ok(!calls.some((c) => c.route.startsWith("POST /repos/")), JSON.stringify(options));
+  }
+});
+
+test("an upload of the mesh's own look waiting does not stop one of another material, nor the other way round", async () => {
+  const meshWaiting = fakeGitHub({ [`GET /repos/${REPO}/pulls?state=open&per_page=100`]: pullsWith("upload/manmade__barrels__barrel_a") });
+  assert.deepEqual(await send(meshWaiting.github, fakeKv(), { material: "barrel_dark" }), { pr: "https://github.com/owner/catalog/pull/9" });
+  const variantWaiting = fakeGitHub({ [`GET /repos/${REPO}/pulls?state=open&per_page=100`]: pullsWith("upload/manmade__barrels__barrel_a@barrel_dark") });
+  assert.deepEqual(await send(variantWaiting.github, fakeKv()), { pr: "https://github.com/owner/catalog/pull/9" });
 });
 
 test("a wrong passcode is refused before GitHub is asked, and 10 lock the address out", async () => {
@@ -154,7 +199,7 @@ test("a photo that is not a JPEG is refused", async () => {
 
 test("pending lists only upload branches from the repository itself", async () => {
   const { github } = fakeGitHub();
-  assert.deepEqual(await pending(github), { stems: ["manmade__x"] });
+  assert.deepEqual(await pending(github), { stems: ["manmade__x"], variants: true });
 });
 
 test("the contributor's name cannot mention anyone or link anywhere", () => {

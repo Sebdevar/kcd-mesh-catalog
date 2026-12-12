@@ -6,6 +6,8 @@ every push to main, signed in as the upload App (GH_TOKEN), so the new commits s
 Two uploads for neighbouring meshes add their shots.json entries at the same spot, so once one merges the other
 conflicts. Its entry follows from its photos, so it is rebuilt as a single new commit on top of main: the same
 photos plus main's shots.json with its entry added. If its mesh got an entry on main meanwhile, it is closed instead.
+An upload of a mesh with another material (branch upload/<stem>@<material>, entry "<mesh path>#<material>") is
+rebuilt the same way: only its own entry counts, so it is closed when that variant, not the mesh, got an entry.
 """
 import json
 import os
@@ -24,7 +26,8 @@ def added_entries(base_shots, head_shots):
 
 
 def rebuilt_shots(main_shots, base_shots, head_shots):
-    """main's shots with the pull request's entries added, or None if one of its meshes has an entry on main now."""
+    """main's shots with the pull request's entries added, or None if one of its keys (a mesh, or a mesh with another
+    material) has an entry on main now."""
     added = added_entries(base_shots, head_shots)
     if any(path in main_shots for path in added):
         return None
@@ -75,7 +78,7 @@ def rebuild(github, pull):
     main_commit = github.call("GET", f"/git/commits/{main_sha}")
     shots = rebuilt_shots(github.shots_at(main_sha), base_shots, head_shots)
     if shots is None:
-        github.call("POST", f"/issues/{number}/comments", {"body": "Closed: this mesh got photos on main in the meantime."})
+        github.call("POST", f"/issues/{number}/comments", {"body": "Closed: this mesh (or this look of it) got photos on main in the meantime."})
         github.call("PATCH", f"/pulls/{number}", {"state": "closed"})
         github.call("DELETE", f"/git/refs/heads/{branch}")
         print(f"#{number}: closed, its mesh has photos now")

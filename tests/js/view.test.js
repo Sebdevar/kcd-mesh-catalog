@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cardTags, materialChoices, pathToCopy, tagFilterEntries, visibleTagNames } from "../../js/view.js";
+import { cardTags, materialChoices, pathToCopy, tagFilterEntries, uploadLink, visibleTagNames } from "../../js/view.js";
 
 test("other materials: full paths in the material's folder, the mesh's own variants marked", () => {
   const mesh = {
@@ -70,4 +70,9 @@ test("tag filters: a selected tag past the 15 stays shown, ignoring case", () =>
   assert.deepEqual(visibleTagNames(many(20), ["t18", "T02"]), [...names(many(15)), "T18"]);
   const entries = tagFilterEntries({ A: 3, B: 2, C: 1 }, ["Gone"]);
   assert.deepEqual(visibleTagNames(entries, ["Gone"], 1), ["A", "Gone"]);
+});
+
+test("upload links: a mesh's own look, or one of its other materials", () => {
+  assert.equal(uploadLink("objects/a/barrel a.cgf"), "upload.html?mesh=objects%2Fa%2Fbarrel%20a.cgf");
+  assert.equal(uploadLink("objects/a/barrel.cgf", "barrel_dark"), "upload.html?mesh=objects%2Fa%2Fbarrel.cgf&material=barrel_dark");
 });

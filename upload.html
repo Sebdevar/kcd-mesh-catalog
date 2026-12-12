@@ -9,7 +9,7 @@
 <body>
 <header class="top-bar upload-header">
   <h1>Add photos</h1>
-  <p class="subtitle">Photograph a mesh that has no photos yet. <a href="./">Back to the catalogue</a></p>
+  <p class="subtitle">Photograph a mesh, or one of its other materials, that has no photos yet. <a href="./">Back to the catalogue</a></p>
 </header>
 
 <main class="upload">
@@ -23,15 +23,20 @@
 
     <section>
       <h2>2. Mesh</h2>
-      <p class="hint">Only meshes with no photos and no upload waiting are listed.</p>
+      <p class="hint">Only meshes with no photos and no upload waiting are listed, or with another material that has none.</p>
       <input id="meshSearch" type="search" placeholder="Search names and folders, e.g. door, barrels/" autocomplete="off" spellcheck="false">
       <ul id="meshResults" class="mesh-results"></ul>
       <p id="chosenMesh" class="chosen-mesh"></p>
+      <div id="lookChoice" class="look-choice" hidden>
+        <label for="look">Look</label>
+        <select id="look"></select>
+        <p class="hint">The mesh as it is, or with one of its other materials set in the editor. Only looks with no photos and no upload waiting are listed.</p>
+      </div>
     </section>
 
     <section>
       <h2>3. Photos</h2>
-      <p class="hint">Up to 4, each taken against the editor's green background. Photo 1 is the thumbnail. For a door, photo 1 is the front and photo 2 the back.</p>
+      <p id="photoHint" class="hint">Up to 4, each taken against the editor's green background. Photo 1 is the thumbnail. For a door, photo 1 is the front and photo 2 the back.</p>
       <input id="photoFiles" type="file" accept="image/*" multiple>
       <ol id="photoSlots" class="photo-slots"></ol>
     </section>
