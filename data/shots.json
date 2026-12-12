@@ -559,6 +559,15 @@
       "img/characters__assets__doors__lvl4_doors_townhouse_j_left__2.jpg"
     ]
   },
+  "objects/manmade/common_decorations/burned/bed_rustic_f_burned.cgf": {
+    "photos": [
+      "img/manmade__common_decorations__burned__bed_rustic_f_burned.jpg",
+      "img/manmade__common_decorations__burned__bed_rustic_f_burned__2.jpg",
+      "img/manmade__common_decorations__burned__bed_rustic_f_burned__3.jpg",
+      "img/manmade__common_decorations__burned__bed_rustic_f_burned__4.jpg"
+    ],
+    "v": 1797041996
+  },
   "objects/manmade/common_furniture/chairs/high/chair_fancy.cgf": {
     "note": "selection box visible, retake",
     "v": 1796559494,
