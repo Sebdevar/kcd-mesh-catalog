@@ -945,6 +945,12 @@
     ],
     "v": 1797080251
   },
+  "objects/manmade/common_furniture/beds/high/bed_fancy_b.cgf#bed_fancy_b_darkbrown": {
+    "photos": [
+      "img/manmade__common_furniture__beds__high__bed_fancy_b@bed_fancy_b_darkbrown.jpg"
+    ],
+    "v": 1797080286
+  },
   "objects/manmade/common_furniture/beds/high/bed_fancy_b.cgf#bed_fancy_b_green": {
     "photos": [
       "img/manmade__common_furniture__beds__high__bed_fancy_b@bed_fancy_b_green.jpg"
