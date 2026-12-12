@@ -246,6 +246,21 @@
   "objects/characters/assets/doors/lvl4_doors_townhouse_j_left.cdf": [
     "Interactable Door"
   ],
+  "objects/manmade/common_decorations/burned/bed_rustic_f_burned.cgf": [
+    "Bed",
+    "Burnt"
+  ],
+  "objects/manmade/common_decorations/rags/cloth_bed_rustic_a_a.cgf": [
+    "Bed",
+    "Sheet"
+  ],
+  "objects/manmade/common_decorations/rags/cloth_bed_rustic_a_b.cgf": [
+    "Bed",
+    "Sheet"
+  ],
+  "objects/manmade/common_decorations/rags/cloth_bed_rustic_a_c.cgf": [
+    "Sheet"
+  ],
   "objects/manmade/structures/industrial/smitheries/unique/tachov/cv_tachov_1_smithy_01.cgf": [
     "Unusable"
   ],
