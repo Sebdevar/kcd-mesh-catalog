@@ -985,6 +985,14 @@
     ],
     "v": 1797080613
   },
+  "objects/manmade/common_furniture/beds/high/bed_fancy_high_a.cgf": {
+    "photos": [
+      "img/manmade__common_furniture__beds__high__bed_fancy_high_a.jpg",
+      "img/manmade__common_furniture__beds__high__bed_fancy_high_a__2.jpg",
+      "img/manmade__common_furniture__beds__high__bed_fancy_high_a__3.jpg"
+    ],
+    "v": 1797081967
+  },
   "objects/manmade/common_furniture/chairs/high/chair_fancy.cgf": {
     "note": "selection box visible, retake",
     "v": 1796559494,
