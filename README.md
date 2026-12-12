@@ -17,7 +17,8 @@ The site (no build step, plain ES modules):
 - `js/tag-store.js`: loads the tags from the relay, or from `data/tags.json` when the relay does not answer, and sends new ones.
 - `js/tag-editor.js`: the tag box in the detail view, with its suggestion list.
 - `upload.html` and `js/upload.js`: the upload page (see Uploads).
-- `js/uploadable.js`: which meshes can take an upload, finding one, and the photo limits (shared with the relay).
+- `js/uploadable.js`: which meshes and looks (other materials) can take an upload, finding one, and the photo limits
+  (shared with the relay).
 - `js/naming.js`, `js/green.js`: photo names and the green background check, the same rules as the Python tools.
 - `js/relay-config.js`: the upload relay's address.
 
@@ -35,7 +36,7 @@ The data:
   ```json
   { "objects/manmade/structures/industrial/smitheries/unique/nebakov/smithery.cgf#smithery_nebakov_v2": { "photos": ["img/manmade__structures__industrial__smitheries__unique__nebakov__smithery@smithery_nebakov_v2.jpg"] } }
   ```
-  The material must be one of the mesh's `"materials"`, and the entry cannot be unusable. In the detail view, a material with photos gets a thumbnail; clicking it shows that look in the photo area. Uploads cannot add these yet: the relay refuses them, and the upload guard leaves such a pull request for a person.
+  The material must be one of the mesh's `"materials"`, and the entry cannot be unusable. In the detail view, a material with photos gets a thumbnail; clicking it shows that look in the photo area. A material with no entry gets an "Add photos of this look" link to the upload page (`upload.html?mesh=<mesh path>&material=<material name>`), unless the mesh is blocked or unusable (see Uploads).
 - `data/tags.json`: a nightly copy of the tags, keyed by mesh path (see Tags):
   ```json
   { "objects/manmade/common_furniture/barrels/barrel_a.cgf": ["Barrel", "Prefab piece"] }
@@ -83,18 +84,29 @@ The tools need Pillow (`python -m pip install -r requirements.txt`). The site te
 
 ## Uploads
 
-Mappers with the passcode add photos from `upload.html`, for meshes that have no photos and no upload waiting:
+Mappers with the passcode add photos from `upload.html`, for meshes that have no photos and no upload waiting, and
+for a mesh with one of its other materials (a variant, see `data/shots.json` above) that has none. After choosing a
+mesh, the page asks for the look: the mesh's own, or one of the other materials in its `"materials"` with no entry and
+no upload waiting. A mesh's own look takes 1 to 4 photos, another material 1 or 2. A blocked or unusable mesh takes
+neither.
 1. The page shrinks each photo to at most 1000 pixels on its longest side and saves it as a JPEG. It also checks the
    green background, and refuses a photo that fails.
 2. It sends the photos to the relay (`relay/`, a Cloudflare Worker). The relay checks the upload again, commits the
-   photos and the `shots.json` entry to the branch `upload/<stem>` as a GitHub App, and opens a pull request.
+   photos and the `shots.json` entry to the branch `upload/<stem>` (`upload/<stem>@<material>` for another material,
+   e.g. `upload/manmade__barrels__barrel_a@barrel_dark`) as a GitHub App, and opens a pull request. The relay lists
+   these branch names, without `upload/`, as the uploads waiting (`GET /pending`), so the page leaves those out.
 3. `.github/workflows/upload-guard.yml` runs `main`'s `tools/upload_guard.py` on the pull request, without running
    any of its code. If the pull request only adds one new entry and its photos, the guard approves it and turns on
-   auto-merge. Otherwise it leaves a comment, and the pull request waits for a person.
+   auto-merge. Otherwise it leaves a comment, and the pull request waits for a person. The entry must hold only
+   `photos` and `v`, its photos must be named as `tools/add_shot.py` names them, the branch must be the one named
+   after photo 1, and only `data/shots.json` and those photos may change. Its key is either a mesh in `main`'s
+   `data/meshes.json` (1 to 4 photos), or `<mesh path>#<material>` for a material in that mesh's `"materials"` there,
+   for a mesh that is not blocked or unusable on `main` (1 or 2 photos).
 4. CI runs as for any pull request, green check included. The pull request merges once CI passes, and the site
    redeploys.
 5. `.github/workflows/upload-rebuild.yml` runs after every merge. If an upload for a neighbouring mesh now conflicts,
-   it rebuilds that upload on top of `main`.
+   it rebuilds that upload on top of `main`. An upload whose entry (the mesh, or the mesh with that material) got one
+   on `main` meanwhile is closed instead.
 
 Setting the relay up, changing the passcode and taking photos down are described in `relay/README.md`.
 

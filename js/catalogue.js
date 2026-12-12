@@ -48,10 +48,10 @@ export class Catalogue {
     return this.shotOf(mesh)?.photos ?? [];
   }
 
-  /** The photos of the mesh with one of its other materials, and their version; no photos when there are none. */
+  /** The photos of the mesh with one of its other materials, their version, and whether shots.json has an entry for it. */
   materialPhotosOf(mesh, material) {
     const shot = this.shots[variantKey(mesh.path, material)];
-    return { photos: shot?.photos ?? [], version: shot?.v };
+    return { photos: shot?.photos ?? [], version: shot?.v, entry: Boolean(shot) };
   }
 
   isPhotographed(mesh) {

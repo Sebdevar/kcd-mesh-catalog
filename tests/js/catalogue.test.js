@@ -101,8 +101,8 @@ test("a mesh's photos with another material, under mesh#material", () => {
   const shots = { ...SHOTS, "objects/b/bucket_a.cgf#bucket_dark": { photos: ["img/b__bucket_a@bucket_dark.jpg"], v: 7 } };
   const withLooks = new Catalogue(MESHES, shots);
   const bucket = withLooks.meshes.find((m) => m.path === "objects/b/bucket_a.cgf");
-  assert.deepEqual(withLooks.materialPhotosOf(bucket, "bucket_dark"), { photos: ["img/b__bucket_a@bucket_dark.jpg"], version: 7 });
-  assert.deepEqual(withLooks.materialPhotosOf(bucket, "bucket_red"), { photos: [], version: undefined });
+  assert.deepEqual(withLooks.materialPhotosOf(bucket, "bucket_dark"), { photos: ["img/b__bucket_a@bucket_dark.jpg"], version: 7, entry: true });
+  assert.deepEqual(withLooks.materialPhotosOf(bucket, "bucket_red"), { photos: [], version: undefined, entry: false });
   assert.equal(withLooks.meshes.length, 3, "a material's entry is not a mesh of its own");
 });
 

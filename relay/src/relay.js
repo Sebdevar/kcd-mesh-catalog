@@ -1,7 +1,8 @@
 // The relay's two requests: GET /pending and POST /upload. index.js wires them to the Worker.
-import { imageName, meshStem } from "../../js/naming.js";
-import { MAX_PHOTO_BYTES, MAX_PHOTOS, shotsWithUpload, uploadProblem } from "./checks.js";
-import { base64, meshPathsAt, UPLOAD_BRANCH_PREFIX } from "./github.js";
+import { imageName } from "../../js/naming.js";
+import { uploadKey } from "../../js/uploadable.js";
+import { MAX_PHOTO_BYTES, MAX_PHOTOS, shotsWithUpload, uploadBranchStem, uploadProblem } from "./checks.js";
+import { base64, meshMaterialsAt, UPLOAD_BRANCH_PREFIX } from "./github.js";
 import { dayOf, ipOf, Refusal, sameText } from "./http.js";
 import { recordFailedPasscode, takeUpload, tooManyFailures } from "./limits.js";
 
@@ -24,8 +25,10 @@ async function photosFrom(form) {
   return photos;
 }
 
+/** The uploads waiting, and `variants: true` so the upload page knows this relay takes photos of other materials
+ *  (an older relay would ignore the material and file the photos as the mesh's own). */
 export async function pending(github) {
-  return { stems: [...(await github.pendingStems())].sort() };
+  return { stems: [...(await github.pendingStems())].sort(), variants: true };
 }
 
 /** Checks an upload and opens its pull request; returns { pr } or throws a Refusal.
@@ -54,40 +57,45 @@ export async function upload(request, { github, kv, passcode, bypassPasscode, no
   }
 
   const meshPath = String(form.get("mesh") ?? "").toLowerCase();
+  const material = String(form.get("material") ?? "").toLowerCase(); // "" for the mesh's own look
   const photos = await photosFrom(form);
   const main = await github.mainCommit();
-  const [meshPaths, shotsText, pendingStems] = await Promise.all([
-    meshPathsAt(github, main.sha),
+  const [meshes, shotsText, pendingStems] = await Promise.all([
+    meshMaterialsAt(github, main.sha),
     github.fileText(main.sha, "data/shots.json"),
     github.pendingStems(),
   ]);
   const shots = JSON.parse(shotsText);
-  const problem = uploadProblem({ meshPath, photos, meshPaths, shots, pendingStems });
+  const problem = uploadProblem({ meshPath, material, photos, meshes, shots, pendingStems });
   if (problem) throw new Refusal(problem.includes("waiting") || problem.includes("already") ? 409 : 400, problem);
 
-  const title = `Photos for ${meshPath}`;
+  // the shots.json key, which names the photos and the branch: the mesh path, or "<mesh path>#<material>"
+  const key = uploadKey(meshPath, material);
+  const stem = uploadBranchStem(key);
+  const look = material ? `${meshPath} with the ${material} material` : meshPath;
+  const title = material ? `Photos for ${meshPath} with the ${material} material` : `Photos for ${meshPath}`;
   const sha = await github.commitFiles({
     parent: main,
     message: title,
     files: [
-      ...photos.map((photo, index) => ({ path: imageName(meshPath, index + 1), base64: base64(photo) })),
-      { path: "data/shots.json", text: shotsWithUpload(shots, meshPath, photos.length, now()) },
+      ...photos.map((photo, index) => ({ path: imageName(key, index + 1), base64: base64(photo) })),
+      { path: "data/shots.json", text: shotsWithUpload(shots, key, photos.length, now()) },
     ],
   });
-  const branch = `${UPLOAD_BRANCH_PREFIX}${meshStem(meshPath)}`;
+  const branch = `${UPLOAD_BRANCH_PREFIX}${stem}`;
   if (!(await github.createBranch(branch, sha))) {
     // the branch exists: either another upload for this mesh opened its pull request a moment ago,
     // or it is left over from a closed upload and nothing uses it
-    if ((await github.pendingStems()).has(meshStem(meshPath))) throw new Refusal(409, `${meshPath} already has an upload waiting to merge.`);
+    if ((await github.pendingStems()).has(stem)) throw new Refusal(409, `${look} already has an upload waiting to merge.`);
     await github.deleteBranchIfPresent(branch);
-    if (!(await github.createBranch(branch, sha))) throw new Refusal(409, `${meshPath} already has an upload waiting to merge.`);
+    if (!(await github.createBranch(branch, sha))) throw new Refusal(409, `${look} already has an upload waiting to merge.`);
   }
   const name = cleanName(form.get("name"));
   const pr = await github.openPull({
     branch,
     title,
     body: [
-      `${photos.length} photo${photos.length > 1 ? "s" : ""} for \`${meshPath}\`, sent from the upload page${name ? ` by ${name}` : ""}.`,
+      `${photos.length} photo${photos.length > 1 ? "s" : ""} for \`${meshPath}\`${material ? ` with the \`${material}\` material` : ""}, sent from the upload page${name ? ` by ${name}` : ""}.`,
       "",
       "Merges by itself once the upload guard approves it and CI passes.",
     ].join("\n"),

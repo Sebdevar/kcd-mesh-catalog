@@ -1,6 +1,6 @@
 import unittest
 
-from catalogue_files import image_name
+from catalogue_files import image_name, variant_key
 from rebuild_uploads import added_entries, rebuilt_shots, shots_text
 
 MESH = "objects/manmade/barrels/barrel_a.cgf"
@@ -27,6 +27,14 @@ class RebuiltShotsTest(unittest.TestCase):
         base = {OLD: {"photos": [], "blocked": True}}
         head = {**base, MESH: ENTRY}
         self.assertEqual(rebuilt_shots({}, base, head), {MESH: ENTRY})
+
+    def test_a_variant_upload_is_rebuilt_on_its_own_key(self):
+        variant = variant_key(MESH, "barrel_dark")
+        entry = {"photos": [image_name(variant, 1)], "v": 2}
+        head = {variant: entry}
+        main = {MESH: {"photos": [image_name(MESH, 1)], "v": 3}}  # the mesh itself got photos meanwhile
+        self.assertEqual(rebuilt_shots(main, {}, head), {**main, variant: entry})
+        self.assertIsNone(rebuilt_shots({variant: {"photos": [image_name(variant, 1)], "v": 4}}, {}, head))
 
     def test_shots_text_matches_the_tools(self):
         self.assertEqual(shots_text({"b": {"photos": []}, "a": {"v": 1}}), '{\n  "a": {\n    "v": 1\n  },\n  "b": {\n    "photos": []\n  }\n}')

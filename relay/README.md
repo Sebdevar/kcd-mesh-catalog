@@ -3,8 +3,12 @@
 A Cloudflare Worker between the upload page (`upload.html`) and GitHub. It holds the passcode and signs in to
 GitHub as a GitHub App, so neither ever reaches a browser. It also keeps the tags, in a Cloudflare D1 database.
 
-- `GET /pending`: the meshes with an upload waiting to merge, as stems (`manmade__barrels__barrel_a`).
-- `POST /upload`: a form with `passcode`, `mesh`, `name` (optional) and `photo1` to `photo4` (JPEG).
+- `GET /pending`: `{"stems", "variants"}`: the meshes with an upload waiting to merge, as stems
+  (`manmade__barrels__barrel_a`), and the meshes with another material, as `<stem>@<material>`
+  (`manmade__barrels__barrel_a@barrel_dark`). `"variants": true` tells the upload page that this relay takes photos
+  of other materials; without it the page offers none, so deploy the relay for them to appear.
+- `POST /upload`: a form with `passcode`, `mesh`, `material` (optional: one of the mesh's other materials), `name`
+  (optional) and `photo1` to `photo4` (JPEG; `photo1` and `photo2` with a material).
 - `GET /tags`: every tag with its mesh count, and each mesh's tags. Kept for 30 seconds.
 - `POST /tags`: JSON `{"mesh", "tag"}`, adds a tag to a mesh. No passcode. A tag the mesh already has changes
   nothing. Limits per day: 200 tags and 20 new tag names per IP address, 1,000 tags and 100 new tag names in all.
@@ -20,10 +24,14 @@ For an upload, it checks:
 - the daily limits: 25 uploads per IP address, 60 in total, and 10 wrong passcodes per IP address. The bypass
   passcode (`BYPASS_PASSCODE`) is accepted in place of the passcode and skips the upload limits; a mapper who
   reaches a limit is told to ask Thornholt on Discord for it
-- that there are 1 to 4 photos, each a JPEG of at most 500 KB
-- that the mesh is in `data/meshes.json`, has no entry in `data/shots.json`, and has no upload waiting
+- that there are 1 to 4 photos (1 or 2 with a material), each a JPEG of at most 500 KB
+- that the mesh is in `data/meshes.json`
+- without a material: that the mesh has no entry in `data/shots.json` and no upload waiting
+- with a material: that the material is one of the mesh's `"materials"` in `data/meshes.json`, that the mesh is not
+  blocked or unusable, and that the variant (`<mesh path>#<material>`) has no entry and no upload waiting
 
-It then commits the photos and the new `shots.json` entry to the branch `upload/<stem>` and opens a pull request.
+It then commits the photos and the new `shots.json` entry to the branch `upload/<stem>` (`upload/<stem>@<material>`
+with a material) and opens a pull request.
 The upload guard workflow (`.github/workflows/upload-guard.yml`) approves it and turns on auto-merge, and it merges
 once CI passes.
 

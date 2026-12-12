@@ -132,6 +132,7 @@ dialog::backdrop { background: rgb(0 0 0 / 0.7); }
 .material-list .path-row code { padding: 5px 8px; font-size: 12px; }
 .material-list .path-row button { padding: 5px 12px; }
 .material-note { display: block; font-size: 12px; color: var(--dim); margin-top: 2px; }
+.material-upload { display: inline-block; font-size: 12px; margin-top: 2px; }
 
 /* tags: the labels look like small group buttons */
 .tag-label, .tag-more {
@@ -191,6 +192,15 @@ a { color: var(--gold); }
 }
 .mesh-results button:hover, .mesh-results button:focus-visible { background: var(--well); color: var(--gold); }
 .chosen-mesh { font-weight: 600; word-break: break-all; }
+.look-choice { margin-top: 8px; }
+.look-choice[hidden] { display: none; }
+.look-choice label { font-weight: 600; margin-right: 8px; }
+.look-choice select {
+  max-width: 100%; padding: 7px 10px; font: inherit; color: var(--text);
+  background: var(--well); border: 1px solid var(--line); border-radius: 8px;
+}
+.look-choice select:focus { border-color: var(--gold-dim); outline: none; }
+.look-choice .hint { margin: 4px 0 0; }
 .photo-slots { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
 .photo-slot { display: flex; gap: 12px; align-items: center; background: var(--well); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
 .photo-slot img { width: 120px; height: 90px; object-fit: contain; background: var(--bg); border-radius: 4px; }

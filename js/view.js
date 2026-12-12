@@ -42,8 +42,15 @@ function copyRow(text, label) {
   return row;
 }
 
-/** The "Other materials" list. A material with photos gets a thumbnail; `onShow(choice)` runs when one is clicked. */
-function renderMaterials(mesh, photosOfMaterial, onShow) {
+/** The upload page's link for a look of the mesh: its own (no `material`), or one of its other materials. */
+export const uploadLink = (meshPath, material) =>
+  `upload.html?mesh=${encodeURIComponent(meshPath)}${material ? `&material=${encodeURIComponent(material)}` : ""}`;
+
+/**
+ * The "Other materials" list. A material with photos gets a thumbnail; `onShow(choice)` runs when one is clicked.
+ * One with no entry in shots.json gets a link to the upload page, unless the mesh is `closed` to uploads.
+ */
+function renderMaterials(mesh, photosOfMaterial, onShow, closed) {
   const choices = materialChoices(mesh);
   const box = byId("detailMaterials");
   box.hidden = choices.length === 0;
@@ -52,7 +59,7 @@ function renderMaterials(mesh, photosOfMaterial, onShow) {
   list.append(...choices.map((choice) => {
     const item = element("li");
     item.dataset.material = choice.name;
-    const { photos, version } = photosOfMaterial(choice.name);
+    const { photos, version, entry } = photosOfMaterial(choice.name);
     if (photos.length) {
       const show = button("", () => onShow(choice), { className: "material-thumb", label: `Show the ${choice.name} look` });
       show.append(photo(photos[0], version, ""));
@@ -61,6 +68,10 @@ function renderMaterials(mesh, photosOfMaterial, onShow) {
     const text = element("div", "material-text");
     text.append(copyRow(choice.path, `Copy the material path ${choice.name}`));
     if (!choice.own) text.append(element("span", "material-note", "made for a similar mesh in this folder, may not fit"));
+    if (!entry && !closed) {
+      const add = Object.assign(element("a", "upload-link material-upload", "Add photos of this look"), { href: uploadLink(mesh.path, choice.name) });
+      text.append(add);
+    }
     item.append(text);
     return item;
   }));
@@ -266,13 +277,13 @@ export function showDetail(mesh, shot, photos, tagEditor, photosOfMaterial = () 
   byId("detailGroup").textContent = `${mesh.group} · ${mesh.folder}`;
   byId("detailTags").replaceChildren(...(tagEditor ? [tagEditor] : []));
   byId("detailPath").textContent = mesh.path;
-  renderMaterials(mesh, photosOfMaterial, showMaterial);
+  renderMaterials(mesh, photosOfMaterial, showMaterial, Boolean(shot?.blocked || shot?.unusable));
   showDefault();
   byId("detailNote").textContent = shot?.note ?? "";
   // only a mesh with no entry at all can take an upload (not one that is blocked or unusable)
-  const uploadLink = byId("detailUpload");
-  if (shot) uploadLink.removeAttribute("href");
-  else uploadLink.href = `upload.html?mesh=${encodeURIComponent(mesh.path)}`;
+  const ownUpload = byId("detailUpload");
+  if (shot) ownUpload.removeAttribute("href");
+  else ownUpload.href = uploadLink(mesh.path);
   const copyButton = byId("copyPath");
   copyButton.textContent = "Copy path";
   copyButton.onclick = async () => {

@@ -16,6 +16,11 @@ export async function meshPathsAt(github, sha) {
   return new Set(JSON.parse(await github.fileText(sha, "data/meshes.json")).map((mesh) => mesh.path));
 }
 
+/** Each mesh path in data/meshes.json at commit `sha`, with the names of its other materials (none for most). */
+export async function meshMaterialsAt(github, sha) {
+  return new Map(JSON.parse(await github.fileText(sha, "data/meshes.json")).map((mesh) => [mesh.path, mesh.materials ?? []]));
+}
+
 /** A file's text at `ref`, or null when the ref or the file is missing. */
 export async function fileTextIfPresent(github, ref, path) {
   try {
@@ -77,7 +82,8 @@ export class GitHub {
     return this.call("GET", `/repos/${this.repo}/contents/${path}?ref=${sha}`, { accept: "application/vnd.github.raw" });
   }
 
-  /** The branch names (without "upload/") of the open upload pull requests from this repository. */
+  /** The branch names (without "upload/") of the open upload pull requests from this repository:
+   *  <stem> for a mesh, <stem>@<material> for one of its other materials. */
   async pendingStems() {
     const pulls = await this.call("GET", `/repos/${this.repo}/pulls?state=open&per_page=100`);
     return new Set(pulls
