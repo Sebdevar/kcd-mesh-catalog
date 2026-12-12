@@ -717,6 +717,12 @@
     ],
     "v": 1797045497
   },
+  "objects/manmade/common_furniture/beds/high/bed_double_royal_a_blue.cgf#bed_royal_a": {
+    "photos": [
+      "img/manmade__common_furniture__beds__high__bed_double_royal_a_blue@bed_royal_a.jpg"
+    ],
+    "v": 1797045518
+  },
   "objects/manmade/common_furniture/beds/high/bed_double_royal_a_blue.cgf#bed_royal_a_emerald": {
     "photos": [
       "img/manmade__common_furniture__beds__high__bed_double_royal_a_blue@bed_royal_a_emerald.jpg"
