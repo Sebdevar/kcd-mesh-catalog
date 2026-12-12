@@ -1045,6 +1045,14 @@
     ],
     "v": 1797082604
   },
+  "objects/manmade/common_furniture/beds/high/bed_rustic_d.cgf": {
+    "photos": [
+      "img/manmade__common_furniture__beds__high__bed_rustic_d.jpg",
+      "img/manmade__common_furniture__beds__high__bed_rustic_d__2.jpg",
+      "img/manmade__common_furniture__beds__high__bed_rustic_d__3.jpg"
+    ],
+    "v": 1797082638
+  },
   "objects/manmade/common_furniture/beds/high/bed_rustic_d_no_pillow.cgf": {
     "photos": [
       "img/manmade__common_furniture__beds__high__bed_rustic_d_no_pillow.jpg",
