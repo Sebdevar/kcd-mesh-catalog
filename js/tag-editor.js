@@ -3,7 +3,9 @@
 // only ever put on the page as text, never as HTML.
 
 import { button, element } from "./dom.js";
-import { cleanTagName, closeTag, countOf, findTagLike, includesTag, INVALID_TAG_NAME, MAX_TAG_LENGTH, suggestTags } from "./tags.js";
+import {
+  cleanTagName, closeTag, countOf, findTagLike, includesTag, INVALID_TAG_NAME, MAX_TAG_LENGTH, protectedTag, protectedTagMessage, suggestTags,
+} from "./tags.js";
 
 const SUGGESTIONS = 8;
 
@@ -27,14 +29,16 @@ export function countAdded(counts, before, after) {
   return result;
 }
 
-/** Suggestions for what was typed, leaving out the tags the mesh already has, in any case or as a plural or singular. */
+/** Suggestions for what was typed, leaving out the tags the mesh already has, in any case or as a plural or singular,
+ *  and the protected tags, which cannot be added by hand. */
 export function editorSuggestions(input, counts, tags, limit = SUGGESTIONS) {
-  const own = (name) => findTagLike(tags, name) !== undefined;
+  const own = (name) => findTagLike(tags, name) !== undefined || protectedTag(name) !== undefined;
   // each own tag usually hides at most 3 names (itself, a plural, a singular): ask for enough to fill the list
   return suggestTags(input, counts, limit + 3 * tags.length).filter((name) => !own(name)).slice(0, limit);
 }
 
-/** What typing `input` and pressing Enter means: empty, invalid, have (nothing to do), ask ("Did you mean"), or add `name`. */
+/** What typing `input` and pressing Enter means: empty, invalid, have (nothing to do), protected (cannot be added by hand),
+ *  ask ("Did you mean"), or add `name`. */
 export function tagChoice(input, counts, tags) {
   if (typeof input !== "string" || !input.trim()) return { kind: "empty" };
   const name = cleanTagName(input);
@@ -42,8 +46,11 @@ export function tagChoice(input, counts, tags) {
   // a tag the mesh has in any case, or a plural or singular of it ("Fences" for "Fence"), is already there
   const own = findTagLike(tags, name);
   if (own !== undefined) return { kind: "have", name: own };
+  const reserved = protectedTag(name);
+  if (reserved !== undefined) return { kind: "protected", name: reserved };
   // a tag differing only in case is used as stored; a plural or a typo of one is asked about first
   const close = closeTag(name, counts);
+  if (close && protectedTag(close.name) !== undefined) return { kind: "protected", name: close.name };
   if (close && !close.same) return { kind: "ask", name: close.name, typed: name };
   return { kind: "add", name: close ? close.name : name };
 }
@@ -148,6 +155,7 @@ export function tagEditor({ tags, counts, onAdd }) {
   async function add(name) {
     if (sending) return;
     if (findTagLike(tags, name) !== undefined) return showHave(name); // a clicked suggestion or "Use"/"Create" too
+    if (protectedTag(name) !== undefined) return showMessage(protectedTagMessage(protectedTag(name)));
     sending = true;
     closeList();
     hidePrompt();
@@ -174,6 +182,7 @@ export function tagEditor({ tags, counts, onAdd }) {
     closeList();
     if (choice.kind === "invalid") showMessage(INVALID_TAG_NAME);
     else if (choice.kind === "have") showHave(choice.name);
+    else if (choice.kind === "protected") showMessage(protectedTagMessage(choice.name));
     else if (choice.kind === "ask") showPrompt(choice.name, choice.typed);
     else add(choice.name);
   }

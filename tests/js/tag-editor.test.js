@@ -85,3 +85,13 @@ test("suggestions work with a tag named constructor", () => {
 test("a tag the mesh already has is named in the message line", () => {
   assert.equal(alreadyTagged("Fence"), "Already tagged Fence.");
 });
+
+test("Variants cannot be added by hand: refused when typed, even as a typo, and never suggested", () => {
+  const counts = { ...COUNTS, Variants: 40 };
+  assert.deepEqual(tagChoice("variants", counts, []), { kind: "protected", name: "Variants" });
+  assert.deepEqual(tagChoice("Variant", counts, []), { kind: "protected", name: "Variants" });
+  assert.deepEqual(tagChoice("Varients", counts, []), { kind: "protected", name: "Variants" });
+  assert.deepEqual(tagChoice("variants", counts, ["Variants"]), { kind: "have", name: "Variants" });
+  assert.ok(!editorSuggestions("var", counts, []).includes("Variants"));
+  assert.ok(!editorSuggestions("", counts, []).includes("Variants"));
+});

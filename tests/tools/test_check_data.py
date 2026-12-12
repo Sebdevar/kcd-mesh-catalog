@@ -51,7 +51,34 @@ class ProblemsTest(unittest.TestCase):
         self.assertEqual(problems({MESH}, {MESH: {"img": P1, "photos": [P1]}}, {P1}), [f"{MESH}: uses the old img/back fields"])
 
 
+class VariantProblemsTest(unittest.TestCase):
+    VARIANT = MESH + "#barrel_b"
+    V1 = image_name(VARIANT, 1)
+    V2 = image_name(VARIANT, 2)
+    V3 = image_name(VARIANT, 3)
+
+    def test_variant_with_two_photos(self):
+        self.assertEqual(problems({MESH, self.VARIANT}, {self.VARIANT: {"photos": [self.V1, self.V2]}}, {self.V1, self.V2}), [])
+
+    def test_unknown_material(self):
+        self.assertEqual(problems({MESH}, {self.VARIANT: {"photos": [self.V1]}}, {self.V1}),
+                         [f"{self.VARIANT}: not a material of that mesh in data/meshes.json"])
+
+    def test_at_most_two_photos(self):
+        photos = [self.V1, self.V2, self.V3]
+        self.assertEqual(problems({self.VARIANT}, {self.VARIANT: {"photos": photos}}, set(photos)),
+                         [f"{self.VARIANT}: has 3 photos; a material takes at most 2"])
+
+    def test_cannot_be_unusable(self):
+        self.assertEqual(problems({self.VARIANT}, {self.VARIANT: {"photos": [self.V1], "unusable": True}}, {self.V1}),
+                         [f"{self.VARIANT}: a material cannot be unusable"])
+
+
 class TagProblemsTest(unittest.TestCase):
+    def test_protected_tag_may_not_be_stored(self):
+        self.assertEqual(tag_problems({MESH}, {MESH: ["Fence", "variant"]}),
+                         [f"{MESH}: tag 'variant' is set by the catalogue itself and may not be stored"])
+
     def test_consistent_tags(self):
         self.assertEqual(tag_problems({MESH}, {MESH: ["Decal", "Fence"]}), [])
 

@@ -329,3 +329,21 @@ test("POST /tags and /admin/tags accept an allowed Origin and no Origin at all",
     assert.deepEqual(await admin.json(), { tags: {}, meshes: {} });
   }
 });
+
+test("postTag refuses the protected Variants tag in any spelling, and stores nothing", async () => {
+  const db = fakeD1();
+  const github = fakeGitHub();
+  for (const tag of ["Variants", "variants", " VARIANT "]) {
+    await rejects(postTag(post({ mesh: KNOWN, tag }), { db, github, now }), 403, /Variants is set by the catalogue/);
+  }
+  assert.deepEqual((await getTags({ db, now })).tags, {});
+});
+
+test("the owner cannot rename or merge a tag into Variants either", async () => {
+  const db = fakeD1();
+  const kv = fakeKv();
+  await postTag(post({ mesh: KNOWN, tag: "wall" }), { db, github: fakeGitHub(), now });
+  await rejects(run({ db, kv }, { passcode: "secret", action: "rename", tag: "wall", name: "Variant" }), 403, /set by the catalogue/);
+  await rejects(run({ db, kv }, { passcode: "secret", action: "merge", from: "wall", into: "variants" }), 403, /set by the catalogue/);
+  assert.deepEqual((await getTags({ db, now })).meshes, { [KNOWN]: ["wall"] });
+});

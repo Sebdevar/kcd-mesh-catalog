@@ -23,7 +23,7 @@ The site (no build step, plain ES modules):
 
 The data:
 
-- `data/meshes.json`: every mesh, generated from the game's archives.
+- `data/meshes.json`: every mesh, generated from the game's archives. A mesh that can take other materials in the editor also has `"material"` (the path of its own material, without `.mtl`) and `"materials"` (the names of the others, which sit in the same folder as it). A material fits when it is in that folder and has the same sub-materials in the same order. The ones named after the mesh's own material come first; the detail view marks the rest as made for a similar mesh.
 - `data/shots.json`: the photos, keyed by mesh path:
   ```json
   { "objects/manmade/common_furniture/barrels/barrel_a.cgf": { "photos": ["img/manmade__common_furniture__barrels__barrel_a.jpg"], "note": "" } }
@@ -31,6 +31,11 @@ The data:
   `"photos"` is an ordered list: photo 1 is the thumbnail, and photo N is named `...__N.jpg` (photo 1 has no suffix), e.g. `..._barrel_a__2.jpg`. Doors use photo 2 for the back.
   `"unusable": true` hides a mesh that turns out to be a white or green designer placeholder.
   `"blocked": true` (with no photos) marks a mesh whose photos were taken down with `tools/remove_photos.py`: it shows as not photographed, and uploads to it are refused. Delete the entry to allow uploads again.
+  A mesh with one of its other materials (a variant) has its own entry, keyed `<mesh path>#<material name>`, with 1 or 2 photos named `...<mesh stem>@<material name>.jpg` and `...@<material name>__2.jpg`:
+  ```json
+  { "objects/manmade/structures/industrial/smitheries/unique/nebakov/smithery.cgf#smithery_nebakov_v2": { "photos": ["img/manmade__structures__industrial__smitheries__unique__nebakov__smithery@smithery_nebakov_v2.jpg"] } }
+  ```
+  The material must be one of the mesh's `"materials"`, and the entry cannot be unusable. In the detail view, a material with photos gets a thumbnail; clicking it shows that look in the photo area. Uploads cannot add these yet: the relay refuses them, and the upload guard leaves such a pull request for a person.
 - `data/tags.json`: a nightly copy of the tags, keyed by mesh path (see Tags):
   ```json
   { "objects/manmade/common_furniture/barrels/barrel_a.cgf": ["Barrel", "Prefab piece"] }
@@ -49,7 +54,9 @@ The tools:
   python tools/add_shot.py <mesh path> <image file> --first             # adds it as photo 1, the thumbnail; the others move down
   python tools/add_shot.py <mesh path> <image file> --replace <N>      # replaces photo N
   python tools/add_shot.py <mesh path> --unusable [note ...]
+  python tools/add_shot.py <mesh path> <image file> --material <name>  # a photo of the mesh with one of its other materials (at most 2)
   ```
+  `--material` works with `--first` and `--replace` too.
 - `tools/check_data.py`: checks that every photo in `data/shots.json` is for a known mesh, has the expected name and exists in `img/`, that `img/` holds no unused photos, and that every photo has a green background.
 - `tools/green.py`: the green background check. It samples the pixels 1 pixel in from each edge, 60 per side, and counts those that are green in hue, saturation and value (HSV): hue 0.25 to 0.45, saturation at least 0.55, value at least 0.12. A photo passes when at least 80% of the samples are green.
 - `tools/remove_photos.py`: takes a mesh's photos down and blocks it:
@@ -99,6 +106,12 @@ Anyone can tag a mesh from its detail view, with no passcode. The box suggests t
 case, is used as it is. Tag names are 1 to 30 letters, digits, spaces, hyphens or apostrophes. The tag
 buttons under the groups filter the meshes (`#t=` in the address bar), cards show up to three tags, and search words
 also match tag names. Nobody can remove a tag from the page.
+
+The "Variants" tag is protected: the site gives it to every mesh with other materials (`"materials"` in
+`data/meshes.json`), so it follows `tools/build_catalog.py`, and nobody adds it by hand. The relay refuses it from
+visitors and from the owner's rename and merge, in any case or as "Variant"; the tag box never suggests it; and
+`tools/check_data.py` (so also the nightly tags guard) refuses it in `data/tags.json`. The list of protected tags is
+`PROTECTED_TAGS` in `js/tags.js` and `tools/catalogue_files.py`.
 
 Meshes tagged "Unusable" (in any case) are hidden from the grid, the search and the group counts until the
 "Unusable" tag button is selected. Since anyone can tag, the owner removes a wrong "Unusable" tag with `tools/tags.py`.

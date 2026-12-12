@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from catalogue_files import ROOT, image_name, tag_name_problem, write_tags
+from catalogue_files import ROOT, image_name, protected_tag, tag_name_problem, variant_keys, write_tags
 
 MESH = "objects/manmade/barrels/barrel_a.cgf"
 
@@ -21,6 +21,21 @@ class ImageNameTest(unittest.TestCase):
         for mesh, position, expected in json.loads((ROOT / "tests" / "fixtures" / "image_names.json").read_text(encoding="utf-8")):
             with self.subTest(mesh=mesh, position=position):
                 self.assertEqual(image_name(mesh, position), expected)
+
+
+class VariantKeysTest(unittest.TestCase):
+    def test_each_mesh_with_each_other_material(self):
+        meshes = [{"path": MESH, "material": "objects/m/barrel_a", "materials": ["barrel_b", "barrel_c"]},
+                  {"path": "objects/m/bucket.cgf"}]
+        self.assertEqual(variant_keys(meshes), {MESH + "#barrel_b", MESH + "#barrel_c"})
+
+
+class ProtectedTagTest(unittest.TestCase):
+    def test_variants_in_any_case_or_singular(self):
+        for name in ("Variants", "variants", "VARIANT"):
+            self.assertEqual(protected_tag(name), "Variants")
+        self.assertIsNone(protected_tag("Variant colours"))
+        self.assertIsNone(protected_tag("Fence"))
 
 
 class TagNameProblemTest(unittest.TestCase):

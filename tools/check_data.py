@@ -5,19 +5,26 @@ Exits with an error listing any problems.
 """
 import sys
 
-from catalogue_files import IMAGES_FOLDER, ROOT, SHOTS_FILE, TAGS_FILE, image_name, mesh_paths, read_json, tag_name_problem
+from catalogue_files import (IMAGES_FOLDER, MAX_VARIANT_PHOTOS, ROOT, SHOTS_FILE, TAGS_FILE, VARIANT_MARK, image_name,
+                             mesh_paths, protected_tag, read_json, tag_name_problem, variant_keys)
 from green import GREEN_THRESHOLD, image_green_score
 
 
-def problems(mesh_paths, shots, image_files, green_scores=None):
-    """Every shot is for a known mesh and lists its photos in order under the names add_shot.py gives them; every image
-    is used and exists. `green_scores` maps images to their green_score(); a photo below the threshold is a problem."""
+def problems(known_keys, shots, image_files, green_scores=None):
+    """Every shot is for a known mesh, or a known variant ("mesh#material", see variant_keys), and lists its photos in
+    order under the names add_shot.py gives them; every image is used and exists. A variant has at most 2 photos and
+    is never unusable. `green_scores` maps images to their green_score(); a photo below the threshold is a problem."""
     found = []
     used_images = set()
     for path, shot in shots.items():
         photos = shot.get("photos", [])
-        if path not in mesh_paths:
-            found.append(f"{path}: not in data/meshes.json")
+        variant = VARIANT_MARK in path
+        if path not in known_keys:
+            found.append(f"{path}: not a material of that mesh in data/meshes.json" if variant else f"{path}: not in data/meshes.json")
+        if variant and len(photos) > MAX_VARIANT_PHOTOS:
+            found.append(f"{path}: has {len(photos)} photos; a material takes at most {MAX_VARIANT_PHOTOS}")
+        if variant and shot.get("unusable"):
+            found.append(f"{path}: a material cannot be unusable")
         if "img" in shot or "back" in shot:
             found.append(f"{path}: uses the old img/back fields")
         if shot.get("blocked") and photos:
@@ -38,7 +45,8 @@ def problems(mesh_paths, shots, image_files, green_scores=None):
 
 
 def tag_problems(mesh_paths, tags):
-    """Every tagged mesh is known and has a non-empty list of clean names, none repeated in different capitals."""
+    """Every tagged mesh is known and has a non-empty list of clean names, none repeated in different capitals and
+    none protected (the catalogue sets those itself, so the relay never stores them)."""
     if not isinstance(tags, dict):
         return ["data/tags.json: must be an object"]
     found = []
@@ -58,6 +66,8 @@ def tag_problems(mesh_paths, tags):
             problem = tag_name_problem(name)
             if problem:
                 found.append(f"{path}: {problem}")
+            if protected_tag(name):
+                found.append(f"{path}: tag {name!r} is set by the catalogue itself and may not be stored")
             if name.lower() in seen:
                 found.append(f"{path}: tag {name!r} appears twice")
             seen.add(name.lower())
@@ -70,7 +80,7 @@ def main():
     tags = read_json(TAGS_FILE, {})
     image_files = {f"{IMAGES_FOLDER.name}/{file.name}" for file in IMAGES_FOLDER.glob("*")}
     green_scores = {image: image_green_score(ROOT / image) for image in image_files if image.endswith(".jpg")}
-    found = problems(known_paths, shots, image_files, green_scores) + tag_problems(known_paths, tags)
+    found = problems(known_paths | variant_keys(), shots, image_files, green_scores) + tag_problems(known_paths, tags)
     for problem in found:
         print(problem)
     if found:

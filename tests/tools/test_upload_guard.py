@@ -42,6 +42,14 @@ class GuardTest(unittest.TestCase):
         del removed[OTHER]
         self.assertIn(f"removes the entry for {OTHER}", check(head_shots=removed))
 
+    def test_photos_of_another_material_wait_for_a_person(self):
+        # uploads cannot add a mesh's photos with another material ("mesh#material") yet; the owner adds those
+        variant = MESH + "#barrel_dark"
+        photo = image_name(variant, 1)
+        shots = {**BASE, variant: {"photos": [photo], "v": 2}}
+        self.assertIn(f"{variant} is not in data/meshes.json",
+                      check(files(photos=(photo,)), head_shots=shots, branch="upload/manmade__barrels__barrel_a@barrel_dark"))
+
     def test_mesh_that_already_has_an_entry_on_main(self):
         self.assertIn("adds no entry to data/shots.json", check(base_shots=head()))
 

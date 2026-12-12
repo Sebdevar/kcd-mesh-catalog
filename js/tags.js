@@ -14,6 +14,15 @@ export function cleanTagName(raw) {
   return name;
 }
 
+/** The tag every mesh with other materials gets, worked out from data/meshes.json (see Catalogue). Nobody adds it by hand. */
+export const VARIANTS_TAG = "Variants";
+const PROTECTED_TAGS = [VARIANTS_TAG];
+
+/** The protected tag `name` stands for (in any case, or as a plural or singular: "variant"), or undefined. */
+export const protectedTag = (name) => findTagLike(PROTECTED_TAGS, name);
+
+export const protectedTagMessage = (name) => `${name} is set by the catalogue itself and cannot be added by hand.`;
+
 /** A tag's count in a counts map; 0 when absent. Reads own properties only, so a tag named "constructor" is safe. */
 export function countOf(counts, name) {
   return Object.hasOwn(counts, name) ? counts[name] : 0;

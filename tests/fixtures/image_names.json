@@ -3,5 +3,8 @@
   ["objects/manmade/barrels/barrel_a.cgf", 2, "img/manmade__barrels__barrel_a__2.jpg"],
   ["objects/manmade/barrels/barrel_a.cgf", 12, "img/manmade__barrels__barrel_a__12.jpg"],
   ["objects/characters/assets/doors/lvl1_door_a_left_dark.cdf", 1, "img/characters__assets__doors__lvl1_door_a_left_dark.jpg"],
-  ["objects/manmade/v1.2/thing.with.dots.cgf", 3, "img/manmade__v1.2__thing.with.dots__3.jpg"]
+  ["objects/manmade/v1.2/thing.with.dots.cgf", 3, "img/manmade__v1.2__thing.with.dots__3.jpg"],
+  ["objects/manmade/a/smithery.cgf#smithery_nebakov_v2", 1, "img/manmade__a__smithery@smithery_nebakov_v2.jpg"],
+  ["objects/manmade/a/smithery.cgf#smithery_nebakov_v2", 2, "img/manmade__a__smithery@smithery_nebakov_v2__2.jpg"],
+  ["objects/manmade/v1.2/thing.with.dots.cgf#beam-timberwall-d", 1, "img/manmade__v1.2__thing.with.dots@beam-timberwall-d.jpg"]
 ]

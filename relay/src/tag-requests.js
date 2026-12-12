@@ -1,5 +1,5 @@
 // The relay's tag requests: GET /tags, POST /tags and the owner's POST /admin/tags. index.js wires them to the Worker.
-import { cleanTagName, INVALID_TAG_NAME } from "../../js/tags.js";
+import { cleanTagName, INVALID_TAG_NAME, protectedTag, protectedTagMessage } from "../../js/tags.js";
 import { meshPathsAt } from "./github.js";
 import { dayOf, ipOf, Refusal, sameText } from "./http.js";
 import { recordFailedPasscode, tooManyFailures } from "./limits.js";
@@ -87,6 +87,12 @@ export async function readJsonBody(request, maxBytes) {
   return body;
 }
 
+/** Refuses with 403 a protected tag name (see protectedTag): the catalogue sets those from data/meshes.json. */
+function refuseProtected(name) {
+  const reserved = typeof name === "string" ? protectedTag(name.trim()) : undefined;
+  if (reserved) throw new Refusal(403, protectedTagMessage(reserved));
+}
+
 /** Adds a tag to a mesh; returns the mesh's tags, or throws a Refusal. */
 export async function postTag(request, { db, github, now = () => Date.now() }) {
   const ip = ipOf(request);
@@ -95,6 +101,7 @@ export async function postTag(request, { db, github, now = () => Date.now() }) {
   const body = await readJsonBody(request, MAX_TAG_BODY);
   const name = cleanTagName(body.tag);
   if (name === null) throw new Refusal(400, INVALID_TAG_NAME);
+  refuseProtected(name);
   const mesh = String(body.mesh ?? "").toLowerCase();
   if (!(await meshPaths(github, now)).has(mesh)) throw new Refusal(400, `Unknown mesh: ${mesh.slice(0, 200)}`);
 
@@ -129,10 +136,12 @@ const ACTIONS = {
     return { meshes: await deleteTag(db, field(body, "tag")) };
   },
   async merge(db, body) {
+    refuseProtected(field(body, "into"));
     return { meshes: await mergeTags(db, field(body, "from"), field(body, "into")) };
   },
   async rename(db, body) {
     const name = field(body, "name");
+    refuseProtected(name);
     await renameTag(db, field(body, "tag"), name);
     return { name: cleanTagName(name) };
   },

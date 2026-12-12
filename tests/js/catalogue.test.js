@@ -96,3 +96,26 @@ test("counts leave out meshes tagged Unusable, except the Unusable tag's own cou
   assert.deepEqual(tagged.groupCounts(), { [ALL_GROUPS]: 2, Tools: 2 });
   assert.deepEqual({ ...tagged.tagCounts() }, { Unusable: 1, Fence: 1 });
 });
+
+test("a mesh's photos with another material, under mesh#material", () => {
+  const shots = { ...SHOTS, "objects/b/bucket_a.cgf#bucket_dark": { photos: ["img/b__bucket_a@bucket_dark.jpg"], v: 7 } };
+  const withLooks = new Catalogue(MESHES, shots);
+  const bucket = withLooks.meshes.find((m) => m.path === "objects/b/bucket_a.cgf");
+  assert.deepEqual(withLooks.materialPhotosOf(bucket, "bucket_dark"), { photos: ["img/b__bucket_a@bucket_dark.jpg"], version: 7 });
+  assert.deepEqual(withLooks.materialPhotosOf(bucket, "bucket_red"), { photos: [], version: undefined });
+  assert.equal(withLooks.meshes.length, 3, "a material's entry is not a mesh of its own");
+});
+
+test("a mesh with other materials is tagged Variants, after its own tags, whatever the relay sends", () => {
+  const meshes = [...MESHES, { ...mesh("objects/a/smithery.cgf", "Structures"), material: "objects/a/smithery", materials: ["smithery_v2"] }];
+  const withVariants = new Catalogue(meshes, SHOTS);
+  const smithery = withVariants.meshes.find((m) => m.path === "objects/a/smithery.cgf");
+  assert.deepEqual(withVariants.tagsOf(smithery), ["Variants"]);
+  withVariants.setTags({ "objects/a/smithery.cgf": ["Forge"], "objects/a/table.cgf": ["Bench"] });
+  assert.deepEqual(withVariants.tagsOf(smithery), ["Forge", "Variants"]);
+  assert.deepEqual(withVariants.tagsOf(withVariants.meshes.find((m) => m.path === "objects/a/table.cgf")), ["Bench"]);
+  withVariants.setMeshTags("objects/a/smithery.cgf", ["Forge", "Roof"]);
+  assert.deepEqual(withVariants.tagsOf(smithery), ["Forge", "Roof", "Variants"]);
+  assert.equal(withVariants.tagCounts().Variants, 1);
+  assert.deepEqual(paths(withVariants.search({ query: "", group: ALL_GROUPS, photographedOnly: false, tags: ["variants"] })), ["objects/a/smithery.cgf"]);
+});

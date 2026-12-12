@@ -5,7 +5,8 @@ from pathlib import Path
 from unittest import mock
 
 import build_catalog
-from build_catalog import DOORS_FOLDER, catalogue_entry, group_of, is_wanted, prune_tags_file, pruned_tags
+from build_catalog import (DOORS_FOLDER, catalogue_entry, group_of, is_wanted, material_of_mesh, material_slots,
+                           other_materials, prune_tags_file, pruned_tags)
 
 
 class IsWantedTest(unittest.TestCase):
@@ -37,6 +38,69 @@ class CatalogueEntryTest(unittest.TestCase):
             "folder": "characters/assets/doors",
             "group": "Doors",
         })
+
+
+    def test_with_other_materials(self):
+        entry = catalogue_entry("objects/a/smithery.cgf", "objects/a/smithery_nebakov", ["smithery_nebakov_v2"])
+        self.assertEqual(entry["material"], "objects/a/smithery_nebakov")
+        self.assertEqual(entry["materials"], ["smithery_nebakov_v2"])
+
+    def test_no_material_fields_without_others(self):
+        entry = catalogue_entry("objects/a/smithery.cgf", "objects/a/smithery_nebakov", [])
+        self.assertNotIn("material", entry)
+        self.assertNotIn("materials", entry)
+
+
+class MaterialOfMeshTest(unittest.TestCase):
+    def test_finds_the_material_after_the_compiler_version(self):
+        data = (b"CrChF\0W:\\KCD2\\Data\\objects\\a\\smithery.max\0 RCVer:1.8 \0"
+                b"objects/manmade/A/smithery_nebakov\0corners\0timber_wall_a\0")
+        self.assertEqual(material_of_mesh(data), "objects/manmade/a/smithery_nebakov")
+
+    def test_skips_source_and_texture_paths(self):
+        data = b"RCVer\0objects/a/model.max\0objects/a/wall_diff.tif\0objects/a/wall\0"
+        self.assertEqual(material_of_mesh(data), "objects/a/wall")
+
+    def test_none_without_a_material(self):
+        self.assertIsNone(material_of_mesh(b"CrChF RCVer:1.8 corners"))
+
+
+def mtl(*names):
+    subs = "".join(f'<Material Name="{name}" />' for name in names)
+    return f'<?xml version="1.0"?><Material><SubMaterials>{subs}</SubMaterials></Material>'.encode()
+
+
+class MaterialSlotsTest(unittest.TestCase):
+    def test_sub_material_names_in_order(self):
+        self.assertEqual(material_slots(mtl("Corners", "planks")), ("corners", "planks"))
+
+    def test_single_material(self):
+        self.assertEqual(material_slots(b'<Material Shader="Illum" />'), ())
+
+    def test_unreadable(self):
+        self.assertIsNone(material_slots(b"not xml"))
+
+
+class OtherMaterialsTest(unittest.TestCase):
+    SLOTS = {
+        "objects/a/smithery_nebakov": ("corners", "planks"),
+        "objects/a/smithery_nebakov_v2": ("corners", "planks"),
+        "objects/a/barn": ("corners", "planks"),
+        "objects/a/roof": ("corners",),                  # other sub-materials
+        "objects/b/smithery_nebakov_v3": ("corners", "planks"),  # other folder
+        "objects/a/broken": None,
+    }
+
+    def test_same_folder_and_sub_materials_own_variants_first(self):
+        self.assertEqual(other_materials("objects/a/smithery_nebakov", self.SLOTS), ["smithery_nebakov_v2", "barn"])
+
+    def test_unknown_or_unreadable_material(self):
+        self.assertEqual(other_materials("objects/a/missing", self.SLOTS), [])
+        self.assertEqual(other_materials("objects/a/broken", self.SLOTS), [])
+
+    def test_whitebox_placeholders_are_left_out(self):
+        slots = {"objects/w/whitebox": (), "objects/w/whitebox_b": ()}
+        self.assertEqual(other_materials("objects/w/whitebox", slots), [])
 
 
 class PrunedTagsTest(unittest.TestCase):

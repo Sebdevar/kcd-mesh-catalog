@@ -20,6 +20,64 @@ const DOORS_FOLDER = "objects/characters/assets/doors/";
 export const pathToCopy = (path) =>
   path.startsWith(DOORS_FOLDER) ? path : path.replace(/^objects\//, "");
 
+/**
+ * The other materials the mesh can be given in the editor, as {name, path, own}: `path` is what goes in the
+ * editor's material field (no .mtl), and `own` marks one named after the mesh's own material, so made for it.
+ */
+export function materialChoices(mesh) {
+  if (!mesh.material || !mesh.materials?.length) return [];
+  const folder = mesh.material.slice(0, mesh.material.lastIndexOf("/") + 1);
+  const ownName = mesh.material.slice(folder.length);
+  return mesh.materials.map((name) => ({ name, path: folder + name, own: name.startsWith(ownName) }));
+}
+
+/** A path with a button that copies it, showing "Copied" afterwards. */
+function copyRow(text, label) {
+  const row = element("div", "path-row");
+  const copy = button("Copy", async () => {
+    await navigator.clipboard.writeText(text);
+    copy.textContent = "Copied";
+  }, { label });
+  row.append(element("code", "", text), copy);
+  return row;
+}
+
+/** The "Other materials" list. A material with photos gets a thumbnail; `onShow(choice)` runs when one is clicked. */
+function renderMaterials(mesh, photosOfMaterial, onShow) {
+  const choices = materialChoices(mesh);
+  const box = byId("detailMaterials");
+  box.hidden = choices.length === 0;
+  if (!choices.length) return box.replaceChildren();
+  const list = element("ul", "material-list");
+  list.append(...choices.map((choice) => {
+    const item = element("li");
+    item.dataset.material = choice.name;
+    const { photos, version } = photosOfMaterial(choice.name);
+    if (photos.length) {
+      const show = button("", () => onShow(choice), { className: "material-thumb", label: `Show the ${choice.name} look` });
+      show.append(photo(photos[0], version, ""));
+      item.append(show);
+    }
+    const text = element("div", "material-text");
+    text.append(copyRow(choice.path, `Copy the material path ${choice.name}`));
+    if (!choice.own) text.append(element("span", "material-note", "made for a similar mesh in this folder, may not fit"));
+    item.append(text);
+    return item;
+  }));
+  box.replaceChildren(
+    element("h3", "", "Other materials"),
+    element("p", "hint", `Its own material is ${mesh.material}. Place the mesh, then set its material to one of these to change its look.`),
+    list,
+  );
+}
+
+/** Marks the material whose look the photo area shows (none for the default look). */
+function showCurrentMaterial(name) {
+  for (const item of byId("detailMaterials").querySelectorAll("li")) {
+    item.toggleAttribute("data-current", item.dataset.material === name);
+  }
+}
+
 const NO_PHOTO_TEXT = "not photographed yet";
 const CARD_TAGS = 3;
 
@@ -140,53 +198,76 @@ export function focusCard(path) {
   [...byId("grid").children].find((card) => card.dataset.path === path)?.focus();
 }
 
-/** Opens the detail dialog on the mesh's first photo; with several photos, small buttons and the arrow keys switch between them.
- *  `tagEditor` (from tag-editor.js) goes under the group line. */
-export function showDetail(mesh, shot, photos, tagEditor) {
-  const dialog = byId("detail");
+/**
+ * Shows `photos` in the dialog's photo area, the first one large; with several, small buttons and the arrow keys
+ * switch between them. `label` names what is shown in the alt texts, and `banner`, if given, goes above the photo.
+ */
+function showPhotos(dialog, photos, version, label, banner) {
   const box = byId("detailPhotos");
-  const version = shot?.v;
   const total = photos.length;
-  if (!total) {
-    box.replaceChildren(element("span", "no-photo", NO_PHOTO_TEXT));
-  } else {
-    const large = photo(photos[0], version, total > 1 ? `${mesh.name}, photo 1 of ${total}` : mesh.name);
-    large.loading = "eager";
-    box.replaceChildren(large);
-    if (total > 1) {
-      let current = 0;
-      const buttons = photos.map((file, index) => {
-        const thumbButton = button("", () => show(index), { label: `Photo ${index + 1} of ${total}` });
-        thumbButton.append(photo(file, version, ""));
-        return thumbButton;
-      });
-      const show = (index) => {
-        current = Math.max(0, Math.min(total - 1, index));
-        large.src = photoSrc(photos[current], version);
-        large.alt = `${mesh.name}, photo ${current + 1} of ${total}`;
-        buttons.forEach((thumbButton, i) => thumbButton.setAttribute("aria-current", String(i === current)));
-      };
-      show(0);
-      const thumbs = element("div", "gallery-thumbs");
-      thumbs.append(...buttons);
-      box.append(thumbs);
-      // assigned (not added) so opening another mesh replaces the previous mesh's handler
-      dialog.onkeydown = (event) => {
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (event.target instanceof HTMLInputElement) return; // the arrow keys move the caret in the tag box
-        if (event.key === "ArrowLeft") show(current - 1);
-        else if (event.key === "ArrowRight") show(current + 1);
-        else return;
-        if (buttons.includes(document.activeElement)) buttons[current].focus();
-        event.preventDefault();
-      };
-    }
-  }
-  if (total < 2) dialog.onkeydown = null;
+  box.replaceChildren(...(banner ? [banner] : []));
+  dialog.onkeydown = null;
+  if (!total) return box.append(element("span", "no-photo", NO_PHOTO_TEXT));
+  const large = photo(photos[0], version, total > 1 ? `${label}, photo 1 of ${total}` : label);
+  large.loading = "eager";
+  box.append(large);
+  if (total < 2) return;
+  let current = 0;
+  const buttons = photos.map((file, index) => {
+    const thumbButton = button("", () => show(index), { label: `Photo ${index + 1} of ${total}` });
+    thumbButton.append(photo(file, version, ""));
+    return thumbButton;
+  });
+  const show = (index) => {
+    current = Math.max(0, Math.min(total - 1, index));
+    large.src = photoSrc(photos[current], version);
+    large.alt = `${label}, photo ${current + 1} of ${total}`;
+    buttons.forEach((thumbButton, i) => thumbButton.setAttribute("aria-current", String(i === current)));
+  };
+  show(0);
+  const thumbs = element("div", "gallery-thumbs");
+  thumbs.append(...buttons);
+  box.append(thumbs);
+  // assigned (not added) so opening another mesh replaces the previous mesh's handler
+  dialog.onkeydown = (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target instanceof HTMLInputElement) return; // the arrow keys move the caret in the tag box
+    if (event.key === "ArrowLeft") show(current - 1);
+    else if (event.key === "ArrowRight") show(current + 1);
+    else return;
+    if (buttons.includes(document.activeElement)) buttons[current].focus();
+    event.preventDefault();
+  };
+}
+
+/**
+ * Opens the detail dialog on the mesh's photos. `tagEditor` (from tag-editor.js) goes under the group line.
+ * `photosOfMaterial(name)` gives {photos, version} for one of the mesh's other materials, whose look can be shown instead.
+ */
+export function showDetail(mesh, shot, photos, tagEditor, photosOfMaterial = () => ({ photos: [] })) {
+  const dialog = byId("detail");
+  const showDefault = () => {
+    showPhotos(dialog, photos, shot?.v, mesh.name);
+    showCurrentMaterial(null);
+  };
+  const showMaterial = ({ name }) => {
+    const look = photosOfMaterial(name);
+    const banner = element("div", "look-banner");
+    const back = button("Back to the default look", () => {
+      showDefault();
+      byId("detailMaterials").querySelector(`li[data-material="${CSS.escape(name)}"] .material-thumb`)?.focus();
+    });
+    banner.append(element("span", "", `With the ${name} material`), back);
+    showPhotos(dialog, look.photos, look.version, `${mesh.name} with the ${name} material`, banner);
+    showCurrentMaterial(name);
+    byId("detailPhotos").scrollIntoView({ block: "nearest" });
+  };
   byId("detailName").textContent = mesh.name;
   byId("detailGroup").textContent = `${mesh.group} · ${mesh.folder}`;
   byId("detailTags").replaceChildren(...(tagEditor ? [tagEditor] : []));
   byId("detailPath").textContent = mesh.path;
+  renderMaterials(mesh, photosOfMaterial, showMaterial);
+  showDefault();
   byId("detailNote").textContent = shot?.note ?? "";
   // only a mesh with no entry at all can take an upload (not one that is blocked or unusable)
   const uploadLink = byId("detailUpload");

@@ -26,6 +26,43 @@ def mesh_paths():
     return {mesh["path"] for mesh in read_json(MESHES_FILE, [])}
 
 
+# A mesh with another material (a variant) has its own photos in data/shots.json, under "<mesh path>#<material name>".
+VARIANT_MARK = "#"
+MAX_VARIANT_PHOTOS = 2
+
+
+def variant_key(mesh_path, material):
+    return f"{mesh_path}{VARIANT_MARK}{material}"
+
+
+def variant_keys(meshes=None):
+    """The shots.json key of every variant in data/meshes.json (or in `meshes`): each mesh with each of its other materials."""
+    meshes = read_json(MESHES_FILE, []) if meshes is None else meshes
+    return {variant_key(mesh["path"], material) for mesh in meshes for material in mesh.get("materials", [])}
+
+
+# Tags the catalogue sets itself from data/meshes.json (see VARIANTS_TAG in js/tags.js); nobody may add them by hand.
+PROTECTED_TAGS = ("Variants",)
+
+
+def tag_keys(name):
+    """The lowercased name plus each plural-stripped form that keeps 3+ characters, as tagKeys in js/tags.js."""
+    key = name.lower()
+    keys = [key]
+    if key.endswith("s") and len(key) - 1 >= 3:
+        keys.append(key[:-1])
+    if key.endswith("es") and len(key) - 2 >= 3:
+        keys.append(key[:-2])
+    return keys
+
+
+def protected_tag(name):
+    """The protected tag `name` stands for (any case, plural or singular), or None; as protectedTag in js/tags.js."""
+    keys = tag_keys(name)
+    return next((tag for tag in PROTECTED_TAGS if tag.lower() == keys[0]), None) or next(
+        (tag for tag in PROTECTED_TAGS if set(tag_keys(tag)) & set(keys)), None)
+
+
 def tag_name_problem(name):
     """Why a stored tag name is not already clean by the rules of cleanTagName in js/tags.js, or None when it is."""
     if not 1 <= len(name.encode("utf-16-le")) // 2 <= 30:  # UTF-16 units, as JavaScript counts
@@ -44,9 +81,12 @@ def write_tags(path, tags):
     path.write_bytes(text.encode("utf-8"))
 
 
-def image_name(mesh_path, position):
+def image_name(shot_key, position):
     """objects/manmade/barrels/barrel_a.cgf -> img/manmade__barrels__barrel_a.jpg for photo 1, ..._a__2.jpg for photo 2, and so on
-    (the folder keeps names unique)."""
+    (the folder keeps names unique). A variant, objects/manmade/barrels/barrel_a.cgf#barrel_b, gets
+    img/manmade__barrels__barrel_a@barrel_b.jpg: no game path holds an @, so it cannot clash with a mesh's photo."""
+    mesh_path, _, material = shot_key.partition(VARIANT_MARK)
     stem = str(Path(mesh_path).with_suffix("")).replace("\\", "/").removeprefix("objects/")
+    look = f"@{material}" if material else ""
     suffix = "" if position == 1 else f"__{position}"
-    return f"{IMAGES_FOLDER.name}/{stem.replace('/', '__')}{suffix}.jpg"
+    return f"{IMAGES_FOLDER.name}/{stem.replace('/', '__')}{look}{suffix}.jpg"
