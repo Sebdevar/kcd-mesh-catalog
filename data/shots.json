@@ -577,6 +577,15 @@
     ],
     "v": 1797042101
   },
+  "objects/manmade/common_decorations/rags/cloth_bed_rustic_a_c.cgf": {
+    "photos": [
+      "img/manmade__common_decorations__rags__cloth_bed_rustic_a_c.jpg",
+      "img/manmade__common_decorations__rags__cloth_bed_rustic_a_c__2.jpg",
+      "img/manmade__common_decorations__rags__cloth_bed_rustic_a_c__3.jpg",
+      "img/manmade__common_decorations__rags__cloth_bed_rustic_a_c__4.jpg"
+    ],
+    "v": 1797042331
+  },
   "objects/manmade/common_furniture/chairs/high/chair_fancy.cgf": {
     "note": "selection box visible, retake",
     "v": 1796559494,
