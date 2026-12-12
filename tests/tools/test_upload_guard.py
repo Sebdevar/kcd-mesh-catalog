@@ -1,7 +1,8 @@
+import json
 import unittest
 
 from catalogue_files import image_name, variant_key
-from upload_guard import guard_problems, stem_branch
+from upload_guard import built_on_shots, guard_problems, stem_branch
 
 MESH = "objects/manmade/barrels/barrel_a.cgf"
 OTHER = "objects/manmade/barrels/barrel_b.cgf"
@@ -163,6 +164,81 @@ class VariantGuardTest(unittest.TestCase):
 
     def test_an_entry_that_is_not_an_object(self):
         self.assertIn(f"the entry for {VARIANT} is not an object", check_variant(head_shots={**BASE, VARIANT: [V1]}))
+
+
+NEIGHBOUR = "objects/manmade/barrels/barrel_a_open.cgf"
+NEIGHBOUR_ENTRY = {"photos": [image_name(NEIGHBOUR, 1)], "v": 3}
+
+
+class BuiltOnTest(unittest.TestCase):
+    """An upload is judged against the commit it was built on, while main may have moved on since."""
+
+    def test_an_upload_sent_while_another_merged_passes(self):
+        # PR #56: built on main before a neighbouring upload merged; main now has an entry the upload never saw
+        main = {**BASE, NEIGHBOUR: NEIGHBOUR_ENTRY}
+        self.assertEqual(guard_problems(files(), BASE, head(), MESHES, BRANCH, main_shots=main), [])
+        self.assertEqual(guard_problems(files(photos=(V1, V2)), BASE, variant_head(), MESHES, VARIANT_BRANCH, VARIANTS, main), [])
+
+    def test_compared_with_main_alone_it_would_seem_to_remove_that_entry(self):
+        main = {**BASE, NEIGHBOUR: NEIGHBOUR_ENTRY}
+        self.assertIn(f"removes the entry for {NEIGHBOUR}", guard_problems(files(), main, head(), MESHES, BRANCH))
+
+    def test_changes_since_the_commit_it_was_built_on_are_still_refused(self):
+        main = {**BASE, NEIGHBOUR: NEIGHBOUR_ENTRY}
+        edited = head(**{OTHER: {"photos": [], "blocked": True}})
+        self.assertIn(f"changes the entry for {OTHER}", guard_problems(files(), BASE, edited, MESHES, BRANCH, main_shots=main))
+        removed = head()
+        del removed[OTHER]
+        self.assertIn(f"removes the entry for {OTHER}", guard_problems(files(), BASE, removed, MESHES, BRANCH, main_shots=main))
+
+    def test_an_entry_that_appeared_on_main_meanwhile_is_refused(self):
+        main = {**BASE, MESH: {"photos": [P1], "v": 9}}
+        self.assertIn(f"{MESH} got an entry on main after this upload was sent",
+                      guard_problems(files(), BASE, head(), MESHES, BRANCH, main_shots=main))
+        main = {**BASE, VARIANT: {"photos": [V1], "v": 9}}
+        self.assertIn(f"{VARIANT} got an entry on main after this upload was sent",
+                      guard_problems(files(photos=(V1, V2)), BASE, variant_head(), MESHES, VARIANT_BRANCH, VARIANTS, main))
+
+    def test_a_mesh_blocked_on_main_meanwhile_takes_no_variant_photos(self):
+        main = {**BASE, MESH: {"photos": [], "blocked": True}}
+        self.assertIn(f"{MESH} is closed to uploads, so are its other materials",
+                      guard_problems(files(photos=(V1, V2)), BASE, variant_head(), MESHES, VARIANT_BRANCH, VARIANTS, main))
+
+
+def fake_api(parents=("parent-sha",), status="ahead", shots=BASE):
+    calls = []
+
+    def api(path, raw=False):
+        calls.append(path)
+        if path == "/git/commits/head-sha":
+            return {"parents": [{"sha": sha} for sha in parents]}
+        if path == "/compare/parent-sha...main":
+            return {"status": status}
+        if path == "/contents/data/shots.json?ref=parent-sha" and raw:
+            return json.dumps(shots)
+        raise AssertionError(f"unexpected call {path}")
+    return api, calls
+
+
+class BuiltOnShotsTest(unittest.TestCase):
+    def test_the_parents_shots_when_it_is_on_main(self):
+        for status in ("ahead", "identical"):
+            api, calls = fake_api(status=status)
+            self.assertEqual(built_on_shots(api, "head-sha"), (BASE, None))
+            self.assertEqual(calls[-1], "/contents/data/shots.json?ref=parent-sha")
+
+    def test_none_for_a_commit_with_two_parents(self):
+        api, _ = fake_api(parents=("parent-sha", "other-sha"))
+        self.assertEqual(built_on_shots(api, "head-sha"), (None, "the head commit has 2 parents; an upload is one commit"))
+
+    def test_none_when_the_parent_is_not_on_main(self):
+        # e.g. a second commit on the branch: its parent is the first, which main does not have
+        for status in ("behind", "diverged"):
+            api, calls = fake_api(status=status)
+            shots, why_not = built_on_shots(api, "head-sha")
+            self.assertIsNone(shots)
+            self.assertIn("not one commit on top of main", why_not)
+            self.assertNotIn("/contents/data/shots.json?ref=parent-sha", calls)
 
 
 if __name__ == "__main__":
