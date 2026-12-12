@@ -846,6 +846,13 @@
     ],
     "v": 1797079285
   },
+  "objects/manmade/common_furniture/beds/high/bed_double_royal_c.cgf#bed_royal_c_gold": {
+    "photos": [
+      "img/manmade__common_furniture__beds__high__bed_double_royal_c@bed_royal_c_gold.jpg",
+      "img/manmade__common_furniture__beds__high__bed_double_royal_c@bed_royal_c_gold__2.jpg"
+    ],
+    "v": 1797079305
+  },
   "objects/manmade/common_furniture/beds/high/bed_double_royal_c.cgf#bed_royal_c_green": {
     "photos": [
       "img/manmade__common_furniture__beds__high__bed_double_royal_c@bed_royal_c_green.jpg",
