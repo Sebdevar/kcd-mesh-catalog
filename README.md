@@ -102,6 +102,9 @@ neither.
    after photo 1, and only `data/shots.json` and those photos may change. Its key is either a mesh in `main`'s
    `data/meshes.json` (1 to 4 photos), or `<mesh path>#<material>` for a material in that mesh's `"materials"` there,
    for a mesh that is not blocked or unusable on `main` (1 or 2 photos).
+   The guard compares the pull request with the commit it was built on (its only parent, which must be on `main`),
+   not with `main` as it is now: an upload sent while another merged would otherwise seem to remove that other
+   entry. Its new entry must still be missing on `main`.
 4. CI runs as for any pull request, green check included. The pull request merges once CI passes, and the site
    redeploys.
 5. `.github/workflows/upload-rebuild.yml` runs after every merge. If an upload for a neighbouring mesh now conflicts,
