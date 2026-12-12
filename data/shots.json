@@ -1037,6 +1037,14 @@
     ],
     "v": 1797082585
   },
+  "objects/manmade/common_furniture/beds/high/bed_prison_b.cgf": {
+    "photos": [
+      "img/manmade__common_furniture__beds__high__bed_prison_b.jpg",
+      "img/manmade__common_furniture__beds__high__bed_prison_b__2.jpg",
+      "img/manmade__common_furniture__beds__high__bed_prison_b__3.jpg"
+    ],
+    "v": 1797082604
+  },
   "objects/manmade/common_furniture/chairs/high/chair_fancy.cgf": {
     "note": "selection box visible, retake",
     "v": 1796559494,
