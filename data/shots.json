@@ -874,6 +874,13 @@
     ],
     "v": 1797079457
   },
+  "objects/manmade/common_furniture/beds/high/bed_double_rustic_b.cgf": {
+    "photos": [
+      "img/manmade__common_furniture__beds__high__bed_double_rustic_b.jpg",
+      "img/manmade__common_furniture__beds__high__bed_double_rustic_b__2.jpg"
+    ],
+    "v": 1797079476
+  },
   "objects/manmade/common_furniture/chairs/high/chair_fancy.cgf": {
     "note": "selection box visible, retake",
     "v": 1796559494,
