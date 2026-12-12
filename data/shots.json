@@ -709,6 +709,14 @@
     ],
     "v": 1797045164
   },
+  "objects/manmade/common_furniture/beds/high/bed_double_royal_a_blue.cgf": {
+    "photos": [
+      "img/manmade__common_furniture__beds__high__bed_double_royal_a_blue.jpg",
+      "img/manmade__common_furniture__beds__high__bed_double_royal_a_blue__2.jpg",
+      "img/manmade__common_furniture__beds__high__bed_double_royal_a_blue__3.jpg"
+    ],
+    "v": 1797045497
+  },
   "objects/manmade/common_furniture/chairs/high/chair_fancy.cgf": {
     "note": "selection box visible, retake",
     "v": 1796559494,
