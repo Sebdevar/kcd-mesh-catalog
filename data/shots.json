@@ -1137,6 +1137,12 @@
     ],
     "v": 1797115298
   },
+  "objects/manmade/structures/industrial/stables/cv_stable_e_1.cgf": {
+    "photos": [
+      "img/manmade__structures__industrial__stables__cv_stable_e_1.jpg"
+    ],
+    "v": 1797115462
+  },
   "objects/manmade/structures/industrial/waterworks/wells/well_castle.cgf": {
     "photos": [
       "img/manmade__structures__industrial__waterworks__wells__well_castle.jpg",
