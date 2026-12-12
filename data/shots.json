@@ -631,6 +631,15 @@
     ],
     "v": 1797043860
   },
+  "objects/manmade/common_furniture/beds/cradle/cradle.cgf": {
+    "photos": [
+      "img/manmade__common_furniture__beds__cradle__cradle.jpg",
+      "img/manmade__common_furniture__beds__cradle__cradle__2.jpg",
+      "img/manmade__common_furniture__beds__cradle__cradle__3.jpg",
+      "img/manmade__common_furniture__beds__cradle__cradle__4.jpg"
+    ],
+    "v": 1797043910
+  },
   "objects/manmade/common_furniture/chairs/high/chair_fancy.cgf": {
     "note": "selection box visible, retake",
     "v": 1796559494,
