@@ -756,6 +756,12 @@
     ],
     "v": 1797078689
   },
+  "objects/manmade/common_furniture/beds/high/bed_double_royal_a_emerald.cgf#bed_royal_a_light": {
+    "photos": [
+      "img/manmade__common_furniture__beds__high__bed_double_royal_a_emerald@bed_royal_a_light.jpg"
+    ],
+    "v": 1797078739
+  },
   "objects/manmade/common_furniture/chairs/high/chair_fancy.cgf": {
     "note": "selection box visible, retake",
     "v": 1796559494,
