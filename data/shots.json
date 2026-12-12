@@ -741,6 +741,15 @@
     ],
     "v": 1797045587
   },
+  "objects/manmade/common_furniture/beds/high/bed_double_royal_a_emerald.cgf": {
+    "photos": [
+      "img/manmade__common_furniture__beds__high__bed_double_royal_a_emerald.jpg",
+      "img/manmade__common_furniture__beds__high__bed_double_royal_a_emerald__2.jpg",
+      "img/manmade__common_furniture__beds__high__bed_double_royal_a_emerald__3.jpg",
+      "img/manmade__common_furniture__beds__high__bed_double_royal_a_emerald__4.jpg"
+    ],
+    "v": 1797078666
+  },
   "objects/manmade/common_furniture/chairs/high/chair_fancy.cgf": {
     "note": "selection box visible, retake",
     "v": 1796559494,
