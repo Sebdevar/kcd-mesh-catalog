@@ -3,13 +3,17 @@
 Usage:
     python tools/build_catalog.py "E:/steamlibrary/steamapps/common/kingdomcomedeliverance2/Data"
 
-Reads only the file lists inside the .pak archives (they are zip files): every mesh (.cgf) in
+Reads the file lists inside the .pak archives (they are zip files): every mesh (.cgf) in
 *Objects*.pak, plus the animated doors (.cdf) in *Characters*.pak, which the editor places like meshes.
 Skips level-of-detail copies, shadow proxies and designer helper folders.
+
+Also reads each mesh and every material (.mtl) in *Objects*.pak, to list the other materials a mesh
+can be given in the editor (see `other_materials`).
 """
 import re
 import sys
 import zipfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from catalogue_files import MESHES_FILE, TAGS_FILE, read_json, write_json, write_tags
@@ -75,14 +79,62 @@ def group_of(path):
     return next((group for folder, group in GROUPS if path.startswith(folder)), "Other")
 
 
-def catalogue_entry(path):
+def catalogue_entry(path, material=None, others=()):
+    """`material` is the path (no .mtl) of the mesh's own material and `others` the file names (no .mtl) of the
+    ones it can take instead, which sit in the same folder as it. Both are left out when there are no others."""
     folder, _, file_name = path.rpartition("/")
-    return {
+    entry = {
         "path": path,
         "name": Path(file_name).stem,
         "folder": folder.removeprefix("objects/"),
         "group": group_of(path),
     }
+    if others:
+        entry["material"] = material
+        entry["materials"] = list(others)
+    return entry
+
+
+# The mesh's material is stored in the mesh file, after the resource compiler's version string,
+# as a path without .mtl, e.g. "objects/manmade/structures/.../smithery_nebakov".
+MATERIAL_IN_MESH = re.compile(rb"objects/[a-z0-9_/\-.]+", re.IGNORECASE)
+NOT_A_MATERIAL = (b".max", b".cgf", b".tif", b".dds")
+
+
+def material_of_mesh(data):
+    """The path (lower case, no .mtl) of the material a .cgf file is built with, or None."""
+    start = max(data.find(b"RCVer"), 0)
+    for match in MATERIAL_IN_MESH.finditer(data, start):
+        found = match.group().rstrip(b".")
+        if not found.lower().endswith(NOT_A_MATERIAL):
+            return found.decode("ascii").lower()
+    return None
+
+
+def material_slots(data):
+    """The sub-material names of an .mtl file, in order and lower case (empty for a single material), or None if unreadable."""
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError:
+        return None
+    subs = root.find("SubMaterials")
+    return tuple((sub.get("Name") or "").lower() for sub in subs.findall("Material")) if subs is not None else ()
+
+
+def other_materials(material, slots_by_material):
+    """The materials (file names, no .mtl) a mesh built with `material` can be given instead.
+
+    A material fits when it is in the same folder and has the same sub-materials in the same order, so each part
+    of the mesh finds its slot. The ones named after the mesh's own material (smithery_nebakov_v2 for
+    smithery_nebakov) come first: they were made for this mesh. Placeholder "whitebox" materials are left out.
+    """
+    slots = slots_by_material.get(material)
+    if slots is None or "whitebox" in material:
+        return []
+    folder, _, own = material.rpartition("/")
+    fits = [other.rpartition("/")[2] for other, other_slots in slots_by_material.items()
+            if other != material and other_slots == slots and other.rpartition("/")[0] == folder]
+    return sorted(fits, key=lambda name: (not name.startswith(own), name))
 
 
 def pruned_tags(tags, paths):
@@ -102,15 +154,35 @@ def prune_tags_file(paths):
         print(f"{len(tags) - len(kept)} meshes no longer in the game dropped from {TAGS_FILE}")
 
 
+def read_materials(data_dir, mesh_paths):
+    """Reads the archives once: the material of each mesh in `mesh_paths`, and the sub-materials of every .mtl."""
+    material_by_mesh, slots_by_material = {}, {}
+    for archive in sorted(Path(data_dir).glob("*Objects*.pak")):
+        with zipfile.ZipFile(archive) as zip_file:
+            for name in zip_file.namelist():
+                path = name.replace("\\", "/").lower()
+                if path.endswith(".mtl"):
+                    slots_by_material[path[:-4]] = material_slots(zip_file.read(name))
+                elif path in mesh_paths:
+                    material_by_mesh[path] = material_of_mesh(zip_file.read(name))
+    return material_by_mesh, slots_by_material
+
+
 def main(data_dir):
     meshes = {path for path in files_in_archives(data_dir, "*Objects*.pak") if path.endswith(".cgf")}
     doors = {path for path in files_in_archives(data_dir, "*Characters*.pak")
              if path.startswith(DOORS_FOLDER) and path.endswith(".cdf")}
-    entries = [catalogue_entry(path) for path in sorted(meshes | doors)
-               if is_wanted(path, Path(path).stem)]
+    wanted = sorted(path for path in meshes | doors if is_wanted(path, Path(path).stem))
+    material_by_mesh, slots_by_material = read_materials(data_dir, set(wanted))
+
+    entries = []
+    for path in wanted:
+        material = material_by_mesh.get(path)
+        others = other_materials(material, slots_by_material) if material else []
+        entries.append(catalogue_entry(path, material, others))
 
     write_json(MESHES_FILE, entries, compact=True)
-    print(f"{len(entries)} meshes -> {MESHES_FILE}")
+    print(f"{len(entries)} meshes -> {MESHES_FILE}, {sum('materials' in entry for entry in entries)} with other materials")
     prune_tags_file({entry["path"] for entry in entries})
 
 

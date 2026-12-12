@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cleanTagName, tagKeys, editDistance, suggestTags, closeTag, includesTag, countOf, findTagLike } from "../../js/tags.js";
+import { cleanTagName, tagKeys, editDistance, suggestTags, closeTag, includesTag, countOf, findTagLike, protectedTag } from "../../js/tags.js";
 
 test("names are trimmed and collapsed", () => assert.equal(cleanTagName("  Prefab   piece "), "Prefab piece"));
 
@@ -119,4 +119,11 @@ test("cleanTagName normalizes to NFC, so a decomposed accent is the same name", 
   assert.equal(cleanTagName("Cafe\u0301"), "Caf\u00e9");
   assert.equal(cleanTagName("Caf\u00e9"), "Caf\u00e9");
   assert.equal(cleanTagName("e\u0301".repeat(30)), "\u00e9".repeat(30), "30 letters, not 60 code units");
+});
+
+test("protectedTag: Variants in any case or as a singular, nothing else", () => {
+  assert.equal(protectedTag("variants"), "Variants");
+  assert.equal(protectedTag("VARIANT"), "Variants");
+  assert.equal(protectedTag("Variant colours"), undefined);
+  assert.equal(protectedTag("Fence"), undefined);
 });

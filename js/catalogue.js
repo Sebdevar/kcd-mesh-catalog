@@ -1,6 +1,10 @@
 // The catalogue data and the questions asked of it. No page code here.
 //   data/meshes.json: every mesh, from tools/build_catalog.py
-//   data/shots.json:  photos taken in the editor, keyed by mesh path (see README.md)
+//   data/shots.json:  photos taken in the editor, keyed by mesh path, or "<mesh path>#<material>" for a mesh
+//                     with one of its other materials (see README.md)
+
+import { variantKey } from "./naming.js";
+import { includesTag, VARIANTS_TAG } from "./tags.js";
 
 export const ALL_GROUPS = "All";
 
@@ -23,6 +27,9 @@ export class Catalogue {
   constructor(meshes, shots) {
     this.shots = shots;
     this.tags = {};
+    // meshes with other materials (data/meshes.json) carry the Variants tag, whatever the relay says
+    this.variantPaths = new Set(meshes.filter((mesh) => mesh.materials?.length).map((mesh) => mesh.path));
+    this.setTags({});
     // meshes marked unusable after a look in the game stay out of the catalogue
     this.meshes = meshes.filter((mesh) => !this.shotOf(mesh)?.unusable);
   }
@@ -41,13 +48,26 @@ export class Catalogue {
     return this.shotOf(mesh)?.photos ?? [];
   }
 
+  /** The photos of the mesh with one of its other materials, and their version; no photos when there are none. */
+  materialPhotosOf(mesh, material) {
+    const shot = this.shots[variantKey(mesh.path, material)];
+    return { photos: shot?.photos ?? [], version: shot?.v };
+  }
+
   isPhotographed(mesh) {
     return this.photosOf(mesh).length > 0;
   }
 
-  /** Replaces all tags: {path: [names]}. */
+  /** `tags` with the tags worked out from the data added: Variants for a mesh with other materials, last. */
+  withDerivedTags(path, tags) {
+    return this.variantPaths.has(path) && !includesTag(tags, VARIANTS_TAG) ? [...tags, VARIANTS_TAG] : tags;
+  }
+
+  /** Replaces all tags: {path: [names]}, plus the derived ones. */
   setTags(meshes) {
-    this.tags = meshes;
+    this.tags = {};
+    for (const path of Object.keys(meshes)) this.tags[path] = this.withDerivedTags(path, meshes[path]);
+    for (const path of this.variantPaths) if (!Object.hasOwn(this.tags, path)) this.tags[path] = [VARIANTS_TAG];
   }
 
   /** Tag names of a mesh; empty when it has none. */
@@ -55,9 +75,9 @@ export class Catalogue {
     return Object.hasOwn(this.tags, mesh.path) ? this.tags[mesh.path] : [];
   }
 
-  /** Sets one mesh's tags, by path. */
+  /** Sets one mesh's tags, by path, plus the derived ones. */
   setMeshTags(path, tags) {
-    this.tags[path] = tags;
+    this.tags[path] = this.withDerivedTags(path, tags);
   }
 
   /** Whether a mesh has the Unusable tag, in any case. */

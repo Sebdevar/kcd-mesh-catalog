@@ -1,6 +1,23 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cardTags, pathToCopy, tagFilterEntries, visibleTagNames } from "../../js/view.js";
+import { cardTags, materialChoices, pathToCopy, tagFilterEntries, visibleTagNames } from "../../js/view.js";
+
+test("other materials: full paths in the material's folder, the mesh's own variants marked", () => {
+  const mesh = {
+    path: "objects/a/smithery.cgf",
+    material: "objects/a/smithery_nebakov",
+    materials: ["smithery_nebakov_v2", "barn"],
+  };
+  assert.deepEqual(materialChoices(mesh), [
+    { name: "smithery_nebakov_v2", path: "objects/a/smithery_nebakov_v2", own: true },
+    { name: "barn", path: "objects/a/barn", own: false },
+  ]);
+});
+
+test("other materials: none listed", () => {
+  assert.deepEqual(materialChoices({ path: "objects/a/barrel.cgf" }), []);
+  assert.deepEqual(materialChoices({ path: "objects/a/barrel.cgf", material: "objects/a/barrel", materials: [] }), []);
+});
 
 test("copied paths drop objects/, except for the interactable doors", () => {
   assert.equal(pathToCopy("objects/manmade/common_fixtures/doors/door_a.cgf"), "manmade/common_fixtures/doors/door_a.cgf");

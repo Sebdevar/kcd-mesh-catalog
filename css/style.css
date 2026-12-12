@@ -110,6 +110,29 @@ dialog::backdrop { background: rgb(0 0 0 / 0.7); }
   padding: 8px 14px; font-weight: 600;
 }
 
+/* the other materials a mesh can take */
+.detail-materials { margin: 14px 0 0; }
+.detail-materials[hidden] { display: none; }
+.detail-materials h3 { font: 600 16px var(--serif); color: var(--gold); margin: 0 0 4px; }
+.detail-materials .hint { margin: 0 0 8px; word-break: break-word; }
+.material-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.material-list li { display: flex; gap: 8px; align-items: flex-start; border-radius: 8px; }
+.material-list li[data-current] { outline: 2px solid var(--gold); outline-offset: 3px; }
+.material-text { flex: 1; min-width: 0; }
+.material-thumb { flex: none; padding: 0; background: var(--well); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; cursor: pointer; }
+.material-thumb:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.material-thumb img { width: 64px; height: 48px; object-fit: cover; display: block; }
+.look-banner {
+  align-self: stretch; display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap;
+  padding: 6px 44px 6px 10px; font-size: 13px; color: var(--text); background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.look-banner button {
+  font-size: 12px; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px;
+}
+.material-list .path-row code { padding: 5px 8px; font-size: 12px; }
+.material-list .path-row button { padding: 5px 12px; }
+.material-note { display: block; font-size: 12px; color: var(--dim); margin-top: 2px; }
+
 /* tags: the labels look like small group buttons */
 .tag-label, .tag-more {
   font-size: 11px; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px;

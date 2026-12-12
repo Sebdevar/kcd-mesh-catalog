@@ -64,7 +64,7 @@ async function addTag(mesh, name) {
   const tags = await sendTag({ relayUrl: RELAY_URL, mesh: mesh.path, tag: name });
   catalogue.setMeshTags(mesh.path, tags);
   refresh(true);
-  return tags;
+  return catalogue.tagsOf(mesh); // with the derived tags (Variants), which the relay does not store
 }
 
 let openPath; // the mesh in the detail dialog, to put focus back on its card when the dialog closes
@@ -90,7 +90,7 @@ detail.addEventListener("click", (event) => {
 function openDetail(mesh) {
   openPath = mesh.path;
   const editor = tagEditor({ tags: catalogue.tagsOf(mesh), counts: catalogue.tagCounts(), onAdd: (name) => addTag(mesh, name) });
-  showDetail(mesh, catalogue.shotOf(mesh), catalogue.photosOf(mesh), editor);
+  showDetail(mesh, catalogue.shotOf(mesh), catalogue.photosOf(mesh), editor, (material) => catalogue.materialPhotosOf(mesh, material));
 }
 
 let searchTimer;
