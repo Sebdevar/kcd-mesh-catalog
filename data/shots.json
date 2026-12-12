@@ -663,6 +663,13 @@
     ],
     "v": 1797044631
   },
+  "objects/manmade/common_furniture/beds/high/bed_double_fancy_a.cgf#bed_fancy_b_green": {
+    "photos": [
+      "img/manmade__common_furniture__beds__high__bed_double_fancy_a@bed_fancy_b_green.jpg",
+      "img/manmade__common_furniture__beds__high__bed_double_fancy_a@bed_fancy_b_green__2.jpg"
+    ],
+    "v": 1797044662
+  },
   "objects/manmade/common_furniture/beds/high/bed_double_fancy_a.cgf#bed_fancy_b_yellow": {
     "photos": [
       "img/manmade__common_furniture__beds__high__bed_double_fancy_a@bed_fancy_b_yellow.jpg",
