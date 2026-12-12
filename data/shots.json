@@ -649,6 +649,13 @@
     ],
     "v": 1797043999
   },
+  "objects/manmade/common_furniture/beds/high/bed_double_fancy_a.cgf#bed_fancy_b_darkbrown": {
+    "photos": [
+      "img/manmade__common_furniture__beds__high__bed_double_fancy_a@bed_fancy_b_darkbrown.jpg",
+      "img/manmade__common_furniture__beds__high__bed_double_fancy_a@bed_fancy_b_darkbrown__2.jpg"
+    ],
+    "v": 1797044045
+  },
   "objects/manmade/common_furniture/chairs/high/chair_fancy.cgf": {
     "note": "selection box visible, retake",
     "v": 1796559494,
