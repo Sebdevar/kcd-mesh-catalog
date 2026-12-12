@@ -910,6 +910,14 @@
     ],
     "v": 1797079737
   },
+  "objects/manmade/common_furniture/beds/high/bed_fancy_a_s56_no_pillow.cgf": {
+    "photos": [
+      "img/manmade__common_furniture__beds__high__bed_fancy_a_s56_no_pillow.jpg",
+      "img/manmade__common_furniture__beds__high__bed_fancy_a_s56_no_pillow__2.jpg",
+      "img/manmade__common_furniture__beds__high__bed_fancy_a_s56_no_pillow__3.jpg"
+    ],
+    "v": 1797079935
+  },
   "objects/manmade/common_furniture/chairs/high/chair_fancy.cgf": {
     "note": "selection box visible, retake",
     "v": 1796559494,
