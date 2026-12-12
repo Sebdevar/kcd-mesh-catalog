@@ -1045,6 +1045,14 @@
     ],
     "v": 1797082604
   },
+  "objects/manmade/common_furniture/beds/high/bed_rustic_d_no_pillow.cgf": {
+    "photos": [
+      "img/manmade__common_furniture__beds__high__bed_rustic_d_no_pillow.jpg",
+      "img/manmade__common_furniture__beds__high__bed_rustic_d_no_pillow__2.jpg",
+      "img/manmade__common_furniture__beds__high__bed_rustic_d_no_pillow__3.jpg"
+    ],
+    "v": 1797082656
+  },
   "objects/manmade/common_furniture/chairs/high/chair_fancy.cgf": {
     "note": "selection box visible, retake",
     "v": 1796559494,
