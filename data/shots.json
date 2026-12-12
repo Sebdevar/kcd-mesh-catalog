@@ -577,6 +577,13 @@
     ],
     "v": 1797042101
   },
+  "objects/manmade/common_decorations/rags/cloth_bed_rustic_a_a.cgf#cloth_bed_rustic_a_yellow": {
+    "photos": [
+      "img/manmade__common_decorations__rags__cloth_bed_rustic_a_a@cloth_bed_rustic_a_yellow.jpg",
+      "img/manmade__common_decorations__rags__cloth_bed_rustic_a_a@cloth_bed_rustic_a_yellow__2.jpg"
+    ],
+    "v": 1797043510
+  },
   "objects/manmade/common_decorations/rags/cloth_bed_rustic_a_b.cgf": {
     "photos": [
       "img/manmade__common_decorations__rags__cloth_bed_rustic_a_b.jpg",
