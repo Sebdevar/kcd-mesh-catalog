@@ -918,6 +918,12 @@
     ],
     "v": 1797079935
   },
+  "objects/manmade/common_furniture/beds/high/bed_fancy_a_s56_no_pillow.cgf#bed_fancy_b_darkbrown": {
+    "photos": [
+      "img/manmade__common_furniture__beds__high__bed_fancy_a_s56_no_pillow@bed_fancy_b_darkbrown.jpg"
+    ],
+    "v": 1797079950
+  },
   "objects/manmade/common_furniture/beds/high/bed_fancy_a_s56_no_pillow.cgf#bed_fancy_b_green": {
     "photos": [
       "img/manmade__common_furniture__beds__high__bed_fancy_a_s56_no_pillow@bed_fancy_b_green.jpg"
