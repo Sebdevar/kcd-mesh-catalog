@@ -261,6 +261,94 @@
   "objects/manmade/common_decorations/rags/cloth_bed_rustic_a_c.cgf": [
     "Sheet"
   ],
+  "objects/manmade/common_decorations/rags/cloth_bed_rustic_f.cgf": [
+    "Bed",
+    "Sheet"
+  ],
+  "objects/manmade/common_furniture/beds/bed_warmer_fancy.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_double_fancy_a.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_double_royal_a.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_double_royal_a_blue.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_double_royal_a_emerald.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_double_royal_a_golden.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_double_royal_a_light.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_double_royal_c.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_double_rustic_a.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_double_rustic_b.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_fancy_a.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_fancy_a_s56_no_pillow.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_fancy_b.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_fancy_c.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_fancy_high_a.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_fancy_high_a_low_pillow.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_prison_a.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_prison_b.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_rustic_d.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/beds/high/bed_rustic_d_no_pillow.cgf": [
+    "Bed"
+  ],
+  "objects/manmade/common_furniture/chairs/high/chair_fancy.cgf": [
+    "Chair",
+    "Interactabe Seating"
+  ],
+  "objects/manmade/common_furniture/chairs/high/chair_fancy_a.cgf": [
+    "Chair",
+    "Interactabe Seating"
+  ],
+  "objects/manmade/common_furniture/chairs/high/chair_fancy_c_dots.cgf": [
+    "Chair",
+    "Interactabe Seating"
+  ],
+  "objects/manmade/common_furniture/chairs/high/chair_fancy_d_scrolls.cgf": [
+    "Chair",
+    "Interactabe Seating"
+  ],
+  "objects/manmade/common_furniture/chairs/high/sigismund_throne.cgf": [
+    "Chair",
+    "Interactabe Seating"
+  ],
+  "objects/manmade/common_furniture/chairs/low/chair_trunk_c.cgf": [
+    "Chair",
+    "Interactabe Seating"
+  ],
   "objects/manmade/structures/industrial/smitheries/unique/tachov/cv_tachov_1_smithy_01.cgf": [
     "Unusable"
   ],
@@ -289,7 +377,73 @@
     "Unusable"
   ],
   "objects/manmade/structures/industrial/spa/unique/zelejov/sned_inn_spa_base.cgf": [
-    "Construction Site"
+    "Construction Site",
+    "Terrain"
+  ],
+  "objects/manmade/structures/industrial/stables/cv_stable_a_01.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/cv_stable_e_1.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/cv_stable_e_2.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/cv_stable_i_001.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/cv_stable_i_002.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/cv_stable_i_003.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/stable_a.cgf": [
+    "Barn",
+    "Stable"
+  ],
+  "objects/manmade/structures/industrial/stables/stable_a_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/waterworks/wells/well_castle.cgf": [
+    "Well"
+  ],
+  "objects/manmade/structures/industrial/waterworks/wells/well_castle_base_a.cgf": [
+    "Well"
+  ],
+  "objects/manmade/structures/industrial/waterworks/wells/well_castle_mechanism.cgf": [
+    "Well"
+  ],
+  "objects/manmade/structures/industrial/waterworks/wells/well_castle_terrain.cgf": [
+    "Terrain",
+    "Well"
+  ],
+  "objects/manmade/structures/industrial/waterworks/wells/well_castle_terrain_b.cgf": [
+    "Terrain",
+    "Well"
+  ],
+  "objects/manmade/structures/industrial/waterworks/wells/well_crane_a.cgf": [
+    "Well"
+  ],
+  "objects/manmade/structures/industrial/waterworks/wells/well_crane_b.cgf": [
+    "Well"
+  ],
+  "objects/manmade/structures/industrial/waterworks/wells/well_monastery.cgf": [
+    "Well"
+  ],
+  "objects/manmade/structures/industrial/waterworks/wells/well_monastery_ambit.cgf": [
+    "Well"
+  ],
+  "objects/manmade/structures/industrial/waterworks/wells/well_monastery_terrain.cgf": [
+    "Terrain",
+    "Well"
+  ],
+  "objects/manmade/structures/industrial/waterworks/wells/well_wooden.cgf": [
+    "Well"
+  ],
+  "objects/manmade/structures/industrial/waterworks/wells/well_wooden_terrain.cgf": [
+    "Terrain",
+    "Well"
   ],
   "objects/manmade/task_specific_props/alchemy/alchemy_pot/alchemy_pot_surface_2.cgf": [
     "Water"
