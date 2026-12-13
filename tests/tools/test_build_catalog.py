@@ -98,6 +98,22 @@ class OtherMaterialsTest(unittest.TestCase):
         self.assertEqual(other_materials("objects/a/missing", self.SLOTS), [])
         self.assertEqual(other_materials("objects/a/broken", self.SLOTS), [])
 
+    def test_confirmed_near_matches_are_added(self):
+        slots = {
+            "objects/f/mossy": ("stone", "stone_top"),
+            "objects/f/bare": ("stone", "stone_top"),
+            "objects/f/plastered": ("stone", "top_stone"),         # renamed slot
+            "objects/f/fancy": ("stone", "stone_top", "shadow"),   # extra slot
+            "objects/f/other": ("stone", "top_stone"),             # near match, not confirmed
+        }
+        confirmed = {"objects/f/plastered": "objects/f/mossy", "objects/f/fancy": "objects/f/mossy",
+                     "objects/f/gone": "objects/f/mossy"}          # not in the game any more
+        self.assertEqual(other_materials("objects/f/mossy", slots, confirmed), ["bare", "fancy", "plastered"])
+        # a mesh built with a material that has the same slots gets them too
+        self.assertEqual(other_materials("objects/f/bare", slots, confirmed), ["fancy", "mossy", "plastered"])
+        # but a mesh built with a confirmed material gets only its own exact matches
+        self.assertEqual(other_materials("objects/f/plastered", slots, confirmed), ["other"])
+
     def test_whitebox_placeholders_are_left_out(self):
         slots = {"objects/w/whitebox": (), "objects/w/whitebox_b": ()}
         self.assertEqual(other_materials("objects/w/whitebox", slots), [])

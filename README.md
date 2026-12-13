@@ -24,7 +24,7 @@ The site (no build step, plain ES modules):
 
 The data:
 
-- `data/meshes.json`: every mesh, generated from the game's archives. A mesh that can take other materials in the editor also has `"material"` (the path of its own material, without `.mtl`) and `"materials"` (the names of the others, which sit in the same folder as it). A material fits when it is in that folder and has the same sub-materials in the same order. The ones named after the mesh's own material come first; the detail view marks the rest as made for a similar mesh.
+- `data/meshes.json`: every mesh, generated from the game's archives. A mesh that can take other materials in the editor also has `"material"` (the path of its own material, without `.mtl`) and `"materials"` (the names of the others, which sit in the same folder as it). A material fits when it is in that folder and has the same sub-materials in the same order. A few near matches (a renamed or extra slot) that were tried in the editor are listed in `CONFIRMED_FITS` in `tools/build_catalog.py`, with the material each stands in for; add one there once it is confirmed. The ones named after the mesh's own material come first; the detail view marks the rest as made for a similar mesh.
 - `data/shots.json`: the photos, keyed by mesh path:
   ```json
   { "objects/manmade/common_furniture/barrels/barrel_a.cgf": { "photos": ["img/manmade__common_furniture__barrels__barrel_a.jpg"], "note": "" } }
