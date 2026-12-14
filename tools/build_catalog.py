@@ -129,6 +129,14 @@ CONFIRMED_FITS = {
         "objects/manmade/structures/logistical/fences/stone_fence_b_mossy",
     "objects/manmade/structures/logistical/fences/stone_fence_b_fancy":
         "objects/manmade/structures/logistical/fences/stone_fence_b_mossy",
+    "objects/manmade/structures/municipal/trading/shop_big_b":
+        "objects/manmade/structures/municipal/trading/shop_big_a",
+    "objects/manmade/structures/municipal/trading/shop_big_c":
+        "objects/manmade/structures/municipal/trading/shop_big_a",
+    "objects/manmade/structures/municipal/trading/shop_big_d":
+        "objects/manmade/structures/municipal/trading/shop_big_a",
+    "objects/manmade/structures/municipal/trading/shop_big_e":
+        "objects/manmade/structures/municipal/trading/shop_big_a",
 }
 
 
