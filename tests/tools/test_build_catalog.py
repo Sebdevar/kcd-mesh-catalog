@@ -5,8 +5,8 @@ from pathlib import Path
 from unittest import mock
 
 import build_catalog
-from build_catalog import (DOORS_FOLDER, catalogue_entry, group_of, is_wanted, material_of_mesh, material_slots,
-                           other_materials, prune_tags_file, pruned_tags)
+from build_catalog import (DOORS_FOLDER, catalogue_entry, group_of, is_clothing, is_wanted, material_of_mesh,
+                           material_slots, other_materials, prune_tags_file, pruned_tags)
 
 
 class IsWantedTest(unittest.TestCase):
@@ -21,10 +21,33 @@ class IsWantedTest(unittest.TestCase):
                 self.assertFalse(is_wanted(path, path.rsplit("/", 1)[1][:-4]))
 
 
+class IsClothingTest(unittest.TestCase):
+    def test_static_clothing_meshes(self):
+        for path in ("objects/characters/humans/male/clothing/hands/gloves/gloves02/gloves02_dropmodel.cgf",
+                     "objects/characters/humans/female/clothing/f_head/f_cap/f_cap01/f_cap01_dropmodel.cgf",
+                     "objects/characters/humans/children/clothing/child_clothing.cgf",
+                     "objects/characters/drop_models/torso/shirt_folded_01.cgf"):
+            with self.subTest(path=path):
+                self.assertTrue(is_clothing(path))
+
+    def test_not_clothing(self):
+        for path in ("objects/characters/humans/male/clothing/hands/gloves/gloves02/gloves02.skin",  # worn, skinned
+                     "objects/characters/humans/male/clothing/head/cap/haircapbrabant/prop_brabant_hat.cdf",
+                     "objects/characters/humans/male/body/body.cgf",               # not clothing
+                     "objects/characters/animals/horse/cloth/caparison.cgf",       # horse gear
+                     "objects/manmade/clothing/shirt.cgf"):                        # an ordinary mesh
+            with self.subTest(path=path):
+                self.assertFalse(is_clothing(path))
+
+
 class GroupOfTest(unittest.TestCase):
     def test_first_matching_folder_wins(self):
         self.assertEqual(group_of("objects/manmade/common_fixtures/doors/door_a.cgf"), "Doors")
         self.assertEqual(group_of("objects/manmade/common_fixtures/lamp.cgf"), "Fixtures")
+
+    def test_clothing(self):
+        self.assertEqual(group_of("objects/characters/humans/female/clothing/f_head/cap/cap_dropmodel.cgf"), "Clothing")
+        self.assertEqual(group_of("objects/characters/drop_models/pants/pants_folded_01.cgf"), "Clothing")
 
     def test_unknown_folder(self):
         self.assertEqual(group_of("objects/elsewhere/thing.cgf"), "Other")
@@ -63,6 +86,19 @@ class MaterialOfMeshTest(unittest.TestCase):
 
     def test_none_without_a_material(self):
         self.assertIsNone(material_of_mesh(b"CrChF RCVer:1.8 corners"))
+
+    def test_a_bare_name_is_in_the_mesh_folder(self):
+        # clothing meshes name their material without a folder: it sits next to the mesh
+        data = b"CrChF\0 RCVer:1.8 \0\0\0\0gloves02_m01\0gloves02_submat0\0gloves02_proxy\0"
+        folder = "objects/characters/humans/male/clothing/hands/gloves/gloves02"
+        self.assertEqual(material_of_mesh(data, folder), folder + "/gloves02_m01")
+
+    def test_a_bare_name_needs_the_folder(self):
+        self.assertIsNone(material_of_mesh(b"RCVer:1.8 \0gloves02_m01\0"))
+
+    def test_a_full_path_wins_over_the_folder(self):
+        data = b"RCVer:1.8 \0objects/manmade/a/smithery_nebakov\0corners\0"
+        self.assertEqual(material_of_mesh(data, "objects/b"), "objects/manmade/a/smithery_nebakov")
 
 
 def mtl(*names):
@@ -113,6 +149,13 @@ class OtherMaterialsTest(unittest.TestCase):
         self.assertEqual(other_materials("objects/f/bare", slots, confirmed), ["fancy", "mossy", "plastered"])
         # but a mesh built with a confirmed material gets only its own exact matches
         self.assertEqual(other_materials("objects/f/plastered", slots, confirmed), ["other"])
+
+    def test_clothing_colour_variants(self):
+        folder = "objects/characters/humans/male/clothing/hands/gloves/gloves02"
+        slots = {folder + "/gloves02_m01": ("gloves02_submat0", "gloves02_proxy"),
+                 folder + "/gloves02_m01_noclothing": ("gloves02_submat0", "gloves02_proxy"),
+                 folder + "/gloves02_m02": ("gloves02_m02",)}           # the worn one's material, other slots
+        self.assertEqual(other_materials(folder + "/gloves02_m01", slots), ["gloves02_m01_noclothing"])
 
     def test_whitebox_placeholders_are_left_out(self):
         slots = {"objects/w/whitebox": (), "objects/w/whitebox_b": ()}
