@@ -4,11 +4,12 @@ Usage:
     python tools/build_catalog.py "E:/steamlibrary/steamapps/common/kingdomcomedeliverance2/Data"
 
 Reads the file lists inside the .pak archives (they are zip files): every mesh (.cgf) in
-*Objects*.pak, plus the animated doors (.cdf) in *Characters*.pak, which the editor places like meshes.
+*Objects*.pak, plus from *Characters*.pak the animated doors (.cdf), which the editor places like meshes, and
+the clothing meshes (.cgf: mostly the "_dropmodel" an item looks like lying on the ground, see `is_clothing`).
 Skips level-of-detail copies, shadow proxies and designer helper folders.
 
-Also reads each mesh and every material (.mtl) in *Objects*.pak, to list the other materials a mesh
-can be given in the editor (see `other_materials`).
+Also reads each mesh and every material (.mtl) in *Objects*.pak and *Characters*.pak, to list the other materials
+a mesh can be given in the editor (see `other_materials`).
 """
 import re
 import sys
@@ -19,6 +20,9 @@ from pathlib import Path
 from catalogue_files import MESHES_FILE, TAGS_FILE, read_json, write_json, write_tags
 
 DOORS_FOLDER = "objects/characters/assets/doors/"
+# The static clothing meshes in *Characters*.pak, men's, women's and children's, plus the folded clothes in drop_models.
+# Worn clothing is skinned (.skin, .chr, .cdf) to a character's skeleton and cannot be placed as a mesh: left out.
+CLOTHING = re.compile(r"objects/characters/(humans/[^/]+/clothing|drop_models)/.+\.cgf$")
 
 SKIPPED_FOLDERS = (
     "objects/special/",
@@ -75,7 +79,13 @@ def is_wanted(path, name):
                 or any(word in name for word in SKIPPED_NAME_WORDS))
 
 
+def is_clothing(path):
+    return bool(CLOTHING.match(path))
+
+
 def group_of(path):
+    if is_clothing(path):
+        return "Clothing"
     return next((group for folder, group in GROUPS if path.startswith(folder)), "Other")
 
 
@@ -96,19 +106,25 @@ def catalogue_entry(path, material=None, others=()):
 
 
 # The mesh's material is stored in the mesh file, after the resource compiler's version string,
-# as a path without .mtl, e.g. "objects/manmade/structures/.../smithery_nebakov".
+# as a path without .mtl, e.g. "objects/manmade/structures/.../smithery_nebakov", or (clothing) as a bare name,
+# e.g. "gloves02_m01", for a material in the mesh's own folder.
 MATERIAL_IN_MESH = re.compile(rb"objects/[a-z0-9_/\-.]+", re.IGNORECASE)
 NOT_A_MATERIAL = (b".max", b".cgf", b".tif", b".dds")
+BARE_NAME = re.compile(rb"\0*([a-z0-9_\-]+)\0", re.IGNORECASE)
 
 
-def material_of_mesh(data):
-    """The path (lower case, no .mtl) of the material a .cgf file is built with, or None."""
-    start = max(data.find(b"RCVer"), 0)
+def material_of_mesh(data, folder=None):
+    """The path (lower case, no .mtl) of the material a .cgf file is built with, or None.
+    `folder` is the mesh's folder, where a material named without one sits."""
+    version = data.find(b"RCVer")
+    start = max(version, 0)
     for match in MATERIAL_IN_MESH.finditer(data, start):
         found = match.group().rstrip(b".")
         if not found.lower().endswith(NOT_A_MATERIAL):
             return found.decode("ascii").lower()
-    return None
+    version_end = data.find(b"\0", start)
+    bare = BARE_NAME.match(data, version_end) if folder and version >= 0 and version_end >= 0 else None
+    return f"{folder}/{bare.group(1).decode('ascii').lower()}" if bare else None
 
 
 def material_slots(data):
@@ -188,22 +204,26 @@ def prune_tags_file(paths):
 def read_materials(data_dir, mesh_paths):
     """Reads the archives once: the material of each mesh in `mesh_paths`, and the sub-materials of every .mtl."""
     material_by_mesh, slots_by_material = {}, {}
-    for archive in sorted(Path(data_dir).glob("*Objects*.pak")):
+    archives = sorted(Path(data_dir).glob("*Objects*.pak")) + sorted(Path(data_dir).glob("*Characters*.pak"))
+    for archive in archives:
         with zipfile.ZipFile(archive) as zip_file:
             for name in zip_file.namelist():
                 path = name.replace("\\", "/").lower()
                 if path.endswith(".mtl"):
                     slots_by_material[path[:-4]] = material_slots(zip_file.read(name))
                 elif path in mesh_paths:
-                    material_by_mesh[path] = material_of_mesh(zip_file.read(name))
+                    # only clothing for now: 88 other meshes also name their material bare, not checked yet
+                    folder = path.rpartition("/")[0] if is_clothing(path) else None
+                    material_by_mesh[path] = material_of_mesh(zip_file.read(name), folder)
     return material_by_mesh, slots_by_material
 
 
 def main(data_dir):
     meshes = {path for path in files_in_archives(data_dir, "*Objects*.pak") if path.endswith(".cgf")}
-    doors = {path for path in files_in_archives(data_dir, "*Characters*.pak")
-             if path.startswith(DOORS_FOLDER) and path.endswith(".cdf")}
-    wanted = sorted(path for path in meshes | doors if is_wanted(path, Path(path).stem))
+    characters = set(files_in_archives(data_dir, "*Characters*.pak"))
+    doors = {path for path in characters if path.startswith(DOORS_FOLDER) and path.endswith(".cdf")}
+    clothing = {path for path in characters if is_clothing(path)}
+    wanted = sorted(path for path in meshes | doors | clothing if is_wanted(path, Path(path).stem))
     material_by_mesh, slots_by_material = read_materials(data_dir, set(wanted))
 
     entries = []
