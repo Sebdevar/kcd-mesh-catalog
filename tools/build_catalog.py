@@ -121,6 +121,15 @@ def material_slots(data):
     return tuple((sub.get("Name") or "").lower() for sub in subs.findall("Material")) if subs is not None else ()
 
 
+LOD_SLOT = "$lod"
+
+
+def slot_pattern(slots):
+    """The sub-material names that must match for one material to fit a mesh built with another. A low-detail slot
+    is named after its own material ($lod2_shop_big_a, $lod2_shop_big_b), so its name is left out, its place kept."""
+    return tuple(LOD_SLOT if name.startswith(LOD_SLOT) else name for name in slots)
+
+
 # Materials whose sub-materials differ a little from those of another material (a renamed slot, an extra slot at the
 # end) but that were tried in the editor and fit every mesh that material fits: the editor matches slots by position.
 # Each maps to the material it stands in for.
@@ -129,14 +138,6 @@ CONFIRMED_FITS = {
         "objects/manmade/structures/logistical/fences/stone_fence_b_mossy",
     "objects/manmade/structures/logistical/fences/stone_fence_b_fancy":
         "objects/manmade/structures/logistical/fences/stone_fence_b_mossy",
-    "objects/manmade/structures/municipal/trading/shop_big_b":
-        "objects/manmade/structures/municipal/trading/shop_big_a",
-    "objects/manmade/structures/municipal/trading/shop_big_c":
-        "objects/manmade/structures/municipal/trading/shop_big_a",
-    "objects/manmade/structures/municipal/trading/shop_big_d":
-        "objects/manmade/structures/municipal/trading/shop_big_a",
-    "objects/manmade/structures/municipal/trading/shop_big_e":
-        "objects/manmade/structures/municipal/trading/shop_big_a",
 }
 
 
@@ -144,19 +145,26 @@ def other_materials(material, slots_by_material, confirmed_fits=CONFIRMED_FITS):
     """The materials (file names, no .mtl) a mesh built with `material` can be given instead.
 
     A material fits when it is in the same folder and has the same sub-materials in the same order, so each part
-    of the mesh finds its slot, or when `confirmed_fits` says it stands in for such a material. The ones named after
-    the mesh's own material (smithery_nebakov_v2 for smithery_nebakov) come first: they were made for this mesh.
-    Placeholder "whitebox" materials are left out.
+    of the mesh finds its slot (a low-detail "$lod" slot need only be in the same place, see `slot_pattern`), or when
+    `confirmed_fits` says it stands in for such a material. The ones named after the mesh's own material
+    (smithery_nebakov_v2 for smithery_nebakov) come first: they were made for this mesh. Placeholder "whitebox"
+    materials are left out.
     """
     slots = slots_by_material.get(material)
     if slots is None or "whitebox" in material:
         return []
+    pattern = slot_pattern(slots)
+
+    def fits_slots(other):
+        other_slots = slots_by_material.get(other)
+        return other_slots is not None and slot_pattern(other_slots) == pattern
+
     folder, _, own = material.rpartition("/")
-    fits = {other.rpartition("/")[2] for other, other_slots in slots_by_material.items()
-            if other != material and other_slots == slots and other.rpartition("/")[0] == folder}
+    fits = {other.rpartition("/")[2] for other in slots_by_material
+            if other != material and other.rpartition("/")[0] == folder and fits_slots(other)}
     fits |= {other.rpartition("/")[2] for other, stands_in_for in confirmed_fits.items()
              if other != material and other in slots_by_material and other.rpartition("/")[0] == folder
-             and (stands_in_for == material or slots_by_material.get(stands_in_for) == slots)}
+             and (stands_in_for == material or fits_slots(stands_in_for))}
     return sorted(fits, key=lambda name: (not name.startswith(own), name))
 
 

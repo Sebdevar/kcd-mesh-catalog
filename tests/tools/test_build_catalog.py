@@ -114,6 +114,15 @@ class OtherMaterialsTest(unittest.TestCase):
         # but a mesh built with a confirmed material gets only its own exact matches
         self.assertEqual(other_materials("objects/f/plastered", slots, confirmed), ["other"])
 
+    def test_low_detail_slot_names_need_not_match(self):
+        slots = {
+            "objects/s/shop_big_a": ("planks", "cloth", "$lod2_shop_big_a"),
+            "objects/s/shop_big_b": ("planks", "cloth", "$lod2_shop_big_b"),
+            "objects/s/shop_moved": ("planks", "$lod2_shop_moved", "cloth"),   # low-detail slot elsewhere
+            "objects/s/shop_cloak": ("planks", "cloak", "$lod2_shop_cloak"),   # another slot renamed
+        }
+        self.assertEqual(other_materials("objects/s/shop_big_a", slots), ["shop_big_b"])
+
     def test_whitebox_placeholders_are_left_out(self):
         slots = {"objects/w/whitebox": (), "objects/w/whitebox_b": ()}
         self.assertEqual(other_materials("objects/w/whitebox", slots), [])
