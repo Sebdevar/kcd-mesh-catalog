@@ -1403,6 +1403,13 @@
     ],
     "v": 1797369857
   },
+  "objects/manmade/structures/municipal/trading/shop_fancy_a_counter.cgf#shop_fancy_plain": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_fancy_a_counter@shop_fancy_plain.jpg",
+      "img/manmade__structures__municipal__trading__shop_fancy_a_counter@shop_fancy_plain__2.jpg"
+    ],
+    "v": 1797369882
+  },
   "objects/manmade/task_specific_props/alchemy/alchemy_pot/alchemy_pot_surface_2.cgf": {
     "photos": [
       "img/manmade__task_specific_props__alchemy__alchemy_pot__alchemy_pot_surface_2.jpg",
