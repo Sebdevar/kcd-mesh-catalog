@@ -1445,6 +1445,13 @@
     ],
     "v": 1797371416
   },
+  "objects/manmade/structures/municipal/trading/shop_rustic_a_counter.cgf#shop_fancy_a": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_rustic_a_counter@shop_fancy_a.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_a_counter@shop_fancy_a__2.jpg"
+    ],
+    "v": 1797371434
+  },
   "objects/manmade/structures/municipal/trading/shop_rustic_a_counter.cgf#shop_fancy_yellow": {
     "photos": [
       "img/manmade__structures__municipal__trading__shop_rustic_a_counter@shop_fancy_yellow.jpg",
