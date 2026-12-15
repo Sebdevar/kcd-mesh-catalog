@@ -1549,6 +1549,13 @@
     ],
     "v": 1797375265
   },
+  "objects/natural/terrain_deco/terrain_brush_b.cgf#terrain_brush_grass_kh_pasture_a": {
+    "photos": [
+      "img/natural__terrain_deco__terrain_brush_b@terrain_brush_grass_kh_pasture_a.jpg",
+      "img/natural__terrain_deco__terrain_brush_b@terrain_brush_grass_kh_pasture_a__2.jpg"
+    ],
+    "v": 1797375291
+  },
   "objects/natural/terrain_deco/terrain_brush_b.cgf#terrain_brush_grass_pasture_a": {
     "photos": [
       "img/natural__terrain_deco__terrain_brush_b@terrain_brush_grass_pasture_a.jpg",
