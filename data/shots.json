@@ -1556,6 +1556,13 @@
     ],
     "v": 1797375312
   },
+  "objects/natural/terrain_deco/terrain_brush_b.cgf#terrain_brush_gravel": {
+    "photos": [
+      "img/natural__terrain_deco__terrain_brush_b@terrain_brush_gravel.jpg",
+      "img/natural__terrain_deco__terrain_brush_b@terrain_brush_gravel__2.jpg"
+    ],
+    "v": 1797375329
+  },
   "objects/natural/terrain_deco/terrain_brush_b.cgf#terrain_brush_stony_mud": {
     "photos": [
       "img/natural__terrain_deco__terrain_brush_b@terrain_brush_stony_mud.jpg",
