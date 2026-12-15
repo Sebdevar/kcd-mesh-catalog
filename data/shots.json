@@ -1489,6 +1489,13 @@
     ],
     "v": 1797373677
   },
+  "objects/manmade/structures/municipal/trading/shop_rustic_b_counter.cgf#shop_rustic_b_yellow": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_rustic_b_counter@shop_rustic_b_yellow.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_b_counter@shop_rustic_b_yellow__2.jpg"
+    ],
+    "v": 1797373773
+  },
   "objects/manmade/task_specific_props/alchemy/alchemy_pot/alchemy_pot_surface_2.cgf": {
     "photos": [
       "img/manmade__task_specific_props__alchemy__alchemy_pot__alchemy_pot_surface_2.jpg",
