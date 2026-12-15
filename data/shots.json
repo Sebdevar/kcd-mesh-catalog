@@ -1383,6 +1383,12 @@
     ],
     "v": 1797369641
   },
+  "objects/manmade/structures/municipal/trading/shop_fancy_a.cgf#shop_fancy_plain": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_fancy_a@shop_fancy_plain.jpg"
+    ],
+    "v": 1797369661
+  },
   "objects/manmade/structures/municipal/trading/shop_fancy_a.cgf#shop_fancy_yellow": {
     "photos": [
       "img/manmade__structures__municipal__trading__shop_fancy_a@shop_fancy_yellow.jpg"
