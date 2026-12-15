@@ -1296,6 +1296,12 @@
     ],
     "v": 1797367860
   },
+  "objects/manmade/structures/municipal/trading/shop_big_a.cgf#shop_big_d": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_big_a@shop_big_d.jpg"
+    ],
+    "v": 1797367873
+  },
   "objects/manmade/task_specific_props/alchemy/alchemy_pot/alchemy_pot_surface_2.cgf": {
     "photos": [
       "img/manmade__task_specific_props__alchemy__alchemy_pot__alchemy_pot_surface_2.jpg",
