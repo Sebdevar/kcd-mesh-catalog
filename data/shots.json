@@ -1520,5 +1520,12 @@
       "img/natural__terrain_deco__terrain_brush_a@terrain_brush_grass_kh_pasture_a__2.jpg"
     ],
     "v": 1797374903
+  },
+  "objects/natural/terrain_deco/terrain_brush_a.cgf#terrain_brush_gravel": {
+    "photos": [
+      "img/natural__terrain_deco__terrain_brush_a@terrain_brush_gravel.jpg",
+      "img/natural__terrain_deco__terrain_brush_a@terrain_brush_gravel__2.jpg"
+    ],
+    "v": 1797374935
   }
 }
