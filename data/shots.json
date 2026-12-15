@@ -1504,5 +1504,14 @@
       "img/manmade__task_specific_props__alchemy__alchemy_pot__alchemy_pot_surface_2__4.jpg"
     ],
     "v": 1796679717
+  },
+  "objects/natural/terrain_deco/terrain_brush_a.cgf": {
+    "photos": [
+      "img/natural__terrain_deco__terrain_brush_a.jpg",
+      "img/natural__terrain_deco__terrain_brush_a__2.jpg",
+      "img/natural__terrain_deco__terrain_brush_a__3.jpg",
+      "img/natural__terrain_deco__terrain_brush_a__4.jpg"
+    ],
+    "v": 1797374173
   }
 }
