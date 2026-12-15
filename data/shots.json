@@ -1541,5 +1541,12 @@
       "img/natural__terrain_deco__terrain_brush_a@terrain_brush_stony_mud__2.jpg"
     ],
     "v": 1797374958
+  },
+  "objects/natural/terrain_deco/terrain_brush_b.cgf": {
+    "photos": [
+      "img/natural__terrain_deco__terrain_brush_b.jpg",
+      "img/natural__terrain_deco__terrain_brush_b__2.jpg"
+    ],
+    "v": 1797375265
   }
 }
