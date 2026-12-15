@@ -1467,6 +1467,13 @@
     ],
     "v": 1797373386
   },
+  "objects/manmade/structures/municipal/trading/shop_rustic_b.cgf#shop_rustic_b_yellow": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_rustic_b@shop_rustic_b_yellow.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_b@shop_rustic_b_yellow__2.jpg"
+    ],
+    "v": 1797373557
+  },
   "objects/manmade/structures/municipal/trading/shop_rustic_b.cgf#shop_rustic_yellow_fabric": {
     "photos": [
       "img/manmade__structures__municipal__trading__shop_rustic_b@shop_rustic_yellow_fabric.jpg",
