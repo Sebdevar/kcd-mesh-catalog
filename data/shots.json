@@ -1308,6 +1308,14 @@
     ],
     "v": 1797367887
   },
+  "objects/manmade/structures/municipal/trading/shop_big_a_counter.cgf": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_big_a_counter.jpg",
+      "img/manmade__structures__municipal__trading__shop_big_a_counter__2.jpg",
+      "img/manmade__structures__municipal__trading__shop_big_a_counter__3.jpg"
+    ],
+    "v": 1797368139
+  },
   "objects/manmade/task_specific_props/alchemy/alchemy_pot/alchemy_pot_surface_2.cgf": {
     "photos": [
       "img/manmade__task_specific_props__alchemy__alchemy_pot__alchemy_pot_surface_2.jpg",
