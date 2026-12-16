@@ -817,6 +817,10 @@
   "objects/manmade/structures/industrial/drying_house/drying_house_a_wb.cgf": [
     "Unusable"
   ],
+  "objects/manmade/structures/industrial/granaries/granary_a_basewall.cgf": [
+    "Commonly Used",
+    "Terrain"
+  ],
   "objects/manmade/structures/industrial/granaries/granary_a_wb.cgf": [
     "Unusable"
   ],
@@ -900,6 +904,10 @@
   ],
   "objects/manmade/structures/industrial/mines/shafts/shaft_entrance_blank_a_wb.cgf": [
     "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mines/tunnel_entrances/unique/malesov/malesov_tunnel_entrance_cap.cgf": [
+    "Commonly Used",
+    "Grass"
   ],
   "objects/manmade/structures/industrial/pigsties/pigstie_a_wb.cgf": [
     "Unusable"
@@ -2095,6 +2103,51 @@
   "objects/manmade/structures/municipal/pubs/unique/zelejov/zelejov_terrace.cgf": [
     "Commonly Used"
   ],
+  "objects/manmade/structures/municipal/trading/shop_big_a.cgf": [
+    "Shop",
+    "Stall"
+  ],
+  "objects/manmade/structures/municipal/trading/shop_big_a_counter.cgf": [
+    "Shop",
+    "Stall"
+  ],
+  "objects/manmade/structures/municipal/trading/shop_by_house_a.cgf": [
+    "Awning"
+  ],
+  "objects/manmade/structures/municipal/trading/shop_by_house_a_front.cgf": [
+    "Fence"
+  ],
+  "objects/manmade/structures/municipal/trading/shop_by_house_b.cgf": [
+    "Awning"
+  ],
+  "objects/manmade/structures/municipal/trading/shop_by_house_b_front.cgf": [
+    "Counter"
+  ],
+  "objects/manmade/structures/municipal/trading/shop_fancy_a.cgf": [
+    "Shop",
+    "Stall"
+  ],
+  "objects/manmade/structures/municipal/trading/shop_fancy_a_counter.cgf": [
+    "Shop",
+    "Stall"
+  ],
+  "objects/manmade/structures/municipal/trading/shop_rustic_a.cgf": [
+    "Shop",
+    "Stall"
+  ],
+  "objects/manmade/structures/municipal/trading/shop_rustic_a_counter.cgf": [
+    "Shop",
+    "Stall"
+  ],
+  "objects/manmade/structures/municipal/trading/shop_rustic_b.cgf": [
+    "Shop",
+    "Stall"
+  ],
+  "objects/manmade/structures/municipal/trading/shop_rustic_b_counter.cgf": [
+    "Counter",
+    "Shop",
+    "Stall"
+  ],
   "objects/manmade/structures/theological/churches/church_vysoka_wb.cgf": [
     "Unusable"
   ],
@@ -2391,6 +2444,14 @@
   ],
   "objects/natural/streams/waterfalls/unique/whitebox_tachov_waterfall.cgf": [
     "Unusable"
+  ],
+  "objects/natural/terrain_deco/terrain_brush_a.cgf": [
+    "Commonly Used",
+    "Terrain"
+  ],
+  "objects/natural/terrain_deco/terrain_brush_b.cgf": [
+    "Commonly Used",
+    "Terrain"
   ],
   "objects/quest_items/bohounovice_stash/bohounovice_stash_a.cgf": [
     "Unusable"
