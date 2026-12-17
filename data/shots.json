@@ -682,6 +682,13 @@
     ],
     "v": 1797531278
   },
+  "objects/manmade/common_fixtures/stairs/stairs_350_wide_wooden.cgf#shelf_rustic_d": {
+    "photos": [
+      "img/manmade__common_fixtures__stairs__stairs_350_wide_wooden@shelf_rustic_d.jpg",
+      "img/manmade__common_fixtures__stairs__stairs_350_wide_wooden@shelf_rustic_d__2.jpg"
+    ],
+    "v": 1797531303
+  },
   "objects/manmade/common_furniture/beds/bed_warmer_fancy.cgf": {
     "photos": [
       "img/manmade__common_furniture__beds__bed_warmer_fancy.jpg",
