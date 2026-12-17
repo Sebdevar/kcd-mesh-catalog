@@ -162,6 +162,10 @@ CONFIRMED_FITS = {
         "objects/manmade/structures/municipal/trading/shop_rustic_b",
     "objects/manmade/structures/municipal/trading/shop_rustic_yellow_fabric":
         "objects/manmade/structures/municipal/trading/shop_rustic_b",
+    "objects/manmade/common_furniture/beds/high/bed_rustic_d_washed":
+        "objects/manmade/common_furniture/beds/high/bed_rustic_d",
+    "objects/manmade/common_furniture/beds/high/bed_rustic_f":
+        "objects/manmade/common_furniture/beds/high/bed_rustic_d",
 }
 
 
