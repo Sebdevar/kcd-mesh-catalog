@@ -76,3 +76,8 @@ test("upload links: a mesh's own look, or one of its other materials", () => {
   assert.equal(uploadLink("objects/a/barrel a.cgf"), "upload.html?mesh=objects%2Fa%2Fbarrel%20a.cgf");
   assert.equal(uploadLink("objects/a/barrel.cgf", "barrel_dark"), "upload.html?mesh=objects%2Fa%2Fbarrel.cgf&material=barrel_dark");
 });
+
+test("a material from another folder is copied with that folder", () => {
+  const mesh = { material: "objects/q/smith_e", materials: ["smith_f", "horseseller"], materialFolders: { horseseller: "objects/s" } };
+  assert.deepEqual(materialChoices(mesh).map(({ path }) => path), ["objects/q/smith_f", "objects/s/horseseller"]);
+});

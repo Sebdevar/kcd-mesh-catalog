@@ -4,8 +4,9 @@ Usage:
     python tools/build_catalog.py "E:/steamlibrary/steamapps/common/kingdomcomedeliverance2/Data"
 
 Reads the file lists inside the .pak archives (they are zip files): every mesh (.cgf) in
-*Objects*.pak, plus from *Characters*.pak the animated doors (.cdf), which the editor places like meshes, and
-the clothing meshes (.cgf: mostly the "_dropmodel" an item looks like lying on the ground, see `is_clothing`).
+*Objects*.pak, plus from *Characters*.pak the animated doors (.cdf), which the editor places like meshes,
+the clothing meshes (.cgf: mostly the "_dropmodel" an item looks like lying on the ground, see `is_clothing`), and
+the animal and horse gear meshes (.cgf, see `is_animal`).
 Skips level-of-detail copies, shadow proxies and designer helper folders.
 
 Also reads each mesh and every material (.mtl) in *Objects*.pak and *Characters*.pak, to list the other materials
@@ -23,6 +24,9 @@ DOORS_FOLDER = "objects/characters/assets/doors/"
 # The static clothing meshes in *Characters*.pak, men's, women's and children's, plus the folded clothes in drop_models.
 # Worn clothing is skinned (.skin, .chr, .cdf) to a character's skeleton and cannot be placed as a mesh: left out.
 CLOTHING = re.compile(r"objects/characters/(humans/[^/]+/clothing|drop_models)/.+\.cgf$")
+# The static animal meshes in *Characters*.pak, with the horse gear (saddles, harnesses, head armour) that sits among
+# them. The living animals are skinned and animated (.skin, .chr, .cdf): left out, as worn clothing is.
+ANIMALS = re.compile(r"objects/characters/animals/.+\.cgf$")
 
 SKIPPED_FOLDERS = (
     "objects/special/",
@@ -83,15 +87,22 @@ def is_clothing(path):
     return bool(CLOTHING.match(path))
 
 
+def is_animal(path):
+    return bool(ANIMALS.match(path))
+
+
 def group_of(path):
     if is_clothing(path):
         return "Clothing"
+    if is_animal(path):
+        return "Animals"
     return next((group for folder, group in GROUPS if path.startswith(folder)), "Other")
 
 
-def catalogue_entry(path, material=None, others=()):
+def catalogue_entry(path, material=None, others=(), elsewhere=None):
     """`material` is the path (no .mtl) of the mesh's own material and `others` the file names (no .mtl) of the
-    ones it can take instead, which sit in the same folder as it. Both are left out when there are no others."""
+    ones it can take instead, which sit in the same folder as it. `elsewhere` maps the names of those in another folder
+    to that folder (see `paired_folder_materials`). All are left out when there are no others."""
     folder, _, file_name = path.rpartition("/")
     entry = {
         "path": path,
@@ -99,14 +110,16 @@ def catalogue_entry(path, material=None, others=()):
         "folder": folder.removeprefix("objects/"),
         "group": group_of(path),
     }
-    if others:
+    if others or elsewhere:
         entry["material"] = material
-        entry["materials"] = list(others)
+        entry["materials"] = [*others, *(elsewhere or ())]
+    if elsewhere:
+        entry["materialFolders"] = dict(elsewhere)
     return entry
 
 
 # The mesh's material is stored in the mesh file, after the resource compiler's version string,
-# as a path without .mtl, e.g. "objects/manmade/structures/.../smithery_nebakov", or (clothing) as a bare name,
+# as a path without .mtl, e.g. "objects/manmade/structures/.../smithery_nebakov", or (clothing, animals) as a bare name,
 # e.g. "gloves02_m01", for a material in the mesh's own folder.
 MATERIAL_IN_MESH = re.compile(rb"objects/[a-z0-9_/\-.]+", re.IGNORECASE)
 NOT_A_MATERIAL = (b".max", b".cgf", b".tif", b".dds")
@@ -196,6 +209,31 @@ def other_materials(material, slots_by_material, confirmed_fits=CONFIRMED_FITS):
     return sorted(fits, key=lambda name: (not name.startswith(own), name))
 
 
+# Folders whose materials also fit meshes built with a material of another folder: tried in the editor with
+# horseseller_sign on sign_blacksmith_e, 2026-12-15. Only listed folders are looked at, as unrelated materials often
+# have the same sub-materials.
+PAIRED_FOLDERS = {
+    "objects/manmade/quest_specific_props/sign_wall_blacksmith": ("objects/manmade/common_decorations/streets_deco",),
+}
+
+
+def paired_folder_materials(material, slots_by_material, paired_folders=PAIRED_FOLDERS):
+    """The materials of the folders paired with that of `material` that fit the same meshes, as {name: folder}, by name.
+    Photos and uploads know a material by its name alone, so a name already used in the mesh's material folder is left out."""
+    folder = material.rpartition("/")[0]
+    slots = slots_by_material.get(material)
+    if slots is None or "whitebox" in material:
+        return {}
+    found = {}
+    for other in sorted(slots_by_material):
+        other_folder, _, name = other.rpartition("/")
+        other_slots = slots_by_material[other]
+        if (other_folder in paired_folders.get(folder, ()) and other_slots is not None and "whitebox" not in name
+                and slot_pattern(other_slots) == slot_pattern(slots) and f"{folder}/{name}" not in slots_by_material):
+            found.setdefault(name, other_folder)
+    return found
+
+
 def pruned_tags(tags, paths):
     """The tags of only those meshes still in the catalogue (a game update can remove some)."""
     return {path: names for path, names in tags.items() if path in paths}
@@ -224,8 +262,8 @@ def read_materials(data_dir, mesh_paths):
                 if path.endswith(".mtl"):
                     slots_by_material[path[:-4]] = material_slots(zip_file.read(name))
                 elif path in mesh_paths:
-                    # only clothing for now: 88 other meshes also name their material bare, not checked yet
-                    folder = path.rpartition("/")[0] if is_clothing(path) else None
+                    # only clothing and animals for now: 88 other meshes also name their material bare, not checked yet
+                    folder = path.rpartition("/")[0] if is_clothing(path) or is_animal(path) else None
                     material_by_mesh[path] = material_of_mesh(zip_file.read(name), folder)
     return material_by_mesh, slots_by_material
 
@@ -235,14 +273,16 @@ def main(data_dir):
     characters = set(files_in_archives(data_dir, "*Characters*.pak"))
     doors = {path for path in characters if path.startswith(DOORS_FOLDER) and path.endswith(".cdf")}
     clothing = {path for path in characters if is_clothing(path)}
-    wanted = sorted(path for path in meshes | doors | clothing if is_wanted(path, Path(path).stem))
+    animals = {path for path in characters if is_animal(path)}
+    wanted = sorted(path for path in meshes | doors | clothing | animals if is_wanted(path, Path(path).stem))
     material_by_mesh, slots_by_material = read_materials(data_dir, set(wanted))
 
     entries = []
     for path in wanted:
         material = material_by_mesh.get(path)
         others = other_materials(material, slots_by_material) if material else []
-        entries.append(catalogue_entry(path, material, others))
+        elsewhere = paired_folder_materials(material, slots_by_material) if material else {}
+        entries.append(catalogue_entry(path, material, others, elsewhere))
 
     write_json(MESHES_FILE, entries, compact=True)
     print(f"{len(entries)} meshes -> {MESHES_FILE}, {sum('materials' in entry for entry in entries)} with other materials")

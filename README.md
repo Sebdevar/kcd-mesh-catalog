@@ -24,7 +24,7 @@ The site (no build step, plain ES modules):
 
 The data:
 
-- `data/meshes.json`: every mesh, generated from the game's archives: the meshes in `*Objects*.pak`, plus from `*Characters*.pak` the doors and the static clothing meshes (group "Clothing": the `.cgf` files under `objects/characters/humans/<men, women or children>/clothing/`, mostly `_dropmodel` items lying on the ground, and the folded clothes in `objects/characters/drop_models/`). A mesh that can take other materials in the editor also has `"material"` (the path of its own material, without `.mtl`) and `"materials"` (the names of the others, which sit in the same folder as it). A material fits when it is in that folder and has the same sub-materials in the same order; a low-detail slot (`$lod...`), named after its own material, need only be in the same place. A few near matches (a renamed or extra slot) that were tried in the editor are listed in `CONFIRMED_FITS` in `tools/build_catalog.py`, with the material each stands in for; add one there once it is confirmed. The ones named after the mesh's own material come first; the detail view marks the rest as made for a similar mesh.
+- `data/meshes.json`: every mesh, generated from the game's archives: the meshes in `*Objects*.pak`, plus from `*Characters*.pak` the doors, the static clothing meshes (group "Clothing": the `.cgf` files under `objects/characters/humans/<men, women or children>/clothing/`, mostly `_dropmodel` items lying on the ground, and the folded clothes in `objects/characters/drop_models/`), and the static animal meshes with the horse gear (group "Animals": the `.cgf` files under `objects/characters/animals/`). A mesh that can take other materials in the editor also has `"material"` (the path of its own material, without `.mtl`) and `"materials"` (the names of the others, which sit in the same folder as it). A material fits when it is in that folder and has the same sub-materials in the same order; a low-detail slot (`$lod...`), named after its own material, need only be in the same place. A few near matches (a renamed or extra slot) that were tried in the editor are listed in `CONFIRMED_FITS` in `tools/build_catalog.py`, with the material each stands in for; add one there once it is confirmed. Materials from another folder are only looked for in the folder pairs of `PAIRED_FOLDERS` there, confirmed in the editor the same way; `"materialFolders"` then gives the folder of each such material, by name. The ones named after the mesh's own material come first; the detail view marks the rest as made for a similar mesh.
 - `data/shots.json`: the photos, keyed by mesh path:
   ```json
   { "objects/manmade/common_furniture/barrels/barrel_a.cgf": { "photos": ["img/manmade__common_furniture__barrels__barrel_a.jpg"], "note": "" } }
@@ -162,7 +162,8 @@ $env:TAGS_ADMIN_PASSCODE = "..."
 Level-of-detail copies (`_lod1` and so on), shadow proxies, occluders, collision and dummy meshes, and the
 editor-only folders (`special`, `intermediates`, `helpers`, `ui`, `particles`, `panorama` and a few test folders).
 Worn clothing (`.skin`, `.chr` and `.cdf` files) is skinned to a character's skeleton and cannot be placed as a mesh,
-so only the clothing `.cgf` files are in. Horse gear and the other props in `objects/characters/` are not in yet.
+so only the clothing `.cgf` files are in. The same goes for animals: only their `.cgf` files are in. The human bodies and
+the other props in `objects/characters/` are not in yet.
 
 ## Publishing
 

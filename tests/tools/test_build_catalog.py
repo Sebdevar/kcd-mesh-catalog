@@ -5,8 +5,8 @@ from pathlib import Path
 from unittest import mock
 
 import build_catalog
-from build_catalog import (DOORS_FOLDER, catalogue_entry, group_of, is_clothing, is_wanted, material_of_mesh,
-                           material_slots, other_materials, prune_tags_file, pruned_tags)
+from build_catalog import (DOORS_FOLDER, catalogue_entry, group_of, is_animal, is_clothing, is_wanted, material_of_mesh,
+                           material_slots, other_materials, paired_folder_materials, prune_tags_file, pruned_tags)
 
 
 class IsWantedTest(unittest.TestCase):
@@ -40,6 +40,23 @@ class IsClothingTest(unittest.TestCase):
                 self.assertFalse(is_clothing(path))
 
 
+class IsAnimalTest(unittest.TestCase):
+    def test_static_animal_and_horse_gear_meshes(self):
+        for path in ("objects/characters/animals/horse/body/horse_body.cgf",
+                     "objects/characters/animals/horse/horse_saddle_001.cgf",
+                     "objects/characters/animals/cat/cat.cgf"):
+            with self.subTest(path=path):
+                self.assertTrue(is_animal(path))
+
+    def test_not_a_static_animal_mesh(self):
+        for path in ("objects/characters/animals/horse/horse_body.skin",    # skinned
+                     "objects/characters/animals/horse/horse.cdf",          # animated
+                     "objects/characters/humans/male/body/body.cgf",
+                     "objects/manmade/animals/cat.cgf"):
+            with self.subTest(path=path):
+                self.assertFalse(is_animal(path))
+
+
 class GroupOfTest(unittest.TestCase):
     def test_first_matching_folder_wins(self):
         self.assertEqual(group_of("objects/manmade/common_fixtures/doors/door_a.cgf"), "Doors")
@@ -48,6 +65,9 @@ class GroupOfTest(unittest.TestCase):
     def test_clothing(self):
         self.assertEqual(group_of("objects/characters/humans/female/clothing/f_head/cap/cap_dropmodel.cgf"), "Clothing")
         self.assertEqual(group_of("objects/characters/drop_models/pants/pants_folded_01.cgf"), "Clothing")
+
+    def test_animals(self):
+        self.assertEqual(group_of("objects/characters/animals/horse/body/horse_body.cgf"), "Animals")
 
     def test_unknown_folder(self):
         self.assertEqual(group_of("objects/elsewhere/thing.cgf"), "Other")
@@ -169,6 +189,34 @@ class OtherMaterialsTest(unittest.TestCase):
     def test_whitebox_placeholders_are_left_out(self):
         slots = {"objects/w/whitebox": (), "objects/w/whitebox_b": ()}
         self.assertEqual(other_materials("objects/w/whitebox", slots), [])
+
+
+class PairedFolderMaterialsTest(unittest.TestCase):
+    SLOTS = {
+        "objects/q/smith_e": ("hanger", "board"),
+        "objects/q/smith_f": ("hanger", "board"),
+        "objects/s/smith_f": ("hanger", "board"),       # the same name as one next to the mesh's own
+        "objects/s/horseseller": ("hanger", "board"),
+        "objects/s/baker": ("hanger", "board", "shadow"),  # other sub-materials
+        "objects/s/whitebox": ("hanger", "board"),
+        "objects/x/barn": ("hanger", "board"),          # a folder not paired
+    }
+    PAIRS = {"objects/q": ("objects/s",)}
+
+    def test_matching_materials_of_the_paired_folder(self):
+        self.assertEqual(paired_folder_materials("objects/q/smith_e", self.SLOTS, self.PAIRS), {"horseseller": "objects/s"})
+
+    def test_none_for_an_unpaired_folder_or_an_unknown_material(self):
+        self.assertEqual(paired_folder_materials("objects/s/horseseller", self.SLOTS, self.PAIRS), {})
+        self.assertEqual(paired_folder_materials("objects/q/missing", self.SLOTS, self.PAIRS), {})
+
+    def test_catalogue_entry_lists_them_last_with_their_folder(self):
+        entry = catalogue_entry("objects/q/smith_e.cgf", "objects/q/smith_e", ["smith_f"], {"horseseller": "objects/s"})
+        self.assertEqual(entry["materials"], ["smith_f", "horseseller"])
+        self.assertEqual(entry["materialFolders"], {"horseseller": "objects/s"})
+
+    def test_no_folders_when_all_sit_together(self):
+        self.assertNotIn("materialFolders", catalogue_entry("objects/q/smith_e.cgf", "objects/q/smith_e", ["smith_f"]))
 
 
 class PrunedTagsTest(unittest.TestCase):
