@@ -102,7 +102,7 @@ def group_of(path):
 def catalogue_entry(path, material=None, others=(), elsewhere=None):
     """`material` is the path (no .mtl) of the mesh's own material and `others` the file names (no .mtl) of the
     ones it can take instead, which sit in the same folder as it. `elsewhere` maps the names of those in another folder
-    to that folder (see `paired_folder_materials`). All are left out when there are no others."""
+    to that folder (see `paired_folder_materials` and `confirmed_elsewhere`). All are left out when there are no others."""
     folder, _, file_name = path.rpartition("/")
     entry = {
         "path": path,
@@ -234,6 +234,24 @@ def paired_folder_materials(material, slots_by_material, paired_folders=PAIRED_F
     return found
 
 
+# Materials from other folders that were tried in the editor on one mesh and look right on it. They were made for
+# something else, so they are listed per mesh: that they fit says nothing about other meshes with the same material.
+CONFIRMED_ELSEWHERE = {
+    "objects/manmade/common_decorations/rags/cloth_bed_rustic_f.cgf": (
+        "objects/manmade/common_decorations/interior_deco/curtain_on_the_wall_black",
+        "objects/manmade/common_decorations/interior_deco/curtain_on_the_wall_green",
+        "objects/manmade/common_decorations/interior_deco/curtain_on_the_wall_red",
+        "objects/manmade/common_furniture/carpets/carpet_ab",
+    ),
+}
+
+
+def confirmed_elsewhere(mesh_path, slots_by_material, confirmed=CONFIRMED_ELSEWHERE):
+    """The materials listed for the mesh in `confirmed` that are still in the game, as {name: folder}."""
+    return {name: folder for folder, _, name in (material.rpartition("/") for material in confirmed.get(mesh_path, ())
+                                                 if material in slots_by_material)}
+
+
 def pruned_tags(tags, paths):
     """The tags of only those meshes still in the catalogue (a game update can remove some)."""
     return {path: names for path, names in tags.items() if path in paths}
@@ -281,7 +299,8 @@ def main(data_dir):
     for path in wanted:
         material = material_by_mesh.get(path)
         others = other_materials(material, slots_by_material) if material else []
-        elsewhere = paired_folder_materials(material, slots_by_material) if material else {}
+        elsewhere = ({**paired_folder_materials(material, slots_by_material), **confirmed_elsewhere(path, slots_by_material)}
+                     if material else {})
         entries.append(catalogue_entry(path, material, others, elsewhere))
 
     write_json(MESHES_FILE, entries, compact=True)
