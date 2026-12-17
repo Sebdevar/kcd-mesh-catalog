@@ -657,6 +657,15 @@
     ],
     "v": 1797529893
   },
+  "objects/manmade/common_fixtures/stairs/stairs_220_wooden_handrail_a.cgf": {
+    "photos": [
+      "img/manmade__common_fixtures__stairs__stairs_220_wooden_handrail_a.jpg",
+      "img/manmade__common_fixtures__stairs__stairs_220_wooden_handrail_a__2.jpg",
+      "img/manmade__common_fixtures__stairs__stairs_220_wooden_handrail_a__3.jpg",
+      "img/manmade__common_fixtures__stairs__stairs_220_wooden_handrail_a__4.jpg"
+    ],
+    "v": 1797529920
+  },
   "objects/manmade/common_furniture/beds/bed_warmer_fancy.cgf": {
     "photos": [
       "img/manmade__common_furniture__beds__bed_warmer_fancy.jpg",
