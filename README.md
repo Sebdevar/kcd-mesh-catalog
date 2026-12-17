@@ -59,7 +59,7 @@ The tools:
   ```
   `--material` works with `--first` and `--replace` too.
 - `tools/check_data.py`: checks that every photo in `data/shots.json` is for a known mesh, has the expected name and exists in `img/`, that `img/` holds no unused photos, and that every photo has a green background.
-- `tools/green.py`: the green background check. It samples the pixels 1 pixel in from each edge, 60 per side, and counts those that are green in hue, saturation and value (HSV): hue 0.25 to 0.45, saturation at least 0.55, value at least 0.12. A photo passes when at least 80% of the samples are green.
+- `tools/green.py`: the green background check. It samples the pixels 1 pixel in from each edge, 60 per side, and counts those that are green in hue, saturation and value (HSV): hue 0.25 to 0.45, saturation at least 0.35 (glare washes the green out), value at least 0.12. A photo passes when at least 80% of the samples are green.
 - `tools/remove_photos.py`: takes a mesh's photos down and blocks it:
   ```
   python tools/remove_photos.py <mesh path>
