@@ -243,6 +243,15 @@ CONFIRMED_ELSEWHERE = {
         "objects/manmade/common_decorations/interior_deco/curtain_on_the_wall_red",
         "objects/manmade/common_furniture/carpets/carpet_ab",
     ),
+    "objects/manmade/common_fixtures/stairs/stairs_170_wide.cgf": (
+        "objects/manmade/common_furniture/shelves/shelf_rustic_d",
+    ),
+    "objects/manmade/common_fixtures/stairs/stairs_350_wide_wooden.cgf": (
+        "objects/manmade/common_furniture/shelves/shelf_rustic_d",
+    ),
+    "objects/manmade/common_fixtures/stairs/stairs_350_wooden.cgf": (
+        "objects/manmade/common_furniture/shelves/shelf_rustic_d",
+    ),
 }
 
 
