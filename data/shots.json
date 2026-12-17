@@ -689,6 +689,14 @@
     ],
     "v": 1797531303
   },
+  "objects/manmade/common_fixtures/stairs/stairs_350_wide_wooden_railing.cgf": {
+    "photos": [
+      "img/manmade__common_fixtures__stairs__stairs_350_wide_wooden_railing.jpg",
+      "img/manmade__common_fixtures__stairs__stairs_350_wide_wooden_railing__2.jpg",
+      "img/manmade__common_fixtures__stairs__stairs_350_wide_wooden_railing__3.jpg"
+    ],
+    "v": 1797532530
+  },
   "objects/manmade/common_furniture/beds/bed_warmer_fancy.cgf": {
     "photos": [
       "img/manmade__common_furniture__beds__bed_warmer_fancy.jpg",
