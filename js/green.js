@@ -18,7 +18,7 @@ function hsv(r, g, b) {
 /** r, g, b from 0 to 255. */
 export function isGreen(r, g, b) {
   const [h, s, v] = hsv(r / 255, g / 255, b / 255);
-  return h >= 0.25 && h <= 0.45 && s >= 0.55 && v >= 0.12;
+  return h >= 0.25 && h <= 0.45 && s >= 0.35 && v >= 0.12;
 }
 
 /** The share of edge pixels, 1 pixel in from each edge, that are green; `pixelAt(x, y)` gives [r, g, b]. */

@@ -12,7 +12,7 @@ SAMPLES_PER_SIDE = 60
 def is_green(r, g, b):
     """r, g, b from 0 to 255."""
     h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
-    return 0.25 <= h <= 0.45 and s >= 0.55 and v >= 0.12
+    return 0.25 <= h <= 0.45 and s >= 0.35 and v >= 0.12
 
 
 def sample_points(width, height):
