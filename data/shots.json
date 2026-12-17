@@ -1276,6 +1276,226 @@
     ],
     "v": 1796678372
   },
+  "objects/manmade/structures/municipal/trading/shop_big_a.cgf": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_big_a.jpg",
+      "img/manmade__structures__municipal__trading__shop_big_a__2.jpg",
+      "img/manmade__structures__municipal__trading__shop_big_a__3.jpg"
+    ],
+    "v": 1797367821
+  },
+  "objects/manmade/structures/municipal/trading/shop_big_a.cgf#shop_big_b": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_big_a@shop_big_b.jpg"
+    ],
+    "v": 1797367845
+  },
+  "objects/manmade/structures/municipal/trading/shop_big_a.cgf#shop_big_c": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_big_a@shop_big_c.jpg"
+    ],
+    "v": 1797367860
+  },
+  "objects/manmade/structures/municipal/trading/shop_big_a.cgf#shop_big_d": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_big_a@shop_big_d.jpg"
+    ],
+    "v": 1797367873
+  },
+  "objects/manmade/structures/municipal/trading/shop_big_a.cgf#shop_big_e": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_big_a@shop_big_e.jpg"
+    ],
+    "v": 1797367887
+  },
+  "objects/manmade/structures/municipal/trading/shop_big_a_counter.cgf": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_big_a_counter.jpg",
+      "img/manmade__structures__municipal__trading__shop_big_a_counter__2.jpg",
+      "img/manmade__structures__municipal__trading__shop_big_a_counter__3.jpg"
+    ],
+    "v": 1797368139
+  },
+  "objects/manmade/structures/municipal/trading/shop_big_a_counter.cgf#shop_big_b": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_big_a_counter@shop_big_b.jpg",
+      "img/manmade__structures__municipal__trading__shop_big_a_counter@shop_big_b__2.jpg"
+    ],
+    "v": 1797368154
+  },
+  "objects/manmade/structures/municipal/trading/shop_big_a_counter.cgf#shop_big_c": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_big_a_counter@shop_big_c.jpg",
+      "img/manmade__structures__municipal__trading__shop_big_a_counter@shop_big_c__2.jpg"
+    ],
+    "v": 1797368170
+  },
+  "objects/manmade/structures/municipal/trading/shop_big_a_counter.cgf#shop_big_d": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_big_a_counter@shop_big_d.jpg",
+      "img/manmade__structures__municipal__trading__shop_big_a_counter@shop_big_d__2.jpg"
+    ],
+    "v": 1797368183
+  },
+  "objects/manmade/structures/municipal/trading/shop_big_a_counter.cgf#shop_big_e": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_big_a_counter@shop_big_e.jpg",
+      "img/manmade__structures__municipal__trading__shop_big_a_counter@shop_big_e__2.jpg"
+    ],
+    "v": 1797368198
+  },
+  "objects/manmade/structures/municipal/trading/shop_by_house_a.cgf": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_by_house_a.jpg",
+      "img/manmade__structures__municipal__trading__shop_by_house_a__2.jpg",
+      "img/manmade__structures__municipal__trading__shop_by_house_a__3.jpg"
+    ],
+    "v": 1797368640
+  },
+  "objects/manmade/structures/municipal/trading/shop_by_house_a_front.cgf": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_by_house_a_front.jpg",
+      "img/manmade__structures__municipal__trading__shop_by_house_a_front__2.jpg"
+    ],
+    "v": 1797368674
+  },
+  "objects/manmade/structures/municipal/trading/shop_by_house_b.cgf": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_by_house_b.jpg",
+      "img/manmade__structures__municipal__trading__shop_by_house_b__2.jpg",
+      "img/manmade__structures__municipal__trading__shop_by_house_b__3.jpg"
+    ],
+    "v": 1797368692
+  },
+  "objects/manmade/structures/municipal/trading/shop_by_house_b_front.cgf": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_by_house_b_front.jpg",
+      "img/manmade__structures__municipal__trading__shop_by_house_b_front__2.jpg",
+      "img/manmade__structures__municipal__trading__shop_by_house_b_front__3.jpg"
+    ],
+    "v": 1797369420
+  },
+  "objects/manmade/structures/municipal/trading/shop_fancy_a.cgf": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_fancy_a.jpg",
+      "img/manmade__structures__municipal__trading__shop_fancy_a__2.jpg",
+      "img/manmade__structures__municipal__trading__shop_fancy_a__3.jpg"
+    ],
+    "v": 1797369641
+  },
+  "objects/manmade/structures/municipal/trading/shop_fancy_a.cgf#shop_fancy_plain": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_fancy_a@shop_fancy_plain.jpg"
+    ],
+    "v": 1797369661
+  },
+  "objects/manmade/structures/municipal/trading/shop_fancy_a.cgf#shop_fancy_yellow": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_fancy_a@shop_fancy_yellow.jpg"
+    ],
+    "v": 1797369682
+  },
+  "objects/manmade/structures/municipal/trading/shop_fancy_a_counter.cgf": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_fancy_a_counter.jpg",
+      "img/manmade__structures__municipal__trading__shop_fancy_a_counter__2.jpg",
+      "img/manmade__structures__municipal__trading__shop_fancy_a_counter__3.jpg"
+    ],
+    "v": 1797369857
+  },
+  "objects/manmade/structures/municipal/trading/shop_fancy_a_counter.cgf#shop_fancy_plain": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_fancy_a_counter@shop_fancy_plain.jpg",
+      "img/manmade__structures__municipal__trading__shop_fancy_a_counter@shop_fancy_plain__2.jpg"
+    ],
+    "v": 1797369882
+  },
+  "objects/manmade/structures/municipal/trading/shop_fancy_a_counter.cgf#shop_fancy_yellow": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_fancy_a_counter@shop_fancy_yellow.jpg",
+      "img/manmade__structures__municipal__trading__shop_fancy_a_counter@shop_fancy_yellow__2.jpg"
+    ],
+    "v": 1797369897
+  },
+  "objects/manmade/structures/municipal/trading/shop_rustic_a.cgf": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_rustic_a.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_a__2.jpg"
+    ],
+    "v": 1797370490
+  },
+  "objects/manmade/structures/municipal/trading/shop_rustic_a.cgf#shop_fancy_a": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_rustic_a@shop_fancy_a.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_a@shop_fancy_a__2.jpg"
+    ],
+    "v": 1797371239
+  },
+  "objects/manmade/structures/municipal/trading/shop_rustic_a.cgf#shop_fancy_yellow": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_rustic_a@shop_fancy_yellow.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_a@shop_fancy_yellow__2.jpg"
+    ],
+    "v": 1797371255
+  },
+  "objects/manmade/structures/municipal/trading/shop_rustic_a_counter.cgf": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_rustic_a_counter.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_a_counter__2.jpg"
+    ],
+    "v": 1797371416
+  },
+  "objects/manmade/structures/municipal/trading/shop_rustic_a_counter.cgf#shop_fancy_a": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_rustic_a_counter@shop_fancy_a.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_a_counter@shop_fancy_a__2.jpg"
+    ],
+    "v": 1797371434
+  },
+  "objects/manmade/structures/municipal/trading/shop_rustic_a_counter.cgf#shop_fancy_yellow": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_rustic_a_counter@shop_fancy_yellow.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_a_counter@shop_fancy_yellow__2.jpg"
+    ],
+    "v": 1797371457
+  },
+  "objects/manmade/structures/municipal/trading/shop_rustic_b.cgf": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_rustic_b.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_b__2.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_b__3.jpg"
+    ],
+    "v": 1797373386
+  },
+  "objects/manmade/structures/municipal/trading/shop_rustic_b.cgf#shop_rustic_b_yellow": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_rustic_b@shop_rustic_b_yellow.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_b@shop_rustic_b_yellow__2.jpg"
+    ],
+    "v": 1797373557
+  },
+  "objects/manmade/structures/municipal/trading/shop_rustic_b.cgf#shop_rustic_yellow_fabric": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_rustic_b@shop_rustic_yellow_fabric.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_b@shop_rustic_yellow_fabric__2.jpg"
+    ],
+    "v": 1797373507
+  },
+  "objects/manmade/structures/municipal/trading/shop_rustic_b_counter.cgf": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_rustic_b_counter.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_b_counter__2.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_b_counter__3.jpg"
+    ],
+    "v": 1797373677
+  },
+  "objects/manmade/structures/municipal/trading/shop_rustic_b_counter.cgf#shop_rustic_b_yellow": {
+    "photos": [
+      "img/manmade__structures__municipal__trading__shop_rustic_b_counter@shop_rustic_b_yellow.jpg",
+      "img/manmade__structures__municipal__trading__shop_rustic_b_counter@shop_rustic_b_yellow__2.jpg"
+    ],
+    "v": 1797373773
+  },
   "objects/manmade/task_specific_props/alchemy/alchemy_pot/alchemy_pot_surface_2.cgf": {
     "photos": [
       "img/manmade__task_specific_props__alchemy__alchemy_pot__alchemy_pot_surface_2.jpg",
@@ -1284,5 +1504,77 @@
       "img/manmade__task_specific_props__alchemy__alchemy_pot__alchemy_pot_surface_2__4.jpg"
     ],
     "v": 1796679717
+  },
+  "objects/natural/terrain_deco/terrain_brush_a.cgf": {
+    "photos": [
+      "img/natural__terrain_deco__terrain_brush_a.jpg",
+      "img/natural__terrain_deco__terrain_brush_a__2.jpg",
+      "img/natural__terrain_deco__terrain_brush_a__3.jpg",
+      "img/natural__terrain_deco__terrain_brush_a__4.jpg"
+    ],
+    "v": 1797374173
+  },
+  "objects/natural/terrain_deco/terrain_brush_a.cgf#terrain_brush_grass_kh_pasture_a": {
+    "photos": [
+      "img/natural__terrain_deco__terrain_brush_a@terrain_brush_grass_kh_pasture_a.jpg",
+      "img/natural__terrain_deco__terrain_brush_a@terrain_brush_grass_kh_pasture_a__2.jpg"
+    ],
+    "v": 1797374903
+  },
+  "objects/natural/terrain_deco/terrain_brush_a.cgf#terrain_brush_grass_pasture_a": {
+    "photos": [
+      "img/natural__terrain_deco__terrain_brush_a@terrain_brush_grass_pasture_a.jpg",
+      "img/natural__terrain_deco__terrain_brush_a@terrain_brush_grass_pasture_a__2.jpg"
+    ],
+    "v": 1797374920
+  },
+  "objects/natural/terrain_deco/terrain_brush_a.cgf#terrain_brush_gravel": {
+    "photos": [
+      "img/natural__terrain_deco__terrain_brush_a@terrain_brush_gravel.jpg",
+      "img/natural__terrain_deco__terrain_brush_a@terrain_brush_gravel__2.jpg"
+    ],
+    "v": 1797374935
+  },
+  "objects/natural/terrain_deco/terrain_brush_a.cgf#terrain_brush_stony_mud": {
+    "photos": [
+      "img/natural__terrain_deco__terrain_brush_a@terrain_brush_stony_mud.jpg",
+      "img/natural__terrain_deco__terrain_brush_a@terrain_brush_stony_mud__2.jpg"
+    ],
+    "v": 1797374958
+  },
+  "objects/natural/terrain_deco/terrain_brush_b.cgf": {
+    "photos": [
+      "img/natural__terrain_deco__terrain_brush_b.jpg",
+      "img/natural__terrain_deco__terrain_brush_b__2.jpg"
+    ],
+    "v": 1797375265
+  },
+  "objects/natural/terrain_deco/terrain_brush_b.cgf#terrain_brush_grass_kh_pasture_a": {
+    "photos": [
+      "img/natural__terrain_deco__terrain_brush_b@terrain_brush_grass_kh_pasture_a.jpg",
+      "img/natural__terrain_deco__terrain_brush_b@terrain_brush_grass_kh_pasture_a__2.jpg"
+    ],
+    "v": 1797375291
+  },
+  "objects/natural/terrain_deco/terrain_brush_b.cgf#terrain_brush_grass_pasture_a": {
+    "photos": [
+      "img/natural__terrain_deco__terrain_brush_b@terrain_brush_grass_pasture_a.jpg",
+      "img/natural__terrain_deco__terrain_brush_b@terrain_brush_grass_pasture_a__2.jpg"
+    ],
+    "v": 1797375312
+  },
+  "objects/natural/terrain_deco/terrain_brush_b.cgf#terrain_brush_gravel": {
+    "photos": [
+      "img/natural__terrain_deco__terrain_brush_b@terrain_brush_gravel.jpg",
+      "img/natural__terrain_deco__terrain_brush_b@terrain_brush_gravel__2.jpg"
+    ],
+    "v": 1797375329
+  },
+  "objects/natural/terrain_deco/terrain_brush_b.cgf#terrain_brush_stony_mud": {
+    "photos": [
+      "img/natural__terrain_deco__terrain_brush_b@terrain_brush_stony_mud.jpg",
+      "img/natural__terrain_deco__terrain_brush_b@terrain_brush_stony_mud__2.jpg"
+    ],
+    "v": 1797375347
   }
 }
