@@ -640,6 +640,14 @@
     ],
     "v": 1797529822
   },
+  "objects/manmade/common_fixtures/stairs/stairs_125_narrow.cgf": {
+    "photos": [
+      "img/manmade__common_fixtures__stairs__stairs_125_narrow.jpg",
+      "img/manmade__common_fixtures__stairs__stairs_125_narrow__2.jpg",
+      "img/manmade__common_fixtures__stairs__stairs_125_narrow__3.jpg"
+    ],
+    "v": 1797529869
+  },
   "objects/manmade/common_furniture/beds/bed_warmer_fancy.cgf": {
     "photos": [
       "img/manmade__common_furniture__beds__bed_warmer_fancy.jpg",
