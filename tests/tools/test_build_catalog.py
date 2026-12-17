@@ -5,8 +5,9 @@ from pathlib import Path
 from unittest import mock
 
 import build_catalog
-from build_catalog import (DOORS_FOLDER, catalogue_entry, group_of, is_animal, is_clothing, is_wanted, material_of_mesh,
-                           material_slots, other_materials, paired_folder_materials, prune_tags_file, pruned_tags)
+from build_catalog import (DOORS_FOLDER, catalogue_entry, confirmed_elsewhere, group_of, is_animal, is_clothing,
+                           is_wanted, material_of_mesh, material_slots, other_materials,
+                           paired_folder_materials, prune_tags_file, pruned_tags)
 
 
 class IsWantedTest(unittest.TestCase):
@@ -217,6 +218,17 @@ class PairedFolderMaterialsTest(unittest.TestCase):
 
     def test_no_folders_when_all_sit_together(self):
         self.assertNotIn("materialFolders", catalogue_entry("objects/q/smith_e.cgf", "objects/q/smith_e", ["smith_f"]))
+
+
+class ConfirmedElsewhereTest(unittest.TestCase):
+    SLOTS = {"objects/c/curtain": ("a", "b")}
+    CONFIRMED = {"objects/r/cloth_f.cgf": ("objects/c/curtain", "objects/c/gone")}
+
+    def test_listed_materials_still_in_the_game(self):
+        self.assertEqual(confirmed_elsewhere("objects/r/cloth_f.cgf", self.SLOTS, self.CONFIRMED), {"curtain": "objects/c"})
+
+    def test_none_for_another_mesh(self):
+        self.assertEqual(confirmed_elsewhere("objects/r/cloth_a.cgf", self.SLOTS, self.CONFIRMED), {})
 
 
 class PrunedTagsTest(unittest.TestCase):
