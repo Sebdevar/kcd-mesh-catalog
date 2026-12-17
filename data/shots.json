@@ -657,6 +657,13 @@
     ],
     "v": 1797529893
   },
+  "objects/manmade/common_fixtures/stairs/stairs_170_wide.cgf#shelf_rustic_d": {
+    "photos": [
+      "img/manmade__common_fixtures__stairs__stairs_170_wide@shelf_rustic_d.jpg",
+      "img/manmade__common_fixtures__stairs__stairs_170_wide@shelf_rustic_d__2.jpg"
+    ],
+    "v": 1797531145
+  },
   "objects/manmade/common_fixtures/stairs/stairs_220_wooden_handrail_a.cgf": {
     "photos": [
       "img/manmade__common_fixtures__stairs__stairs_220_wooden_handrail_a.jpg",
