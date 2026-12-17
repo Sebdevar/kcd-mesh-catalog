@@ -79,9 +79,11 @@ def group_of(path):
     return next((group for folder, group in GROUPS if path.startswith(folder)), "Other")
 
 
-def catalogue_entry(path, material=None, others=()):
+def catalogue_entry(path, material=None, others=(), elsewhere=()):
     """`material` is the path (no .mtl) of the mesh's own material and `others` the file names (no .mtl) of the
-    ones it can take instead, which sit in the same folder as it. Both are left out when there are no others."""
+    ones it can take instead, which sit in the same folder as it. `elsewhere` is the paths (no .mtl) of those it can
+    take from other folders: their names go last in "materials", and "materialFolders" gives the folder of each.
+    The fields are left out when there is nothing to put in them."""
     folder, _, file_name = path.rpartition("/")
     entry = {
         "path": path,
@@ -89,9 +91,12 @@ def catalogue_entry(path, material=None, others=()):
         "folder": folder.removeprefix("objects/"),
         "group": group_of(path),
     }
-    if others:
+    folders = {name: folder for folder, _, name in (other.rpartition("/") for other in elsewhere)}
+    if others or folders:
         entry["material"] = material
-        entry["materials"] = list(others)
+        entry["materials"] = [*others, *folders]
+    if folders:
+        entry["materialFolders"] = folders
     return entry
 
 
@@ -129,6 +134,25 @@ CONFIRMED_FITS = {
         "objects/manmade/structures/logistical/fences/stone_fence_b_mossy",
     "objects/manmade/structures/logistical/fences/stone_fence_b_fancy":
         "objects/manmade/structures/logistical/fences/stone_fence_b_mossy",
+    "objects/manmade/structures/municipal/trading/shop_fancy_a":
+        "objects/manmade/structures/municipal/trading/shop_rustic_a",
+    "objects/manmade/structures/municipal/trading/shop_fancy_yellow":
+        "objects/manmade/structures/municipal/trading/shop_rustic_a",
+    "objects/manmade/common_furniture/beds/high/bed_rustic_d_washed":
+        "objects/manmade/common_furniture/beds/high/bed_rustic_d",
+    "objects/manmade/common_furniture/beds/high/bed_rustic_f":
+        "objects/manmade/common_furniture/beds/high/bed_rustic_d",
+}
+
+# Materials from other folders that were tried in the editor on one mesh and look right on it. They were made for
+# something else, so they are listed per mesh: that they fit says nothing about other meshes with the same material.
+CONFIRMED_ELSEWHERE = {
+    "objects/manmade/common_decorations/rags/cloth_bed_rustic_f.cgf": [
+        "objects/manmade/common_decorations/interior_deco/curtain_on_the_wall_black",
+        "objects/manmade/common_decorations/interior_deco/curtain_on_the_wall_green",
+        "objects/manmade/common_decorations/interior_deco/curtain_on_the_wall_red",
+        "objects/manmade/common_furniture/carpets/carpet_ab",
+    ],
 }
 
 
@@ -194,7 +218,9 @@ def main(data_dir):
     for path in wanted:
         material = material_by_mesh.get(path)
         others = other_materials(material, slots_by_material) if material else []
-        entries.append(catalogue_entry(path, material, others))
+        # one no longer in the game is left out
+        elsewhere = [other for other in CONFIRMED_ELSEWHERE.get(path, ()) if other in slots_by_material]
+        entries.append(catalogue_entry(path, material, others, elsewhere if material else ()))
 
     write_json(MESHES_FILE, entries, compact=True)
     print(f"{len(entries)} meshes -> {MESHES_FILE}, {sum('materials' in entry for entry in entries)} with other materials")

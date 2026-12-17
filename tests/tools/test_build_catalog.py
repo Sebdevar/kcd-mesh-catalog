@@ -45,10 +45,17 @@ class CatalogueEntryTest(unittest.TestCase):
         self.assertEqual(entry["material"], "objects/a/smithery_nebakov")
         self.assertEqual(entry["materials"], ["smithery_nebakov_v2"])
 
+    def test_with_materials_from_another_folder(self):
+        entry = catalogue_entry("objects/a/cloth.cgf", "objects/a/cloth", ["cloth_yellow"], ["objects/b/curtain"])
+        self.assertEqual(entry["material"], "objects/a/cloth")
+        self.assertEqual(entry["materials"], ["cloth_yellow", "curtain"])
+        self.assertEqual(entry["materialFolders"], {"curtain": "objects/b"})
+
     def test_no_material_fields_without_others(self):
         entry = catalogue_entry("objects/a/smithery.cgf", "objects/a/smithery_nebakov", [])
         self.assertNotIn("material", entry)
         self.assertNotIn("materials", entry)
+        self.assertNotIn("materialFolders", entry)
 
 
 class MaterialOfMeshTest(unittest.TestCase):

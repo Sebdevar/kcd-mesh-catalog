@@ -23,12 +23,18 @@ export const pathToCopy = (path) =>
 /**
  * The other materials the mesh can be given in the editor, as {name, path, own}: `path` is what goes in the
  * editor's material field (no .mtl), and `own` marks one named after the mesh's own material, so made for it.
+ * One from another folder (mesh.materialFolders), tried in the editor on this mesh, also has `elsewhere`.
  */
 export function materialChoices(mesh) {
   if (!mesh.material || !mesh.materials?.length) return [];
   const folder = mesh.material.slice(0, mesh.material.lastIndexOf("/") + 1);
   const ownName = mesh.material.slice(folder.length);
-  return mesh.materials.map((name) => ({ name, path: folder + name, own: name.startsWith(ownName) }));
+  return mesh.materials.map((name) => {
+    const otherFolder = mesh.materialFolders?.[name];
+    return otherFolder
+      ? { name, path: `${otherFolder}/${name}`, own: false, elsewhere: true }
+      : { name, path: folder + name, own: name.startsWith(ownName) };
+  });
 }
 
 /** A path with a button that copies it, showing "Copied" afterwards. */
@@ -67,7 +73,11 @@ function renderMaterials(mesh, photosOfMaterial, onShow, closed) {
     }
     const text = element("div", "material-text");
     text.append(copyRow(choice.path, `Copy the material path ${choice.name}`));
-    if (!choice.own) text.append(element("span", "material-note", "made for a similar mesh in this folder, may not fit"));
+    if (!choice.own) {
+      text.append(element("span", "material-note", choice.elsewhere
+        ? "made for another mesh, but tried on this one and fits reasonably well"
+        : "made for a similar mesh in this folder, may not fit"));
+    }
     if (!entry && !closed) {
       const add = Object.assign(element("a", "upload-link material-upload", "Add photos of this look"), { href: uploadLink(mesh.path, choice.name) });
       text.append(add);

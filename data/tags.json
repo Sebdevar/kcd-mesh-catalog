@@ -265,6 +265,12 @@
     "Bed",
     "Sheet"
   ],
+  "objects/manmade/common_fixtures/ladders/ladder.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/common_furniture/barrels/barrel_small_spigot.cgf": [
+    "Unusable"
+  ],
   "objects/manmade/common_furniture/beds/bed_warmer_fancy.cgf": [
     "Bed"
   ],
@@ -349,6 +355,672 @@
     "Chair",
     "Interactabe Seating"
   ],
+  "objects/manmade/common_furniture/shelves/shelf_shabby_full_a.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/common_tools/stonebasket.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/nebakov/nebakov_castle_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/nebakov/wb_nebakov.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/cv_court_2.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/cv_panna_tower_01.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/cv_panna_tower_02.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/cv_panna_tower_03.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/cv_panna_tower_04.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/cv_panna_tower_05.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/cv_panna_tower_06.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/cv_stables_ironworks1.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/cv_stables_ironworks2.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/panna_tower_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/panna_wooden_tower_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/trosky_new_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/whitebox_trosky.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/whitebox_trosky_outer.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/wooden_pathway_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/cimburk/ruined_prison_a.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/cimburk/ruined_prison_b.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/cimburk/ruined_tower_a.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/cimburk/ruined_wall_a.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/cimburk/ruined_wall_b.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/cimburk/ruined_wall_c.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/cimburk/ruined_wall_piece_a.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/cimburk/ruined_wall_piece_b.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/cimburk/ruined_wall_piece_c.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/malesov/malesov_fortress_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/malesov/malesov_fortress_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/malesov/malesov_round_tower_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/malesov/malesov_terrain_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/malesov/malesov_wall_01_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/malesov/malesov_wall_02_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/malesov/malesov_wall_03_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/malesov/malesov_wall_gate_part_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/malesov/malesov_wall_tower_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/miskovice/fortress_miskovice.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/pecky/pecky_fortress_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/pritoky/pritoky_fortress_barn_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/pritoky/pritoky_fortress_house_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/pritoky/pritoky_fortress_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/pritoky/pritoky_fortress_wall_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/pritoky/pritoky_fortress_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/ratibor/ratibor_court_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/ratibor/ratibor_fortress_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/ratibor/ratibor_fortress_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/ratibor/ratibor_tower_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/ratibor/ratibor_whitebox_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/semin/citadel_semin_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/semin/semin_fortress_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/suchdol/suchdol_court_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/suchdol/suchdol_fortress_arcades_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/suchdol/suchdol_fortress_buildings_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/suchdol/suchdol_fortress_gate_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/suchdol/suchdol_fortress_palace2_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/suchdol/suchdol_fortress_palace_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/suchdol/suchdol_fortress_terrain_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/suchdol/suchdol_fortress_walls_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/suchdol/suchdol_fortress_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/gatehouses/unique/malesov/ochoz_malesov_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/gatehouses/unique/trosky/gate_d_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/gatehouses/unique/trosky/gate_e_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/gatehouses/unique/trosky/trosky_1_gatehouse.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/gatehouses/unique/trosky/trosky_2_gate_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/palisade/palisade_wall_b_stairs.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/dobesovicko/dobesovicko_wall.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/barborsky_wall_b_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/barborsky_wall_c_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/barborsky_wall_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/bastion_kh_01_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/bastion_kh_03_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/gate_kh_01_b1_zwinger_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/gate_kh_01_b_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/gate_kh_01_c_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/gate_kh_01_d_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/gate_kh_01_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/gate_kh_02.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/gate_kh_03_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/gate_kh_kourimska_zwinger_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/gate_zwinger_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_00_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_01_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_02_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_03_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_04_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_05_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_06_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_07_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_08_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_09_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_10_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_11_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_12_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_13_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_14_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_15_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_16_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_17_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_18_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_19_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_20_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_21_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_22_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_23_kh_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/kutna_hora/wall_corridor_kh_kourimska_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/lorec/wall_garden_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/opatovice/parcel_01_wall.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/opatovice/parcel_02_wall.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/opatovice/parcel_04_wall.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/pecky/church_pecky_wall_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/semin/walls_semin_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/unique/suchdol/church_suchdol_wall.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/watchtowers/unique/nebakov/whitebox_watchtower.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/watchtowers/watchtower_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/bakeries/bakery_a.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/bakeries/unique/nebakov/bakery_with_shed_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/barn_big_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/barn_corner_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/barn_k_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/barn_l_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/barn_m_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/barn_n_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/barn_o_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/barn_old_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/barn_p_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/barn_q.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/barn_ruined_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/barn_walkthrough_a.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/barn_walkthrough_b.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/barn_wickerwall_thatchroof_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/unique/opatovice/barn_1_home_burned_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/unique/semin/barn_semin_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/unique/semin/barn_semin_home_2_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/unique/semin/barn_semin_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/unique/tachov/tachov_1_barn_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/unique/tachov/tachov_2_barn_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/unique/troskovice/troskovice_10_barn_2_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/unique/troskovice/troskovice_3_barn_2_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/unique/trosky/trosky_1_barn_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/unique/trosky/trosky_1_barn_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/barns/unique/trosky/trosky_2_barn_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/breweries/unique/lorec/lorec_brewery_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/cellars/cellar_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/coops/hen_coop_01_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/coops/hen_coop_02_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/coops/rabbit_coop_01_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/coops/rabbit_coop_02_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/coops/rabbit_coop_03_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/dams/unique/zelejov/zelejov_inn_dam_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/dog_kennels/kennel_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/dog_kennels/unique/vidlak/huntsman_kennel_a.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/drying_house/drying_house_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/granaries/granary_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/granaries/granary_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/ironworks/ore_crusher.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/ironworks/unique/grunta/ironworks_main_building_a.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/ironworks/unique/grunta/ironworks_north_wall_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/ironworks/unique/grunta/ironworks_south_storage.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/ironworks/unique/grunta/ironworks_south_wall.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/ironworks/unique/grunta/ironworks_storage_silver.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mills/unique/nebakov/nebakov_mill_barn_wh.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mills/unique/nebakov/nebakov_mill_millhouse_wh.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mills/unique/nebakov/nebakov_mill_stable_wh.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mills/unique/nebakov/nebakov_mill_whitebox.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mills/unique/podseminsko/millhouse_mechanizm_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mills/unique/podseminsko/millhouse_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mills/unique/rabstejnsko/rabstejnka_millhouse.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mills/unique/rabstejnsko/rabstejnka_raceway.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mills/unique/rabstejnsko/rabstejnka_raceway_support.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mills/unique/suchdol/mill_suchdol.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mines/crushing_mill_a.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mines/roasting_hole_a.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mines/shafts/shaft_a_entrance_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mines/shafts/shaft_a_segment_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mines/shafts/shaft_a_segment_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mines/shafts/shaft_a_segment_c_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mines/shafts/shaft_a_segment_d_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mines/shafts/shaft_a_segment_e_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mines/shafts/shaft_a_segment_f_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/mines/shafts/shaft_entrance_blank_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/pigsties/pigstie_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/pigsties/pigstie_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/pigsties/pigstie_c_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/pigsties/pigstie_d_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/pigsties/pigstie_e_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/pigsties/pigstie_f_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sawmills/unique/podseminsko/sawmill_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/shed_d_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/shed_f_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/shed_h_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/shed_i_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/shed_kh_a_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/shed_kh_b_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/shed_kh_c_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/shed_kh_d_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/shed_kh_e_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/shed_kh_f_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/shed_kh_g_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/shed_small_a_burned_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/shed_small_a_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/shed_small_b_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/shed_small_c_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/thatched_opened_shed_a_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/thatched_opened_shed_b_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/thatched_opened_shed_c_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/unique/bohounovice/bohounovice_house_04_unique_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/unique/grunta/shed_angled_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/unique/grunta/shed_long_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/unique/grunta/shed_long_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/unique/grunta/shed_short_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/unique/lorec/shed_vineyard_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/unique/semin/shed_semin_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/unique/troskovice/tavern_shed_a.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/unique/vezicko/herbalist_hut_coop_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/unique/vezicko/herbalist_hut_shelter_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/wooden_shed_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/wooden_shed_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/wooden_shed_c_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/woodshed_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/sheds/woodshed_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/smitheries/unique/kutna_hora/gunsmith_occ.cgf": [
+    "Unusable"
+  ],
   "objects/manmade/structures/industrial/smitheries/unique/tachov/cv_tachov_1_smithy_01.cgf": [
     "Unusable"
   ],
@@ -374,6 +1046,9 @@
     "Unusable"
   ],
   "objects/manmade/structures/industrial/smitheries/unique/tachov/tachov_1_smithy_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/spa/unique/kutna_hora/betabathhouse_occ.cgf": [
     "Unusable"
   ],
   "objects/manmade/structures/industrial/spa/unique/zelejov/sned_inn_spa_base.cgf": [
@@ -403,6 +1078,36 @@
     "Stable"
   ],
   "objects/manmade/structures/industrial/stables/stable_a_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/stable_c_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/stable_e_ruined_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/stable_e_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/stable_h.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/unique/opatovice/stables_1_home_burned_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/unique/semin/stable_semin_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/unique/stara_kutna/stara_kutna_stables.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/unique/troskovice/stables_troskovice_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/unique/trosky/trosky_4_stables.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/tanneries/unique/vidlak/tanner_canals_wb.cgf": [
     "Unusable"
   ],
   "objects/manmade/structures/industrial/waterworks/wells/well_castle.cgf": [
@@ -445,7 +1150,1246 @@
     "Terrain",
     "Well"
   ],
+  "objects/manmade/structures/industrial/windmills/windmill_a_whitebox.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/industrial/workshop/workshop_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/cv_house_2s_9r_c_mirrored_01.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/cv_house_2s_9r_c_mirrored_02.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/cv_house_2s_9r_c_mirrored_03.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/cv_house_2s_9r_c_mirrored_04.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/cv_house_2s_9r_c_mirrored_06.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/cv_house_2s_9r_c_mirrored_07.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/cv_house_2s_9r_c_mirrored_08.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/cv_house_2s_9r_c_mirrored_09.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/cv_house_2s_9r_c_mirrored_10.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_2r_a_base_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_2r_a_base_cellar_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_2r_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_2r_b_base_cellar_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_2r_b_base_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_2r_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_3r_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_3r_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_3r_c_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_3r_d_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_3r_d_wb_mirrored.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_3r_e_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_3r_f_mirrored_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_3r_f_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_3r_g_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_4r_a_mirror_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_4r_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_4r_angled_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_4r_angled_c_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_4r_b_burned_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_4r_b_mirrored_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_4r_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_4r_c_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_4r_d_mirrored_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_4r_d_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_4r_e_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_5r_angled_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_6r_a_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_6r_angled_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_1s_6r_b_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_2s_5r_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_2s_5r_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_2s_5r_c_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_2s_5r_d_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_2s_9r_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_2s_9r_b_zelejov_special_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_2s_9r_c_mirrored_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_city_2s_noarc_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/house_city_3s_arc_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/roof_window_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/grunta/house_1_home.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/barborsky/barborsky_01_church_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/barborsky/barborsky_02_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/barborsky/barborsky_03_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/barborsky/barborsky_04_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/barborsky/barborsky_05_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/barborsky/barborsky_06_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/barborsky/barborsky_07_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/barborsky/barborsky_08_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/barborsky/barborsky_09_church_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/ceska/ceska_01_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/ceska/ceska_03_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/ceska/ceska_07_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/ceska/ceska_09_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/ceska/ceska_10_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/chmelna/chmelna_01_house.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/chmelna/chmelna_02_house.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/chmelna/chmelna_03_house.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/chmelna/chmelna_04_house.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/chmelna/chmelna_05_house.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/chmelna/chmelna_08_house.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/chmelna/chmelna_12_house_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/chmelna/chmelna_12_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/chmelna/chmelna_13_house.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/havirska/havirska_dvory2_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/havirska/havirska_dvory_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/hradecka/hradecka_01_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/hradecka/hradecka_02_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/hradecka/hradecka_03_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/hradecka/hradecka_04_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/hradecka/hradecka_05_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/hradecka/hradecka_06_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/hradecka/hradecka_07_house_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/hradecka/hradecka_07_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/hradecka/hradecka_08_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/hradecka/hradecka_10_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/hradecka/hradecka_11_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/hradecka/hradecka_12_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/hradecka/hradecka_13_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/konsky_trh/konsky_trh_04_house_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/konsky_trh/konsky_trh_04_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/konsky_trh/konsky_trh_05_house_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/konsky_trh/konsky_trh_05_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/konsky_trh/konsky_trh_06_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kostelni/kostelni_02_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_01_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_02_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_03_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_04_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_05_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_06_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_07_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_08_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_09_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_10_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_11_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_12_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_13_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_14_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_15_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_16_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_17_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_18_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/kupecka_19_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/kupecka/wb_kupecka_backyards.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/leflirska/leflirska_01_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/leflirska/leflirska_03_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/leflirska/leflirska_04_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/leflirska/leflirska_05_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/leflirska/leflirska_06_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/leflirska/leflirska_07_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/namet/namet_01_house.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/namet/namet_06_house.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/namet/namet_07_house.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/pach/pach_01_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/pach/pach_06_house_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/pach/pach_06_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/pach/pach_07_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/pach/pach_09_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/pach/pach_10_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/pach/pach_11_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/pach/pach_12_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/pach/pach_13_house_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/pach/pach_13_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/pach/pach_14_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/pach/pach_16_church_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/platnerska/platnerska_01_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/platnerska/platnerska_03_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/platnerska/platnerska_05_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/platnerska/platnerska_07_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/platnerska/platnerska_08_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_01_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_02_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_03_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_04_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_05_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_06_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_07_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_08_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_09_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_10_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_11_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_12_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_13_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_14_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_15_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_16_house_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_16_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_17_house_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_17_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_18_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_19_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_20_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_21_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_22_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_23_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_24_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_25_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_26_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/radnicni/radnicni_27_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_01_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_02_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_03_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_04_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_05_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_06_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_07_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_08_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_09_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_10_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_11_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_12_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_14_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_16_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_18_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/tarmark/tarmark_19_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vinna/vinna_01_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vinna/vinna_02_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vinna/vinna_03_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vinna/vinna_04_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vinna/vinna_05_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vinna/vinna_06_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vinna/vinna_07_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vinna/vinna_08_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vinna/vinna_09_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vinna/vinna_10_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vinna/vinna_11_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vinna/vinna_12_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vinna/vinna_13_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vinna/vinna_14_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vinna/vinna_15_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/15_court_a_building_1_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/15_court_a_building_2_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/15_court_a_building_3_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/15_court_b_tower_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/15_court_b_wood_a_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/15_court_roofs_main_a_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/15_court_roofs_main_b_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/15_court_roofs_main_c_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/15_court_roofs_main_d_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/15_court_roofs_main_e_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/15_court_roofs_main_f_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/15_court_variations_b_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_01_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_02_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_03_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_04_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_05_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_06_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_07_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_08_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_09_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_10_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_11_house_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_11_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_12_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_13_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_14_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/vlasska/vlasska_15_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_01_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_02_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_03_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_03_tavernsolomon_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_04_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_05_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_06_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_07_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_08_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_08_shed.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_09_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_10_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_11_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_12_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_13_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_14_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_15_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_16_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_17_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_18_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_19_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_20_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_21_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_22_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_23_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_24_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/kutna_hora/zidovska/zidovska_gate_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/lorec/house_vineyard_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/nebakov/kitchen_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/opatovice/house_opatovice_2_home_ruined.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/podseminsko/millers_house_shed2_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/podseminsko/millers_house_shed_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/podseminsko/millers_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/semin/house_semin_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/semin/house_semin_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/slatejov/farm_ruined_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/troskovice/troskovice_block_01_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/troskovice/troskovice_block_02_inn_storage_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/troskovice/troskovice_block_03_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/troskovice/troskovice_block_04_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/troskovice/troskovice_block_05_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/troskovice/troskovice_block_06_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/troskovice/troskovice_block_07_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/troskovice/troskovice_block_08_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/troskovice/troskovice_block_09_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/troskovice/troskovice_block_11_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/troskovice/troskovice_block_12_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/troskovice/troskovice_block_13_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/troskovice/troskovice_block_14_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/troskovice/troskovice_gravedigger_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/trosky/trosky_1_burgraves_house.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/trosky/trosky_2_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/trosky/trosky_3_house_by_the_rock_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/trosky/trosky_3_house_by_the_rock_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/trosky/trosky_3_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/trosky/trosky_3_house_with_workshop_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/vezicko/bandit_hut.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/vezicko/herbalist_hut_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/vidlak/fisher_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/vidlak/huntsman_house_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/vidlak/tanner_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/zdar/zdar_bandit_camp_house_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/unique/zelejov/zelejov_village_mainhouse_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/wooden/house_fishermans.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/houses/wooden/small_roof_to_ground_house_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/tents/gypsy_tent_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/tents/gypsy_tent_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/tents/gypsy_tent_big_a.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/tents/gypsy_tent_big_b.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/tents/gypsy_tent_main.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/tents/gypsy_trees_cloth_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/living/tents/tent_cuman_small_v3.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/logistical/bridges/drawbridge_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/logistical/fences/fence_beams_corner_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/logistical/porches/porch_1000_150_500_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/logistical/porches/porch_100_150_500_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/logistical/porches/porch_400_150_500_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/logistical/stairs/house_stairs_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/municipal/pubs/unique/certovka/certovka_inn_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/municipal/pubs/unique/zelejov/zelejov_inn_house_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/municipal/pubs/unique/zelejov/zelejov_inn_house_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/municipal/pubs/unique/zelejov/zelejov_inn_occ.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/municipal/pubs/unique/zelejov/zelejov_inn_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/theological/churches/church_vysoka_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/theological/churches/unique/kutna_hora/kostelni_01_church_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/theological/churches/unique/pecky/church_pecky_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/theological/graves/grave_makeshift_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/theological/karners/unique/sedlec/karner_exterior.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/theological/karners/unique/sedlec/karner_tunnel.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/theological/monasteries/unique/sedlcko/sedlec_monastery.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/theological/monasteries/unique/sedlec_monastery_dlc3/sedlec_monastery_hospital_albiks_room.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/theological/mortuaries/troskovice_mortuary_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/theological/shrines/wayward_shrine_woodroof_a_wb.cgf": [
+    "Unusable"
+  ],
   "objects/manmade/task_specific_props/alchemy/alchemy_pot/alchemy_pot_surface_2.cgf": [
     "Water"
+  ],
+  "objects/manmade/task_specific_props/entertainment/art/carved_figure.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/task_specific_props/farming/animal_husbandry/beekeeping/beehive_rack.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/task_specific_props/food_processing/cooking/camp_cooking_e_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/task_specific_props/metal_industry/smelting/smelting_oven_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/task_specific_props/metal_industry/smelting/smelting_oven_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/task_specific_props/metal_industry/smelting/smelting_oven_c_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/task_specific_props/metal_industry/smelting/smelting_oven_d_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/task_specific_props/metal_industry/smelting/smelting_oven_e_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/task_specific_props/religious/altar_sedlec/altar_monastery_main.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/task_specific_props/stone_industry/stonecutting/stone_chiseling.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/arrows/master_arrows_bundle.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/arrows/master_bolts_bundle.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/axes/master_axe.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/firearms/master_hand_cannon.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/firearms/master_hook_gun.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/firearms/props/master_powder_flask.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/hunting_swords/master_hunting_sword.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/long_weapons/master_polearm.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/maces/master_mace.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/quiver/master_quiver_bow.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/quiver/master_quiver_crossbow.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/sabres/master_sabre.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/shields/master_shield.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/shields/master_shield_cuman.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/shields/master_shield_heater.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/shields/master_shield_hungarian.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/shields/master_shield_italian.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/shields/master_shield_kite.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/shields/master_shield_pavise.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/shields/master_shield_targe.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/swords_long/master_sword_long.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/swords_long/master_sword_long_broken.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/swords_long/master_sword_long_broken_short.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/swords_short/master_sword_short.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/swords_short/master_sword_short_broken.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/swords_short/master_sword_short_broken_10_10.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/swords_short/master_sword_short_broken_10_5.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/swords_short/master_sword_short_broken_5_5.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/weapons/swords_short/master_sword_short_serrated.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/apolena/apolena_00_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/apolena/apolena_01_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/apolena/apolena_02_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/apolena/apolena_03_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/apolena/apolena_04_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/apolena/apolena_05_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/apolena/apolena_06_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/apolena/apolena_07_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/bukovina/bukovina_rock01_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/bukovina/bukovina_rock02_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/bukovina/bukovina_rock03_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/bukovina/bukovina_rock04_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/bukovina/bukovina_rock05_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/bukovina/bukovina_rock06_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/bukovina/bukovina_rock07_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/bukovina/bukovinabanditcamp_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/bukovina/small_rock_a.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/bukovina/small_rock_b.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/bukovina/small_rock_c.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/kopanina/kopanina_rocks_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/krcak/whitebox_krcak_rocks.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/podseminsko/campground_cave_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/podseminsko/fireworkshop_cave_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_north_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_north_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_north_c_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_north_d_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_wb_a.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_wb_b.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_wb_c.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_wb_d.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_wb_e.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_wb_f.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_wb_g.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_wb_h.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_wb_i.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_wb_j.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_wb_k.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_wb_l.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vezicko/vezak_rocks_wb_m.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/vidlak/huntsman_house_rock_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/zdar/bandit_camp_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/rocks/unique/zelejov/whitebox_zelejov_rocks.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/stones/sandstone_a_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/stones/sandstone_b_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/stones/sandstone_c_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/stones/sandstone_d_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/stones/sandstone_e_wb.cgf": [
+    "Unusable"
+  ],
+  "objects/natural/streams/waterfalls/unique/whitebox_tachov_waterfall.cgf": [
+    "Unusable"
+  ],
+  "objects/quest_items/bohounovice_stash/bohounovice_stash_a.cgf": [
+    "Unusable"
+  ],
+  "objects/quest_items/bohounovice_stash/bohounovice_stash_b.cgf": [
+    "Unusable"
   ]
 }

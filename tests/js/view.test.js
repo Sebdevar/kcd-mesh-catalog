@@ -14,6 +14,19 @@ test("other materials: full paths in the material's folder, the mesh's own varia
   ]);
 });
 
+test("other materials: one from another folder keeps its own path", () => {
+  const mesh = {
+    path: "objects/a/cloth.cgf",
+    material: "objects/a/cloth",
+    materials: ["cloth_yellow", "curtain"],
+    materialFolders: { curtain: "objects/b" },
+  };
+  assert.deepEqual(materialChoices(mesh), [
+    { name: "cloth_yellow", path: "objects/a/cloth_yellow", own: true },
+    { name: "curtain", path: "objects/b/curtain", own: false, elsewhere: true },
+  ]);
+});
+
 test("other materials: none listed", () => {
   assert.deepEqual(materialChoices({ path: "objects/a/barrel.cgf" }), []);
   assert.deepEqual(materialChoices({ path: "objects/a/barrel.cgf", material: "objects/a/barrel", materials: [] }), []);
