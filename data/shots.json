@@ -631,6 +631,15 @@
     ],
     "v": 1797043709
   },
+  "objects/manmade/common_fixtures/stairs/doorstep_stone_a.cgf": {
+    "photos": [
+      "img/manmade__common_fixtures__stairs__doorstep_stone_a.jpg",
+      "img/manmade__common_fixtures__stairs__doorstep_stone_a__2.jpg",
+      "img/manmade__common_fixtures__stairs__doorstep_stone_a__3.jpg",
+      "img/manmade__common_fixtures__stairs__doorstep_stone_a__4.jpg"
+    ],
+    "v": 1797529822
+  },
   "objects/manmade/common_furniture/beds/bed_warmer_fancy.cgf": {
     "photos": [
       "img/manmade__common_furniture__beds__bed_warmer_fancy.jpg",
