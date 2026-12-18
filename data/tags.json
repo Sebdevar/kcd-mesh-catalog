@@ -271,6 +271,27 @@
   "objects/manmade/common_fixtures/stairs/doorstep_stone_a.cgf": [
     "Commonly Used"
   ],
+  "objects/manmade/common_fixtures/stairs/stairs_125_narrow.cgf": [
+    "Stairs"
+  ],
+  "objects/manmade/common_fixtures/stairs/stairs_170_wide.cgf": [
+    "Stairs"
+  ],
+  "objects/manmade/common_fixtures/stairs/stairs_220_wooden_handrail_a.cgf": [
+    "Stairs"
+  ],
+  "objects/manmade/common_fixtures/stairs/stairs_350_wide_wooden.cgf": [
+    "Stairs"
+  ],
+  "objects/manmade/common_fixtures/stairs/stairs_350_wide_wooden_railing.cgf": [
+    "Stairs"
+  ],
+  "objects/manmade/common_fixtures/stairs/stairs_350_wooden.cgf": [
+    "Stairs"
+  ],
+  "objects/manmade/common_fixtures/stairs/stairs_360_stone_a.cgf": [
+    "Stairs"
+  ],
   "objects/manmade/common_furniture/barrels/barrel_small_spigot.cgf": [
     "Unusable"
   ],
@@ -336,27 +357,27 @@
   ],
   "objects/manmade/common_furniture/chairs/high/chair_fancy.cgf": [
     "Chair",
-    "Interactabe Seating"
+    "Interactable Seating"
   ],
   "objects/manmade/common_furniture/chairs/high/chair_fancy_a.cgf": [
     "Chair",
-    "Interactabe Seating"
+    "Interactable Seating"
   ],
   "objects/manmade/common_furniture/chairs/high/chair_fancy_c_dots.cgf": [
     "Chair",
-    "Interactabe Seating"
+    "Interactable Seating"
   ],
   "objects/manmade/common_furniture/chairs/high/chair_fancy_d_scrolls.cgf": [
     "Chair",
-    "Interactabe Seating"
+    "Interactable Seating"
   ],
   "objects/manmade/common_furniture/chairs/high/sigismund_throne.cgf": [
     "Chair",
-    "Interactabe Seating"
+    "Interactable Seating"
   ],
   "objects/manmade/common_furniture/chairs/low/chair_trunk_c.cgf": [
     "Chair",
-    "Interactabe Seating"
+    "Interactable Seating"
   ],
   "objects/manmade/common_furniture/shelves/shelf_shabby_full_a.cgf": [
     "Unusable"
@@ -1102,6 +1123,9 @@
   ],
   "objects/manmade/structures/industrial/stables/stable_h.cgf": [
     "Unusable"
+  ],
+  "objects/manmade/structures/industrial/stables/stable_i.cgf": [
+    "Stable"
   ],
   "objects/manmade/structures/industrial/stables/unique/opatovice/stables_1_home_burned_wb.cgf": [
     "Unusable"
@@ -2084,6 +2108,12 @@
   ],
   "objects/manmade/structures/logistical/stairs/house_stairs_wb.cgf": [
     "Unusable"
+  ],
+  "objects/manmade/structures/logistical/stairs/stairs_sandstone_a_140.cgf": [
+    "Stairs"
+  ],
+  "objects/manmade/structures/logistical/stairs/stairs_sandstone_a_short.cgf": [
+    "Stairs"
   ],
   "objects/manmade/structures/municipal/pubs/unique/certovka/certovka_inn_occ.cgf": [
     "Unusable"
