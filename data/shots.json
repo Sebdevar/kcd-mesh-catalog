@@ -1366,6 +1366,15 @@
     ],
     "v": 1796678372
   },
+  "objects/manmade/structures/municipal/law_and_order/pillory_a_burned.cgf": {
+    "photos": [
+      "img/manmade__structures__municipal__law_and_order__pillory_a_burned.jpg",
+      "img/manmade__structures__municipal__law_and_order__pillory_a_burned__2.jpg",
+      "img/manmade__structures__municipal__law_and_order__pillory_a_burned__3.jpg",
+      "img/manmade__structures__municipal__law_and_order__pillory_a_burned__4.jpg"
+    ],
+    "v": 1797601630
+  },
   "objects/manmade/structures/municipal/trading/shop_big_a.cgf": {
     "photos": [
       "img/manmade__structures__municipal__trading__shop_big_a.jpg",
