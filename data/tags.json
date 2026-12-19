@@ -2115,6 +2115,9 @@
   "objects/manmade/structures/logistical/stairs/stairs_sandstone_a_short.cgf": [
     "Stairs"
   ],
+  "objects/manmade/structures/municipal/law_and_order/pillory_a_burned.cgf": [
+    "Burnt"
+  ],
   "objects/manmade/structures/municipal/pubs/unique/certovka/certovka_inn_occ.cgf": [
     "Unusable"
   ],
