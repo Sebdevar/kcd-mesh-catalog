@@ -1869,6 +1869,13 @@
     ],
     "v": 1797822240
   },
+  "objects/manmade/task_specific_props/construction/construction_planks_rotten_b.cgf#construction_beam_rotten_moss": {
+    "photos": [
+      "img/manmade__task_specific_props__construction__construction_planks_rotten_b@construction_beam_rotten_moss.jpg",
+      "img/manmade__task_specific_props__construction__construction_planks_rotten_b@construction_beam_rotten_moss__2.jpg"
+    ],
+    "v": 1797822309
+  },
   "objects/manmade/task_specific_props/construction/construction_planks_rotten_c.cgf": {
     "photos": [
       "img/manmade__task_specific_props__construction__construction_planks_rotten_c.jpg",
