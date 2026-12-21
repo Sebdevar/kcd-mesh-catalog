@@ -1780,6 +1780,13 @@
     ],
     "v": 1797820214
   },
+  "objects/manmade/task_specific_props/construction/construction_beam_b.cgf#construction_beam_moss": {
+    "photos": [
+      "img/manmade__task_specific_props__construction__construction_beam_b@construction_beam_moss.jpg",
+      "img/manmade__task_specific_props__construction__construction_beam_b@construction_beam_moss__2.jpg"
+    ],
+    "v": 1797820256
+  },
   "objects/natural/terrain_deco/terrain_brush_a.cgf": {
     "photos": [
       "img/natural__terrain_deco__terrain_brush_a.jpg",
