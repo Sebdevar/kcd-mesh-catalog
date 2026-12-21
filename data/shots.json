@@ -1801,6 +1801,13 @@
     ],
     "v": 1797820375
   },
+  "objects/manmade/task_specific_props/construction/construction_beam_rotten_a.cgf#construction_beam_rotten_moss": {
+    "photos": [
+      "img/manmade__task_specific_props__construction__construction_beam_rotten_a@construction_beam_rotten_moss.jpg",
+      "img/manmade__task_specific_props__construction__construction_beam_rotten_a@construction_beam_rotten_moss__2.jpg"
+    ],
+    "v": 1797820389
+  },
   "objects/manmade/task_specific_props/construction/construction_beam_rotten_a.cgf#construction_beam_rotten_troskovice": {
     "photos": [
       "img/manmade__task_specific_props__construction__construction_beam_rotten_a@construction_beam_rotten_troskovice.jpg",
