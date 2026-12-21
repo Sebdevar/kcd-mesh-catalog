@@ -1470,6 +1470,15 @@
     ],
     "v": 1797818357
   },
+  "objects/manmade/structures/logistical/stairs/stairs_sandstone_a_short.cgf": {
+    "photos": [
+      "img/manmade__structures__logistical__stairs__stairs_sandstone_a_short.jpg",
+      "img/manmade__structures__logistical__stairs__stairs_sandstone_a_short__2.jpg",
+      "img/manmade__structures__logistical__stairs__stairs_sandstone_a_short__3.jpg",
+      "img/manmade__structures__logistical__stairs__stairs_sandstone_a_short__4.jpg"
+    ],
+    "v": 1797818738
+  },
   "objects/manmade/structures/municipal/law_and_order/pillory_a_burned.cgf": {
     "photos": [
       "img/manmade__structures__municipal__law_and_order__pillory_a_burned.jpg",
