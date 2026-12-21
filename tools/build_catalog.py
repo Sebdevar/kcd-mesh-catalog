@@ -261,6 +261,10 @@ CONFIRMED_ELSEWHERE = {
     "objects/manmade/common_fixtures/stairs/stairs_plank_rough_single_b.cgf": (
         "objects/manmade/task_specific_props/construction/plank_rough_darker",
     ),
+    # Same folder, but gate_d_trosky has six extra slots at the end (it was made for the gatehouse gate_d.cgf).
+    "objects/manmade/structures/defensive/gatehouses/unique/trosky/gate_d_no_stairs.cgf": (
+        "objects/manmade/structures/defensive/gatehouses/unique/trosky/gate_d_trosky",
+    ),
 }
 
 
