@@ -1731,6 +1731,13 @@
     ],
     "v": 1796679717
   },
+  "objects/manmade/task_specific_props/combat/tarases/taras_a_construction.cgf": {
+    "photos": [
+      "img/manmade__task_specific_props__combat__tarases__taras_a_construction.jpg",
+      "img/manmade__task_specific_props__combat__tarases__taras_a_construction__2.jpg"
+    ],
+    "v": 1797819311
+  },
   "objects/natural/terrain_deco/terrain_brush_a.cgf": {
     "photos": [
       "img/natural__terrain_deco__terrain_brush_a.jpg",
