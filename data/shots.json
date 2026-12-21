@@ -1869,6 +1869,13 @@
     ],
     "v": 1797822036
   },
+  "objects/manmade/task_specific_props/construction/construction_planks_rotten_c.cgf#construction_beam_rotten": {
+    "photos": [
+      "img/manmade__task_specific_props__construction__construction_planks_rotten_c@construction_beam_rotten.jpg",
+      "img/manmade__task_specific_props__construction__construction_planks_rotten_c@construction_beam_rotten__2.jpg"
+    ],
+    "v": 1797822103
+  },
   "objects/natural/terrain_deco/terrain_brush_a.cgf": {
     "photos": [
       "img/natural__terrain_deco__terrain_brush_a.jpg",
