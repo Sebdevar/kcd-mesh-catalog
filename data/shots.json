@@ -1780,6 +1780,13 @@
     ],
     "v": 1797820214
   },
+  "objects/manmade/task_specific_props/construction/construction_beam_b.cgf#construction_beam_fresh": {
+    "photos": [
+      "img/manmade__task_specific_props__construction__construction_beam_b@construction_beam_fresh.jpg",
+      "img/manmade__task_specific_props__construction__construction_beam_b@construction_beam_fresh__2.jpg"
+    ],
+    "v": 1797820234
+  },
   "objects/manmade/task_specific_props/construction/construction_beam_b.cgf#construction_beam_moss": {
     "photos": [
       "img/manmade__task_specific_props__construction__construction_beam_b@construction_beam_moss.jpg",
