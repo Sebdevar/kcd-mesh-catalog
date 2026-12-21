@@ -1778,7 +1778,7 @@
       "img/manmade__task_specific_props__construction__construction_beam_b.jpg",
       "img/manmade__task_specific_props__construction__construction_beam_b__2.jpg"
     ],
-    "v": 1797820214
+    "v": 1797820301
   },
   "objects/manmade/task_specific_props/construction/construction_beam_b.cgf#construction_beam_fresh": {
     "photos": [
@@ -1814,13 +1814,6 @@
       "img/manmade__task_specific_props__construction__construction_beam_rotten_a@construction_beam_rotten_troskovice__2.jpg"
     ],
     "v": 1797820404
-  },
-  "objects/manmade/task_specific_props/construction/construction_beams_ground_a.cgf": {
-    "photos": [
-      "img/manmade__task_specific_props__construction__construction_beams_ground_a.jpg",
-      "img/manmade__task_specific_props__construction__construction_beams_ground_a__2.jpg"
-    ],
-    "v": 1797820301
   },
   "objects/natural/terrain_deco/terrain_brush_a.cgf": {
     "photos": [
