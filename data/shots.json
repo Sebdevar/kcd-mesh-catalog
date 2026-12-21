@@ -1282,6 +1282,13 @@
     ],
     "v": 1797818054
   },
+  "objects/manmade/structures/defensive/gatehouses/unique/trosky/gate_d_no_stairs.cgf#gate_d_trosky": {
+    "photos": [
+      "img/manmade__structures__defensive__gatehouses__unique__trosky__gate_d_no_stairs@gate_d_trosky.jpg",
+      "img/manmade__structures__defensive__gatehouses__unique__trosky__gate_d_no_stairs@gate_d_trosky__2.jpg"
+    ],
+    "v": 1797818814
+  },
   "objects/manmade/structures/industrial/mines/horse_whim_a.cgf": {
     "photos": [
       "img/manmade__structures__industrial__mines__horse_whim_a.jpg",
