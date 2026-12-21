@@ -27,8 +27,9 @@ Paths may be typed without `objects/`, `.mtl` or `.cgf`, and with backslashes. I
 
 1. `find <mesh path>`. If it prints ALREADY SEARCHED, start from that verdict and do not repeat the work.
 2. The ranking only counts matching slot names and diffuse textures. For each candidate, check what it puts on **every visible slot** (slots with triangles, not proxy or LOD): a Nodraw slot or a missing slot hides that part of the mesh.
-3. **Variants must look different.** A candidate with the same base textures and near equal tints is not worth offering; say so in one line instead. (The user turned down `stairs_wooden` on stairs_170_wide for this.)
-4. Blend layers: a slot's `Custom` map is blended in by vertex alpha. `vcol.py` gives the average per slot: alpha 255 shows the blend layer at full strength, low alpha shows the base texture. A mesh without painted vertex colours (like `objects/special/2dplane.cgf`) shows the blend layer fully.
+3. **Detail UV flag.** Drop any candidate that `find` marks `UV!`: the mesh's slot reads its detail map from the first UV set (`USE_FIRST_UV_DETMAP`) and the candidate's does not. Game meshes carry one UV set, so the slot renders white or smeared. Same textures do not save it (`handrail_wooden_stairs` on stairs_platform_a, rejected 2026-12-21). `material` lists each slot's flags.
+4. **Variants must look different.** A candidate with the same base textures and near equal tints is not worth offering; say so in one line instead. (The user turned down `stairs_wooden` on stairs_170_wide for this.)
+5. Blend layers: a slot's `Custom` map is blended in by vertex alpha. `vcol.py` gives the average per slot: alpha 255 shows the blend layer at full strength, low alpha shows the base texture. A mesh without painted vertex colours (like `objects/special/2dplane.cgf`) shows the blend layer fully.
 
 ## Answering
 

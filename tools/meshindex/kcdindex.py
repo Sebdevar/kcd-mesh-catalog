@@ -70,6 +70,11 @@ def used_slots(b):
     return used
 
 
+def flags_of(s):
+    """Shader feature flags (StringGenMask), e.g. ['DETAIL_ATLAS', 'USE_FIRST_UV_DETMAP']."""
+    return sorted(f for f in (s.get("StringGenMask") or "").upper().split("%") if f)
+
+
 def slots_of(b):
     root = ET.fromstring(b)
     subs = root.find("SubMaterials")
@@ -77,7 +82,7 @@ def slots_of(b):
     for s in (subs.findall("Material") if subs is not None else [root]):
         tex = {t.get("Map"): (t.get("File") or "").lower() for t in s.iter("Texture")}
         out.append({"name": (s.get("Name") or "").lower(), "shader": s.get("Shader"), "diffuse": tex.get("Diffuse"),
-                    "tint": s.get("Diffuse"), "tex": tex, "hash": hashlib.md5(ET.tostring(s)).hexdigest()[:8]})
+                    "tint": s.get("Diffuse"), "tex": tex, "flags": flags_of(s), "hash": hashlib.md5(ET.tostring(s)).hexdigest()[:8]})
     return out
 
 
@@ -156,9 +161,10 @@ def find(path):
     own = mats[mat]
     print("material", mat, f"({len(own)} slots)")
     for i, s in enumerate(own):
-        print(f"  {i:2} {s['name']:28} tris {used.get(i, 0):6} {s['diffuse']} {s['tint']}")
+        print(f"  {i:2} {s['name']:28} tris {used.get(i, 0):6} {s['diffuse']} {s['tint']}"
+              + (" " + FIRST_UV if FIRST_UV in s.get("flags", []) else ""))
     print("meshes sharing it:", meshes_using(c, mat))
-    seen = [i for i in used if i < len(own) and not re.search("proxy|lod", own[i]["name"])]
+    seen = [i for i in used if used[i] and i < len(own) and not re.search("proxy|lod", own[i]["name"])]
     rows = []
     for p, s in mats.items():
         if p == mat:
@@ -167,11 +173,29 @@ def find(path):
         tex = sum(i < len(s) and bool(s[i]["diffuse"]) and s[i]["diffuse"] == own[i]["diffuse"] for i in seen)
         near = p.rpartition("/")[0] == mat.rpartition("/")[0]
         if names or tex or near:
-            rows.append((names, tex, near, p, [x["name"] for x in s]))
+            rows.append((names, tex, near, p, [x["name"] for x in s], uv_breaks(own, s, seen)))
     rows.sort(key=lambda r: (-(r[0] + r[1]), not r[2], r[3]))
     print(f"visible slots {len(seen)}; candidates: name matches, diffuse matches, same folder")
+    print(f"  UV! [slots] = the mesh's slot uses {FIRST_UV} and the candidate's does not: it renders"
+          " white or smeared there (one UV set), so the candidate fails")
     for r in rows[:25]:
-        print(" ", *r[:4], r[4][:14])
+        print(" ", *r[:4], r[4][:14], f"UV! {r[5]}" if r[5] else "")
+
+
+FIRST_UV = "USE_FIRST_UV_DETMAP"
+
+
+def uv_breaks(own, cand, seen):
+    """Visible slots where the mesh's material reads its detail map from the first UV set and the
+    candidate does not. KCD2 meshes carry one UV set, so such a slot renders wrong (the stairs_platform_a
+    planks went white with handrail_wooden_stairs, 2026-12-21)."""
+    out = []
+    for i in seen:
+        x = cand[i] if i < len(cand) else None
+        drawn = x and (x["shader"] or "").lower() != "nodraw"
+        if drawn and FIRST_UV in own[i].get("flags", []) and FIRST_UV not in x.get("flags", []):
+            out.append(i)
+    return out
 
 
 def parse_terms(words):
@@ -241,6 +265,8 @@ def material(path):
     print("material", path, f"({len(slots)} slots)")
     for i, s in enumerate(slots):
         print(f"  {i:2} {s['name']:28} {s['shader'] or '':14} tint {s['tint']}")
+        if s.get("flags"):
+            print(f"       flags     {' '.join(s['flags'])}")
         for k, v in s["tex"].items():
             print(f"       {k:9} {v}")
     users = meshes_using(c, path)
@@ -260,7 +286,7 @@ def diff(a, b):
             print(i, x["name"], "identical")
         else:
             for s in (x, y):
-                print(i, s and (s["name"], s["shader"], s["tint"], s["tex"]))
+                print(i, s and (s["name"], s["shader"], s["tint"], s.get("flags"), s["tex"]))
 
 
 COMMANDS = {"build": build, "find": find, "search": search, "material": material, "diff": diff}

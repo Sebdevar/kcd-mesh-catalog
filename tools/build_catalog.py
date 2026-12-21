@@ -252,6 +252,15 @@ CONFIRMED_ELSEWHERE = {
     "objects/manmade/common_fixtures/stairs/stairs_350_wooden.cgf": (
         "objects/manmade/common_furniture/shelves/shelf_rustic_d",
     ),
+    "objects/manmade/common_fixtures/stairs/stairs_plank_rough_long_a.cgf": (
+        "objects/manmade/task_specific_props/construction/plank_rough_darker",
+    ),
+    "objects/manmade/common_fixtures/stairs/stairs_plank_rough_single_a.cgf": (
+        "objects/manmade/task_specific_props/construction/plank_rough_darker",
+    ),
+    "objects/manmade/common_fixtures/stairs/stairs_plank_rough_single_b.cgf": (
+        "objects/manmade/task_specific_props/construction/plank_rough_darker",
+    ),
 }
 
 
