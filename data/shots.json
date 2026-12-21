@@ -738,6 +738,14 @@
     ],
     "v": 1797815173
   },
+  "objects/manmade/common_fixtures/stairs/stairs_plank_rough_single_b.cgf": {
+    "photos": [
+      "img/manmade__common_fixtures__stairs__stairs_plank_rough_single_b.jpg",
+      "img/manmade__common_fixtures__stairs__stairs_plank_rough_single_b__2.jpg",
+      "img/manmade__common_fixtures__stairs__stairs_plank_rough_single_b__3.jpg"
+    ],
+    "v": 1797815199
+  },
   "objects/manmade/common_furniture/beds/bed_warmer_fancy.cgf": {
     "photos": [
       "img/manmade__common_furniture__beds__bed_warmer_fancy.jpg",
