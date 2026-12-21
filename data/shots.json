@@ -730,6 +730,13 @@
     ],
     "v": 1797815130
   },
+  "objects/manmade/common_fixtures/stairs/stairs_plank_rough_long_a.cgf#plank_rough_darker": {
+    "photos": [
+      "img/manmade__common_fixtures__stairs__stairs_plank_rough_long_a@plank_rough_darker.jpg",
+      "img/manmade__common_fixtures__stairs__stairs_plank_rough_long_a@plank_rough_darker__2.jpg"
+    ],
+    "v": 1797816307
+  },
   "objects/manmade/common_fixtures/stairs/stairs_plank_rough_single_a.cgf": {
     "photos": [
       "img/manmade__common_fixtures__stairs__stairs_plank_rough_single_a.jpg",
