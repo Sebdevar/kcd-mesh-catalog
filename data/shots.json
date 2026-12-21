@@ -1745,6 +1745,13 @@
     ],
     "v": 1797819372
   },
+  "objects/manmade/task_specific_props/construction/bench_shingles.cgf": {
+    "photos": [
+      "img/manmade__task_specific_props__construction__bench_shingles.jpg",
+      "img/manmade__task_specific_props__construction__bench_shingles__2.jpg"
+    ],
+    "v": 1797819434
+  },
   "objects/natural/terrain_deco/terrain_brush_a.cgf": {
     "photos": [
       "img/natural__terrain_deco__terrain_brush_a.jpg",
