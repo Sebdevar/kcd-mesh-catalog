@@ -1855,6 +1855,12 @@
     ],
     "v": 1797821867
   },
+  "objects/manmade/task_specific_props/construction/construction_planks_ground_a.cgf#plank-rustic-round-bark": {
+    "photos": [
+      "img/manmade__task_specific_props__construction__construction_planks_ground_a@plank-rustic-round-bark.jpg"
+    ],
+    "v": 1797821909
+  },
   "objects/natural/terrain_deco/terrain_brush_a.cgf": {
     "photos": [
       "img/natural__terrain_deco__terrain_brush_a.jpg",
