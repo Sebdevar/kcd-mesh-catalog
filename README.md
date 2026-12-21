@@ -71,6 +71,16 @@ The tools:
 - `tools/upload_guard.py`, `tools/rebuild_uploads.py`: run by the upload workflows (see Uploads).
 - `tools/tags.py`: the owner's tag edits (see Tags).
 - `tools/tags_guard.py`: run by the upload guard workflow on the nightly tags copy (see Tags).
+- `tools/meshindex/`: a local index of every mesh and material in the game archives, for finding materials and the other materials a mesh can take. Not used by the site.
+  ```
+  python tools/meshindex/kcdindex.py build                 # after a game update; about 25 s
+  python tools/meshindex/kcdindex.py search <word> [...]   # materials by name, slot or texture; -word excludes, slot:/tex:/path: narrow
+  python tools/meshindex/kcdindex.py material <mtl path>   # its slots, textures and the meshes that use it
+  python tools/meshindex/kcdindex.py find <mesh path>      # its slots, and materials ranked by how well they fit
+  python tools/meshindex/kcdindex.py diff <mtl> <mtl>      # two materials slot by slot
+  python tools/meshindex/vcol.py <mesh path>               # average vertex colour per slot (alpha drives a blend layer)
+  ```
+  The index itself (`index.db`, about 17 MB) can always be rebuilt, so it stays out of the repo, in `~/.kcd-mesh-index/` (or `KCD_INDEX_DB`). `searched.json` beside the script holds past search verdicts by mesh path; `find` prints them.
 
 ## Tests
 
