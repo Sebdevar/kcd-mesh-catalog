@@ -1829,6 +1829,13 @@
     ],
     "v": 1797821607
   },
+  "objects/manmade/task_specific_props/construction/construction_beam_rotten_b.cgf#construction_beam_rotten_troskovice": {
+    "photos": [
+      "img/manmade__task_specific_props__construction__construction_beam_rotten_b@construction_beam_rotten_troskovice.jpg",
+      "img/manmade__task_specific_props__construction__construction_beam_rotten_b@construction_beam_rotten_troskovice__2.jpg"
+    ],
+    "v": 1797821623
+  },
   "objects/manmade/task_specific_props/construction/construction_beams_ground_a.cgf": {
     "photos": [
       "img/manmade__task_specific_props__construction__construction_beams_ground_a.jpg",
