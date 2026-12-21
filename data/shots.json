@@ -1759,6 +1759,13 @@
     ],
     "v": 1797819637
   },
+  "objects/manmade/task_specific_props/construction/construction_beam_a.cgf#construction_beam_fresh": {
+    "photos": [
+      "img/manmade__task_specific_props__construction__construction_beam_a@construction_beam_fresh.jpg",
+      "img/manmade__task_specific_props__construction__construction_beam_a@construction_beam_fresh__2.jpg"
+    ],
+    "v": 1797819663
+  },
   "objects/natural/terrain_deco/terrain_brush_a.cgf": {
     "photos": [
       "img/natural__terrain_deco__terrain_brush_a.jpg",
