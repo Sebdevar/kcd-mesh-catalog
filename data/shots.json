@@ -1256,6 +1256,14 @@
     ],
     "v": 1797817243
   },
+  "objects/manmade/structures/defensive/castles/unique/trosky/panna_wooden_tower_stairs.cgf": {
+    "photos": [
+      "img/manmade__structures__defensive__castles__unique__trosky__panna_wooden_tower_stairs.jpg",
+      "img/manmade__structures__defensive__castles__unique__trosky__panna_wooden_tower_stairs__2.jpg",
+      "img/manmade__structures__defensive__castles__unique__trosky__panna_wooden_tower_stairs__3.jpg"
+    ],
+    "v": 1797817603
+  },
   "objects/manmade/structures/defensive/fortress/malesov/malesov_stairs.cgf": {
     "photos": [
       "img/manmade__structures__defensive__fortress__malesov__malesov_stairs.jpg",
