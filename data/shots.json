@@ -1843,6 +1843,12 @@
     ],
     "v": 1797821470
   },
+  "objects/manmade/task_specific_props/construction/construction_planks_ground_a.cgf": {
+    "photos": [
+      "img/manmade__task_specific_props__construction__construction_planks_ground_a.jpg"
+    ],
+    "v": 1797821835
+  },
   "objects/natural/terrain_deco/terrain_brush_a.cgf": {
     "photos": [
       "img/natural__terrain_deco__terrain_brush_a.jpg",
