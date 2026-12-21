@@ -292,6 +292,19 @@
   "objects/manmade/common_fixtures/stairs/stairs_360_stone_a.cgf": [
     "Stairs"
   ],
+  "objects/manmade/common_fixtures/stairs/stairs_plank_rough_long_a.cgf": [
+    "Stairs"
+  ],
+  "objects/manmade/common_fixtures/stairs/stairs_plank_rough_single_a.cgf": [
+    "Stairs"
+  ],
+  "objects/manmade/common_fixtures/stairs/stairs_plank_rough_single_b.cgf": [
+    "Stairs"
+  ],
+  "objects/manmade/common_fixtures/stairs/stairs_platform_a.cgf": [
+    "Floor",
+    "Stairs"
+  ],
   "objects/manmade/common_furniture/barrels/barrel_small_spigot.cgf": [
     "Unusable"
   ],
@@ -391,6 +404,9 @@
   "objects/manmade/structures/defensive/castles/unique/nebakov/wb_nebakov.cgf": [
     "Unusable"
   ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/court_trosky_stairs.cgf": [
+    "Prefab Piece"
+  ],
   "objects/manmade/structures/defensive/castles/unique/trosky/cv_court_2.cgf": [
     "Unusable"
   ],
@@ -416,6 +432,9 @@
     "Unusable"
   ],
   "objects/manmade/structures/defensive/castles/unique/trosky/cv_stables_ironworks2.cgf": [
+    "Unusable"
+  ],
+  "objects/manmade/structures/defensive/castles/unique/trosky/panna_stairs_occ.cgf": [
     "Unusable"
   ],
   "objects/manmade/structures/defensive/castles/unique/trosky/panna_tower_wb.cgf": [
@@ -2213,6 +2232,41 @@
   ],
   "objects/manmade/task_specific_props/alchemy/alchemy_pot/alchemy_pot_surface_2.cgf": [
     "Water"
+  ],
+  "objects/manmade/task_specific_props/combat/tarases/taras_a_construction.cgf": [
+    "Construction Site"
+  ],
+  "objects/manmade/task_specific_props/construction/bench_shingles.cgf": [
+    "Construction Site"
+  ],
+  "objects/manmade/task_specific_props/construction/construction_beam_a.cgf": [
+    "Beam",
+    "Construction Site"
+  ],
+  "objects/manmade/task_specific_props/construction/construction_beam_b.cgf": [
+    "Beam",
+    "Construction Site"
+  ],
+  "objects/manmade/task_specific_props/construction/construction_beam_rotten_a.cgf": [
+    "Log"
+  ],
+  "objects/manmade/task_specific_props/construction/construction_beam_rotten_b.cgf": [
+    "Log"
+  ],
+  "objects/manmade/task_specific_props/construction/construction_beams_ground_a.cgf": [
+    "Construction Site"
+  ],
+  "objects/manmade/task_specific_props/construction/construction_planks_ground_a.cgf": [
+    "Construction Site"
+  ],
+  "objects/manmade/task_specific_props/construction/construction_planks_rotten_a.cgf": [
+    "Construction Site"
+  ],
+  "objects/manmade/task_specific_props/construction/construction_planks_rotten_b.cgf": [
+    "Construction Site"
+  ],
+  "objects/manmade/task_specific_props/construction/construction_planks_rotten_c.cgf": [
+    "Construction Site"
   ],
   "objects/manmade/task_specific_props/entertainment/art/carved_figure.cgf": [
     "Unusable"
