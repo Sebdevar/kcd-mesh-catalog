@@ -1256,6 +1256,15 @@
     ],
     "v": 1797817243
   },
+  "objects/manmade/structures/defensive/fortress/malesov/malesov_stairs.cgf": {
+    "photos": [
+      "img/manmade__structures__defensive__fortress__malesov__malesov_stairs.jpg",
+      "img/manmade__structures__defensive__fortress__malesov__malesov_stairs__2.jpg",
+      "img/manmade__structures__defensive__fortress__malesov__malesov_stairs__3.jpg",
+      "img/manmade__structures__defensive__fortress__malesov__malesov_stairs__4.jpg"
+    ],
+    "v": 1797817415
+  },
   "objects/manmade/structures/industrial/mines/horse_whim_a.cgf": {
     "photos": [
       "img/manmade__structures__industrial__mines__horse_whim_a.jpg",
