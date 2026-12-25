@@ -1,7 +1,7 @@
 import unittest
 
-from catalogue_files import image_name
-from check_data import problems, tag_problems
+from catalogue_files import generated_name, image_name
+from check_data import generated_problems, problems, tag_problems
 
 MESH = "objects/manmade/barrels/barrel_a.cgf"
 P1 = image_name(MESH, 1)
@@ -49,6 +49,21 @@ class ProblemsTest(unittest.TestCase):
 
     def test_old_fields_are_rejected(self):
         self.assertEqual(problems({MESH}, {MESH: {"img": P1, "photos": [P1]}}, {P1}), [f"{MESH}: uses the old img/back fields"])
+
+
+class GeneratedProblemsTest(unittest.TestCase):
+    PICTURE = "generated/manmade__barrels__barrel_a.webp"
+
+    def test_listed_and_present(self):
+        self.assertEqual(generated_name(MESH), self.PICTURE)
+        self.assertEqual(generated_problems({MESH}, {MESH}, {self.PICTURE}), [])
+
+    def test_each_kind_of_problem(self):
+        self.assertEqual(generated_problems({MESH}, {MESH, "objects/gone.cgf"}, {"generated/gone.webp", "generated/stray.webp"}), [
+            "objects/gone.cgf: has a generated picture but is not in data/meshes.json",
+            f"{self.PICTURE}: is missing",
+            "generated/stray.webp: not in data/generated.json",
+        ])
 
 
 class VariantProblemsTest(unittest.TestCase):

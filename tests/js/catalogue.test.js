@@ -101,8 +101,8 @@ test("a mesh's photos with another material, under mesh#material", () => {
   const shots = { ...SHOTS, "objects/b/bucket_a.cgf#bucket_dark": { photos: ["img/b__bucket_a@bucket_dark.jpg"], v: 7 } };
   const withLooks = new Catalogue(MESHES, shots);
   const bucket = withLooks.meshes.find((m) => m.path === "objects/b/bucket_a.cgf");
-  assert.deepEqual(withLooks.materialPhotosOf(bucket, "bucket_dark"), { photos: ["img/b__bucket_a@bucket_dark.jpg"], version: 7, entry: true });
-  assert.deepEqual(withLooks.materialPhotosOf(bucket, "bucket_red"), { photos: [], version: undefined, entry: false });
+  assert.deepEqual(withLooks.picturesOf(bucket, "bucket_dark"), { photos: ["img/b__bucket_a@bucket_dark.jpg"], version: 7, entry: true, generated: false });
+  assert.deepEqual(withLooks.picturesOf(bucket, "bucket_red"), { photos: [], version: undefined, entry: false, generated: false });
   assert.equal(withLooks.meshes.length, 3, "a material's entry is not a mesh of its own");
 });
 
@@ -118,4 +118,25 @@ test("a mesh with other materials is tagged Variants, after its own tags, whatev
   assert.deepEqual(withVariants.tagsOf(smithery), ["Forge", "Roof", "Variants"]);
   assert.equal(withVariants.tagCounts().Variants, 1);
   assert.deepEqual(paths(withVariants.search({ query: "", group: ALL_GROUPS, photographedOnly: false, tags: ["variants"] })), ["objects/a/smithery.cgf"]);
+});
+
+test("a generated picture shows until the look has an entry in shots.json, and is not a photo", () => {
+  const path = "objects/b/bucket_a.cgf";
+  const generated = { v: 5, looks: { [path]: ["", "bucket_dark"] } };
+  const bucket = MESHES[0];
+  const own = { photos: ["generated/b__bucket_a.webp"], version: 5, entry: false, generated: true };
+
+  const without = new Catalogue(MESHES, {}, generated);
+  assert.deepEqual(without.picturesOf(bucket), own);
+  assert.deepEqual(without.picturesOf(bucket, "bucket_dark").photos, ["generated/b__bucket_a@bucket_dark.webp"]);
+  assert.deepEqual(without.picturesOf(bucket, "bucket_red").photos, []);
+  assert.equal(without.isPhotographed(bucket), false);
+  assert.deepEqual(without.picturesOf(MESHES[1]).photos, []);
+
+  const photographed = new Catalogue(MESHES, { [path]: { photos: ["img/b__bucket_a.jpg"], v: 9 } }, generated);
+  assert.deepEqual(photographed.picturesOf(bucket), { photos: ["img/b__bucket_a.jpg"], version: 9, entry: true, generated: false });
+  assert.equal(photographed.picturesOf(bucket, "bucket_dark").generated, true, "the other look keeps its own generated picture");
+
+  const blocked = new Catalogue(MESHES, { [path]: { photos: [], blocked: true } }, generated);
+  assert.deepEqual(blocked.picturesOf(bucket).photos, []);
 });
