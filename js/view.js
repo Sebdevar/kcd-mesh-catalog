@@ -7,8 +7,8 @@ import { byCountThenName, countOf, includesTag } from "./tags.js";
 // `version` changes whenever a photo is replaced, so the browser does not show a cached copy
 const photoSrc = (file, version) => (version ? `${file}?v=${version}` : file);
 
-function photo(file, version, alt) {
-  const img = element("img");
+function photo(file, version, alt, generated = false) {
+  const img = element("img", generated ? "generated" : "");
   img.src = photoSrc(file, version);
   img.alt = alt;
   img.loading = "lazy";
@@ -64,10 +64,10 @@ function renderMaterials(mesh, photosOfMaterial, onShow, closed) {
   list.append(...choices.map((choice) => {
     const item = element("li");
     item.dataset.material = choice.name;
-    const { photos, version, entry } = photosOfMaterial(choice.name);
+    const { photos, version, entry, generated } = photosOfMaterial(choice.name);
     if (photos.length) {
       const show = button("", () => onShow(choice), { className: "material-thumb", label: `Show the ${choice.name} look` });
-      show.append(photo(photos[0], version, ""));
+      show.append(photo(photos[0], version, "", generated));
       item.append(show);
     }
     const text = element("div", "material-text");
@@ -95,6 +95,7 @@ function showCurrentMaterial(name) {
 }
 
 const NO_PHOTO_TEXT = "not photographed yet";
+export const GENERATED_TEXT = "Generated picture, not a photo. It may look slightly different in-game.";
 const CARD_TAGS = 3;
 
 /** The tags a card shows, and the "+N" label for the rest ("" when none are left out). */
@@ -187,15 +188,16 @@ export function renderCards(cards, replace) {
   else byId("grid").append(...cards);
 }
 
-/** A clickable card with the mesh's first photo, name and tags; `onOpen(mesh)` runs on click. */
-export function meshCard(mesh, photos, version, onOpen, tags = []) {
+/** A clickable card with the mesh's first picture (from Catalogue.picturesOf), name and tags; `onOpen(mesh)` runs on click. */
+export function meshCard(mesh, { photos, version, generated }, onOpen, tags = []) {
   const card = button("", () => onOpen(mesh), { className: "card" });
   card.dataset.path = mesh.path;
   // a button may only hold inline elements, so the card is built from spans (laid out by the stylesheet)
   const thumb = element("span", "thumb");
-  if (photos.length) thumb.append(photo(photos[0], version, mesh.name));
+  if (photos.length) thumb.append(photo(photos[0], version, mesh.name, generated));
   else thumb.append(element("span", "no-photo", NO_PHOTO_TEXT));
   if (photos.length > 1) thumb.append(element("span", "photo-count", `${photos.length} photos`));
+  if (generated) thumb.append(Object.assign(element("span", "generated-label", "Generated"), { title: GENERATED_TEXT }));
   const caption = element("span", "caption");
   caption.append(element("span", "name", mesh.name), element("span", "folder", mesh.folder));
   if (tags.length) {
@@ -215,18 +217,20 @@ export function focusCard(path) {
 }
 
 /**
- * Shows `photos` in the dialog's photo area, the first one large; with several, small buttons and the arrow keys
+ * Shows the photos of a look (from Catalogue.picturesOf) in the dialog's photo area, the first one large, with a
+ * disclaimer under a generated picture; with several, small buttons and the arrow keys
  * switch between them. `label` names what is shown in the alt texts, and `banner`, if given, goes above the photo.
  */
-function showPhotos(dialog, photos, version, label, banner) {
+function showPhotos(dialog, { photos, version, generated }, label, banner) {
   const box = byId("detailPhotos");
   const total = photos.length;
   box.replaceChildren(...(banner ? [banner] : []));
   dialog.onkeydown = null;
   if (!total) return box.append(element("span", "no-photo", NO_PHOTO_TEXT));
-  const large = photo(photos[0], version, total > 1 ? `${label}, photo 1 of ${total}` : label);
+  const large = photo(photos[0], version, total > 1 ? `${label}, photo 1 of ${total}` : label, generated);
   large.loading = "eager";
   box.append(large);
+  if (generated) box.append(element("p", "generated-note", GENERATED_TEXT));
   if (total < 2) return;
   let current = 0;
   const buttons = photos.map((file, index) => {
@@ -257,24 +261,23 @@ function showPhotos(dialog, photos, version, label, banner) {
 }
 
 /**
- * Opens the detail dialog on the mesh's photos. `tagEditor` (from tag-editor.js) goes under the group line.
- * `photosOfMaterial(name)` gives {photos, version} for one of the mesh's other materials, whose look can be shown instead.
+ * Opens the detail dialog on `ownLook`, the mesh's own (from Catalogue.picturesOf). `tagEditor` (from tag-editor.js) goes under the group line.
+ * `photosOfMaterial(name)` gives the same for one of the mesh's other materials, whose look can be shown instead.
  */
-export function showDetail(mesh, shot, photos, tagEditor, photosOfMaterial = () => ({ photos: [] })) {
+export function showDetail(mesh, shot, ownLook, tagEditor, photosOfMaterial = () => ({ photos: [] })) {
   const dialog = byId("detail");
   const showDefault = () => {
-    showPhotos(dialog, photos, shot?.v, mesh.name);
+    showPhotos(dialog, ownLook, mesh.name);
     showCurrentMaterial(null);
   };
   const showMaterial = ({ name }) => {
-    const look = photosOfMaterial(name);
     const banner = element("div", "look-banner");
     const back = button("Back to the default look", () => {
       showDefault();
       byId("detailMaterials").querySelector(`li[data-material="${CSS.escape(name)}"] .material-thumb`)?.focus();
     });
     banner.append(element("span", "", `With the ${name} material`), back);
-    showPhotos(dialog, look.photos, look.version, `${mesh.name} with the ${name} material`, banner);
+    showPhotos(dialog, photosOfMaterial(name), `${mesh.name} with the ${name} material`, banner);
     showCurrentMaterial(name);
     byId("detailPhotos").scrollIntoView({ block: "nearest" });
   };

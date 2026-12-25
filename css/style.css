@@ -3,6 +3,7 @@
   --panel: #201b15;
   --well: #0f0d0a;          /* behind photos and the path */
   --line: #3a3127;
+  --generated: #cdd1d5;     /* the background of the generated pictures */
   --text: #ece1c8;
   --dim: #a39477;
   --faint: #5a4e3e;
@@ -55,7 +56,7 @@ h1 { font: 600 30px/1.1 var(--serif); margin: 0; color: var(--gold); letter-spac
 }
 .card {
   background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
-  text-align: left; padding: 0; color: inherit;
+  display: flex; flex-direction: column; align-items: stretch; text-align: left; padding: 0; color: inherit;
   transition: border-color 0.15s, transform 0.15s;
 }
 .card:hover { border-color: var(--gold-dim); transform: translateY(-2px); }
@@ -65,6 +66,13 @@ h1 { font: 600 30px/1.1 var(--serif); margin: 0; color: var(--gold); letter-spac
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .photo-count {
   position: absolute; right: 6px; bottom: 6px; padding: 1px 7px; border-radius: 999px;
+  font-size: 11px; color: var(--text); background: rgb(15 13 10 / 0.8); border: 1px solid var(--line);
+}
+/* generated pictures are square on a light grey, so they are shown whole on that grey */
+.thumb img.generated, .material-thumb img.generated { object-fit: contain; background: var(--generated); }
+.thumb img.generated { position: absolute; inset: 0; } /* out of the grid, whose row would grow to the square picture */
+.generated-label {
+  position: absolute; left: 6px; bottom: 6px; padding: 1px 7px; border-radius: 999px;
   font-size: 11px; color: var(--text); background: rgb(15 13 10 / 0.8); border: 1px solid var(--line);
 }
 .no-photo { color: var(--faint); font: italic 13px var(--serif); }
@@ -90,6 +98,13 @@ dialog::backdrop { background: rgb(0 0 0 / 0.7); }
 .detail-photos { min-height: 160px; flex: 0 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 /* min-height keeps the photo usable in a very short window, where the dialog scrolls instead */
 .detail-photos > img { width: 100%; flex: 0 1 auto; min-height: 140px; object-fit: contain; display: block; }
+.detail-photos > img.generated { background: var(--generated); }
+/* room for the look banner, a fair-sized picture and the disclaimer, however long the material list is */
+.detail-photos:has(> .generated-note) { min-height: 380px; }
+.generated-note {
+  flex: none; align-self: stretch; margin: 0; padding: 7px 12px; text-align: center; font-size: 13px;
+  color: var(--text); background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
 .gallery-thumbs { flex: none; }
 .gallery-thumbs { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 8px; }
 .gallery-thumbs button { padding: 0; background: var(--well); border: 2px solid var(--line); border-radius: 6px; overflow: hidden; cursor: pointer; }

@@ -42,6 +42,11 @@ The data:
   { "objects/manmade/common_furniture/barrels/barrel_a.cgf": ["Barrel", "Prefab piece"] }
   ```
 - `img/`: the photos. Every photo is taken against the editor's green background; `tools/check_data.py` refuses one that is not (see below).
+- `data/generated.json` and `generated/`: pictures rendered from the game's files, from [huester-dev's fork](https://github.com/huester-dev/kcd-mesh-catalog), for the looks with no photos:
+  ```json
+  { "source": "https://...", "v": 1798243200, "looks": { "objects/manmade/common_furniture/barrels/barrel_a.cgf": ["", "barrel_dark"] } }
+  ```
+  `""` is the mesh's own look, the others are its other materials. The picture is named like photo 1, as `generated/<name>.webp`. The site labels it "Generated" and says it may look slightly different in-game. It does not count as a photo: the mesh is still listed as not photographed and still takes uploads. Any entry for the look in `data/shots.json` replaces it, disclaimer included.
 
 The tools:
 
@@ -58,7 +63,12 @@ The tools:
   python tools/add_shot.py <mesh path> <image file> --material <name>  # a photo of the mesh with one of its other materials (at most 2)
   ```
   `--material` works with `--first` and `--replace` too.
-- `tools/check_data.py`: checks that every photo in `data/shots.json` is for a known mesh, has the expected name and exists in `img/`, that `img/` holds no unused photos, and that every photo has a green background.
+- `tools/check_data.py`: checks that every photo in `data/shots.json` is for a known mesh, has the expected name and exists in `img/`, that `img/` holds no unused photos, that every photo has a green background, and that `generated/` matches `data/generated.json`.
+- `tools/import_generated.py`: brings in the generated pictures from a checkout of the fork's `gh-pages` branch, or deletes the ones photos have replaced (the site already ignores those):
+  ```
+  python tools/import_generated.py <folder>
+  python tools/import_generated.py --prune
+  ```
 - `tools/green.py`: the green background check. It samples the pixels 1 pixel in from each edge, 60 per side, and counts those that are green in hue, saturation and value (HSV): hue 0.25 to 0.45, saturation at least 0.35 (glare washes the green out), value at least 0.12. A photo passes when at least 80% of the samples are green.
 - `tools/remove_photos.py`: takes a mesh's photos down and blocks it:
   ```
@@ -179,7 +189,7 @@ the other props in `objects/characters/` are not in yet.
 
 Every push to `main` runs `.github/workflows/deploy.yml`, which publishes the site to GitHub Pages
 (Settings → Pages → Source: "GitHub Actions"). It copies only the site's files (`index.html`, `css/`,
-`js/`, `data/`, `img/`), then `tools/stamp_version.py` adds the commit id as a `?v=` key to the stylesheet,
+`js/`, `data/`, `img/`, `generated/`), then `tools/stamp_version.py` adds the commit id as a `?v=` key to the stylesheet,
 the script and every `import`. GitHub Pages lets browsers keep a file for 10 minutes; the new key makes
 returning visitors download the new files at once, and never mix old and new ones. The files in the
 repository carry no keys, so there is nothing to change by hand.

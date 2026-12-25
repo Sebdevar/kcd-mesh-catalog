@@ -2,8 +2,9 @@
 //   data/meshes.json: every mesh, from tools/build_catalog.py
 //   data/shots.json:  photos taken in the editor, keyed by mesh path, or "<mesh path>#<material>" for a mesh
 //                     with one of its other materials (see README.md)
+//   data/generated.json: the looks with a generated picture, shown only while shots.json has no entry for them
 
-import { variantKey } from "./naming.js";
+import { generatedName, variantKey } from "./naming.js";
 import { includesTag, VARIANTS_TAG } from "./tags.js";
 
 export const ALL_GROUPS = "All";
@@ -24,8 +25,9 @@ async function fetchJson(url) {
 }
 
 export class Catalogue {
-  constructor(meshes, shots) {
+  constructor(meshes, shots, generated = {}) {
     this.shots = shots;
+    this.generated = generated;
     this.tags = {};
     // meshes with other materials (data/meshes.json) carry the Variants tag, whatever the relay says
     this.variantPaths = new Set(meshes.filter((mesh) => mesh.materials?.length).map((mesh) => mesh.path));
@@ -35,8 +37,12 @@ export class Catalogue {
   }
 
   static async load() {
-    const [meshes, shots] = await Promise.all([fetchJson("data/meshes.json"), fetchJson("data/shots.json")]);
-    return new Catalogue(meshes, shots);
+    const [meshes, shots, generated] = await Promise.all([
+      fetchJson("data/meshes.json"),
+      fetchJson("data/shots.json"),
+      fetchJson("data/generated.json").catch(() => ({})), // the catalogue works without the generated pictures
+    ]);
+    return new Catalogue(meshes, shots, generated);
   }
 
   shotOf(mesh) {
@@ -48,10 +54,18 @@ export class Catalogue {
     return this.shotOf(mesh)?.photos ?? [];
   }
 
-  /** The photos of the mesh with one of its other materials, their version, and whether shots.json has an entry for it. */
-  materialPhotosOf(mesh, material) {
-    const shot = this.shots[variantKey(mesh.path, material)];
-    return { photos: shot?.photos ?? [], version: shot?.v, entry: Boolean(shot) };
+  /**
+   * What to show for the mesh's own look, or for one of its other materials: the pictures, their version, whether
+   * shots.json has an entry for the look, and whether the picture is `generated`. Any entry (photos, or blocked)
+   * replaces the generated picture.
+   */
+  picturesOf(mesh, material = "") {
+    const key = material ? variantKey(mesh.path, material) : mesh.path;
+    const shot = this.shots[key];
+    if (!shot && this.generated.looks?.[mesh.path]?.includes(material)) {
+      return { photos: [generatedName(key)], version: this.generated.v, entry: false, generated: true };
+    }
+    return { photos: shot?.photos ?? [], version: shot?.v, entry: Boolean(shot), generated: false };
   }
 
   isPhotographed(mesh) {
@@ -105,7 +119,7 @@ export class Catalogue {
     return counts;
   }
 
-  /** Meshes matching the filters: photographed first, then by path. Query words match the path or a tag name; every tag must be present.
+  /** Meshes matching the filters: photographed first (a generated picture does not count), then by path. Query words match the path or a tag name; every tag must be present.
    *  Meshes tagged Unusable only show when the Unusable tag is selected. */
   search({ query, group, photographedOnly, tags }) {
     const words = queryWords(query);

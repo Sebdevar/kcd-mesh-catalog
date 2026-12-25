@@ -1,12 +1,13 @@
-"""Check that data/shots.json, data/meshes.json and img/ agree, and that every photo has a green background.
+"""Check that data/shots.json, data/meshes.json and img/ agree, that every photo has a green background, and that
+data/generated.json and generated/ agree.
 Exits with an error listing any problems.
 
     python tools/check_data.py
 """
 import sys
 
-from catalogue_files import (IMAGES_FOLDER, MAX_VARIANT_PHOTOS, ROOT, SHOTS_FILE, TAGS_FILE, VARIANT_MARK, image_name,
-                             mesh_paths, protected_tag, read_json, tag_name_problem, variant_keys)
+from catalogue_files import (GENERATED_FILE, GENERATED_FOLDER, IMAGES_FOLDER, MAX_VARIANT_PHOTOS, ROOT, SHOTS_FILE, TAGS_FILE,
+                             VARIANT_MARK, generated_keys, generated_name, image_name, mesh_paths, protected_tag, read_json, tag_name_problem, variant_keys)
 from green import GREEN_THRESHOLD, image_green_score
 
 
@@ -42,6 +43,15 @@ def problems(known_keys, shots, image_files, green_scores=None):
             found.append(f"{image}: background is not green enough ({score:.2f}, needs {GREEN_THRESHOLD:.2f})")
     found += [f"{image}: not used by any shot" for image in sorted(image_files - used_images)]
     return found
+
+
+def generated_problems(known_keys, keys, files):
+    """Every generated picture is for a known mesh or variant, exists, and is listed. One whose mesh has photos by now is
+    fine: the site shows the photos, and an upload may not touch generated/ (tools/import_generated.py --prune deletes it)."""
+    found = [f"{key}: has a generated picture but is not in data/meshes.json" for key in sorted(keys - known_keys)]
+    names = {generated_name(key) for key in keys}
+    found += [f"{name}: is missing" for name in sorted(names - files)]
+    return found + [f"{name}: not in data/generated.json" for name in sorted(files - names)]
 
 
 def tag_problems(mesh_paths, tags):
@@ -80,12 +90,16 @@ def main():
     tags = read_json(TAGS_FILE, {})
     image_files = {f"{IMAGES_FOLDER.name}/{file.name}" for file in IMAGES_FOLDER.glob("*")}
     green_scores = {image: image_green_score(ROOT / image) for image in image_files if image.endswith(".jpg")}
-    found = problems(known_paths | variant_keys(), shots, image_files, green_scores) + tag_problems(known_paths, tags)
+    generated = generated_keys(read_json(GENERATED_FILE, {}))
+    generated_files = {f"{GENERATED_FOLDER.name}/{file.name}" for file in GENERATED_FOLDER.glob("*")}
+    known_keys = known_paths | variant_keys()
+    found = (problems(known_keys, shots, image_files, green_scores) + generated_problems(known_keys, generated, generated_files)
+             + tag_problems(known_paths, tags))
     for problem in found:
         print(problem)
     if found:
         sys.exit(f"{len(found)} problems")
-    print(f"{len(shots)} shots and {len(image_files)} images are consistent with {len(known_paths)} meshes, all on green; {len(tags)} meshes tagged")
+    print(f"{len(shots)} shots and {len(image_files)} images are consistent with {len(known_paths)} meshes, all on green; {len(tags)} meshes tagged; {len(generated)} generated pictures")
 
 
 if __name__ == "__main__":

@@ -8,6 +8,8 @@ MESHES_FILE = ROOT / "data" / "meshes.json"
 SHOTS_FILE = ROOT / "data" / "shots.json"
 TAGS_FILE = ROOT / "data" / "tags.json"
 IMAGES_FOLDER = ROOT / "img"
+GENERATED_FILE = ROOT / "data" / "generated.json"
+GENERATED_FOLDER = ROOT / "generated"
 
 
 def read_json(path, default):
@@ -90,3 +92,13 @@ def image_name(shot_key, position):
     look = f"@{material}" if material else ""
     suffix = "" if position == 1 else f"__{position}"
     return f"{IMAGES_FOLDER.name}/{stem.replace('/', '__')}{look}{suffix}.jpg"
+
+
+def generated_name(shot_key):
+    """The generated picture of a mesh or variant: named as photo 1, but generated/<name>.webp."""
+    return f"{GENERATED_FOLDER.name}/{Path(image_name(shot_key, 1)).name.removesuffix('.jpg')}.webp"
+
+
+def generated_keys(generated):
+    """The shots.json key of every look listed in data/generated.json ("" is the mesh's own look)."""
+    return {variant_key(path, look) if look else path for path, looks in generated.get("looks", {}).items() for look in looks}

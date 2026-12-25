@@ -54,7 +54,7 @@ function refresh(keepPage = false) {
 
 function renderNextPage(size = CARDS_PER_PAGE) {
   const page = results.slice(renderedCount, renderedCount + size);
-  renderCards(page.map((mesh) => meshCard(mesh, catalogue.photosOf(mesh), catalogue.shotOf(mesh)?.v, openDetail, catalogue.tagsOf(mesh))), renderedCount === 0);
+  renderCards(page.map((mesh) => meshCard(mesh, catalogue.picturesOf(mesh), openDetail, catalogue.tagsOf(mesh))), renderedCount === 0);
   renderedCount += page.length;
 }
 
@@ -90,7 +90,7 @@ detail.addEventListener("click", (event) => {
 function openDetail(mesh) {
   openPath = mesh.path;
   const editor = tagEditor({ tags: catalogue.tagsOf(mesh), counts: catalogue.tagCounts(), onAdd: (name) => addTag(mesh, name) });
-  showDetail(mesh, catalogue.shotOf(mesh), catalogue.photosOf(mesh), editor, (material) => catalogue.materialPhotosOf(mesh, material));
+  showDetail(mesh, catalogue.shotOf(mesh), catalogue.picturesOf(mesh), editor, (material) => catalogue.picturesOf(mesh, material));
 }
 
 let searchTimer;
