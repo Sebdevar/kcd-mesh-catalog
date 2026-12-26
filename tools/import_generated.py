@@ -8,6 +8,7 @@ Copies the pictures to generated/ and lists them in data/generated.json. A mesh 
 data/shots.json (photos, blocked or unusable) gets none. Importing again replaces every generated picture.
 """
 import json
+import re
 import shutil
 import sys
 import time
@@ -17,6 +18,7 @@ from catalogue_files import (GENERATED_FILE, GENERATED_FOLDER, MESHES_FILE, ROOT
                              generated_name, read_json, variant_key, write_json)
 
 SOURCE = "https://github.com/huester-dev/kcd-mesh-catalog"
+DOOR_PICTURE = re.compile(r"img/doors/\w+\.webp")
 
 
 def read_items(text):
@@ -28,9 +30,11 @@ def read_items(text):
         return f"img/{number // 100:02d}/{number:05d}{'' if look is None else f'_{look:02d}'}.webp"
 
     items = {}
-    for number, path, _group, size, _unfinished, variants, _material, *photos in data["items"]:
-        # an item with no size has no picture; one with photos shows those instead
-        own = picture(number) if size and not (photos and photos[0]) else None
+    for number, path, _group, size, _unfinished, variants, _material, *doors in data["items"]:
+        # an item with no size has no picture; a door lists its front and back instead (as JPEG when they are photos)
+        own = picture(number) if size else None
+        if doors and doors[0]:
+            own = doors[0][0] if DOOR_PICTURE.fullmatch(doors[0][0]) else None
         items[path.lower()] = (own, {data["mats"][material]: picture(number, look)
                                      for material, _uses, look in variants if look is not None})
     return items
