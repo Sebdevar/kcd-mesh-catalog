@@ -14,6 +14,7 @@ DATA = "const DATA=" + json.dumps({
         [1234, A, 0, [1, 1, 1], 0, [[0, 3, 0], [1, 0, 1], [2, 0, None]], "objects/x/barrel_a"],
         [7, B, 0, 0, 0, [], "objects/x/barrel_b"],
         [8, "objects/x/door.cdf", 0, [1, 1, 1], 0, [], "", ["img/doors/door.jpg"]],
+        [9, "objects/x/gate.cdf", 0, [1, 1, 1], 0, [], "", ["img/doors/gate.webp", "img/doors/gate__back.webp"]],
     ],
 }) + ";\n"
 MESHES = [
@@ -42,6 +43,13 @@ class WantedPicturesTest(unittest.TestCase):
     def test_a_material_from_another_folder(self):
         meshes = [{**MESHES[0], "materialFolders": {"barrel_dark": "objects/y"}}]
         self.assertEqual(self.wanted({}, meshes)[f"{A}#barrel_dark"], "img/12/01234_01.webp")
+
+
+class DoorTest(unittest.TestCase):
+    def test_the_front_is_used_when_it_is_a_render_not_a_photo(self):
+        items = read_items(DATA)
+        self.assertEqual(items["objects/x/gate.cdf"][0], "img/doors/gate.webp")
+        self.assertIsNone(items["objects/x/door.cdf"][0])
 
 
 class ListingTest(unittest.TestCase):
