@@ -265,6 +265,60 @@
     "Bed",
     "Sheet"
   ],
+  "objects/manmade/common_fixtures/fireplaces/chimney_a.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/fireplace_1s_6r_b.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/fireplace_a.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/fireplace_a_chimney.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/fireplace_b.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/fireplace_c.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/fireplace_d.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/fireplace_e.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/stone_stove.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/stove_door.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/stove_fireplace.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/stove_fireplace_base.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/stove_fireplace_extend.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/stove_fireplace_v2.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/stove_fireplace_v2_nowall.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/stove_fireplace_v3.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/stove_fireplace_v4.cgf": [
+    "Kitchen"
+  ],
+  "objects/manmade/common_fixtures/fireplaces/stove_timber.cgf": [
+    "Kitchen"
+  ],
   "objects/manmade/common_fixtures/ladders/ladder.cgf": [
     "Unusable"
   ],
@@ -455,6 +509,10 @@
   "objects/manmade/structures/defensive/castles/unique/trosky/wooden_pathway_wb.cgf": [
     "Unusable"
   ],
+  "objects/manmade/structures/defensive/fortress/cimburk/cimburk_bars.cgf": [
+    "Cell",
+    "Prison"
+  ],
   "objects/manmade/structures/defensive/fortress/cimburk/ruined_prison_a.cgf": [
     "Unusable"
   ],
@@ -487,6 +545,9 @@
   ],
   "objects/manmade/structures/defensive/fortress/malesov/malesov_fortress_wb.cgf": [
     "Unusable"
+  ],
+  "objects/manmade/structures/defensive/fortress/malesov/malesov_railing_separated.cgf": [
+    "Fence"
   ],
   "objects/manmade/structures/defensive/fortress/malesov/malesov_round_tower_occ.cgf": [
     "Unusable"
@@ -592,6 +653,12 @@
   ],
   "objects/manmade/structures/defensive/gatehouses/unique/trosky/trosky_2_gate_wb.cgf": [
     "Unusable"
+  ],
+  "objects/manmade/structures/defensive/walls/palisade/palisade_wall_b_beam.cgf": [
+    "Beam"
+  ],
+  "objects/manmade/structures/defensive/walls/palisade/palisade_wall_b_beam_trosky.cgf": [
+    "Beam"
   ],
   "objects/manmade/structures/defensive/walls/palisade/palisade_wall_b_stairs.cgf": [
     "Unusable"
@@ -1068,6 +1135,9 @@
   ],
   "objects/manmade/structures/industrial/sheds/woodshed_wb.cgf": [
     "Unusable"
+  ],
+  "objects/manmade/structures/industrial/smitheries/unique/dlc2/smithery_dlc2_fixed_int_stove.cgf": [
+    "Kitchen"
   ],
   "objects/manmade/structures/industrial/smitheries/unique/kutna_hora/gunsmith_occ.cgf": [
     "Unusable"
